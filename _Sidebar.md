@@ -7,6 +7,7 @@
 - [Working with CircleCI](Working-with-CircleCI)
 - [Working with Prow](Working-with-Prow)
 - [Developing with minikube](Developing-with-minikube)
+- [Security Release Process](Security-Release-Process)
 
 <details open>
   <summary>Dev</summary>
