@@ -4,6 +4,8 @@
 
 If your pods are failing to start, look into the `MutatingAdmissionWebhook` `istio-sidecar-injector`. When a pod is created, the Kubernetes api-server will call the sidecar injector service (Istiod). Errors during injection, or failure to connect to the service, can result in pods not being created.
 
+These errors may look something like `failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: context deadline exceeded`.
+
 ## Collecting Information
 
 The replica set will generally contain any error messages. Gather this information with `kubectl describe replicaset REPLICA_SET > replicaset.txt`.
@@ -11,6 +13,47 @@ The replica set will generally contain any error messages. Gather this informati
 To get logs from Istiod, run: `kubectl logs -n istio-system -l app=istiod --tail=100000000 > istiod.log`.
 
 To get the injection template: `kubectl -n istio-system get configmap istio-sidecar-injector -o jsonpath={.data.config} > template.yaml`
+
+## Diagnostics
+
+Injection works by the API server connecting to the webhook deployment (Istiod). This may cause issues if there are connectivity issues, such as firewalls, blocking this call. Depending on the Kubernetes configuration, this may required a firewall rule on port 443 or port 15017; instructions for doing so on GKE can be found [here](https://istio.io/latest/docs/setup/platform-setup/gke/).
+
+In order to check if the API server can access the pod, we can send a request proxied through the api server:
+
+An example of a request that succeeds (`no body found` is returned from the service and indicates we do have connectivity):
+```
+$ kubectl get --raw /api/v1/namespaces/istio-system/services/https:istiod:https-webhook/proxy/inject -v4
+I0618 07:39:46.663871   36880 helpers.go:216] server response object: [{
+  "metadata": {},
+  "status": "Failure",
+  "message": "the server rejected our request for an unknown reason",
+  "reason": "BadRequest",
+  "details": {
+    "causes": [
+      {
+        "reason": "UnexpectedServerResponse",
+        "message": "no body found"
+      }
+    ]
+  },
+  "code": 400
+}]
+F0618 07:39:46.663940   36880 helpers.go:115] Error from server (BadRequest): the server rejected our request for an unknown reason
+```
+
+Similarly, we can send a request from another pod:
+```
+$ curl https://istiod.istio-system:443/inject -k
+no body found
+```
+
+And from the `istiod` pod directly (note: the port here is 15017, as this is the targetPort for the Service):
+```
+$ curl https://localhost:15017/inject -k
+no body found
+```
+
+With this information you should be able to isolate where the breakage occurs.
 
 # Istiod
 
