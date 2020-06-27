@@ -17,4 +17,4 @@ If problems still persist do one of the following:
   your RCA and solution.
 - If you are able to root cause the problem but are unable to modify the
   wiki page with your RCA, please file a bug with your findings.
-- if you are uanble to root cause the problem, please file a bug.
+- if you are unable to root cause the problem, please file a bug.
