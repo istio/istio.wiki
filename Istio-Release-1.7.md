@@ -2,7 +2,7 @@
 
 All dates are tentative
 
-* Feature Freeze: July 17, 2020
+* Warn on Slack/Discuss about the imminent branch cut: July 14th, 17th, 20th 2020.
 * Branch Cut: July 21, 2020
 * 1st Async testing day kick off (1 week): July 29th, 2020
 * 2nd Async testing day kick off: August 4th, 2020
