@@ -81,6 +81,7 @@ spec:
     global:
       caAddress: x.x:31236
       istioNamespace: istio2
+      operatorManageWebhooks: true
 
     meshConfig:
       rootNamespace: istio2
