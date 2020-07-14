@@ -49,11 +49,15 @@ spec:
 k create secret generic istio-kubeconfig --from-file=/Users/linsun/go/src/istio.io/testingdir/config --from-file=/Users/linsun/go/src/istio.io/testingdir/ca-aaa00-linistio10.pem -n istio-system
 ```
 
-3. Deploy istiod on control plane cluster(c1):
+3. Deploy istiod on control plane cluster(c1), also in the same ns (istio2):
+
+Note: base is not enabled, you need to create `istiod-service-account` in ns istio2 first.
 
 ```
 apiVersion: install.istio.io/v1alpha1
 kind: IstioOperator
+metadata:
+  namespace: istio2
 spec:
   meshConfig:
     defaultConfig:
@@ -61,7 +65,7 @@ spec:
       controlPlaneAuthPolicy: MUTUAL_TLS  
   components:
     base:
-      enabled: true
+      enabled: false
     pilot:
       enabled: true
     ingressGateways:
@@ -70,6 +74,11 @@ spec:
   values:
     global:
       caAddress: x.x:31236
+      istioNamespace: istio2
+
+    meshConfig:
+      rootNamespace: istio2
+
     telemetry:
       enabled: false
       v1:
