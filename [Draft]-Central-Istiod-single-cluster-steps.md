@@ -51,7 +51,13 @@ k create secret generic istio-kubeconfig --from-file=/Users/linsun/go/src/istio.
 
 3. Deploy istiod on control plane cluster(c1), also in the same ns (istio2):
 
-Note: base is not enabled, you need to create `istiod-service-account` in ns istio2 first.
+Note: 
+- base is not enabled, you need to create `istiod-service-account` in ns istio2 first.
+- for testing convenience, istiod is deployed on node port for discovery/ca (31236) and webhook (31239).  You will need to modify the service yaml accordingly
+- You may generate the yaml using istioctl cmd, then deploy it:  
+```
+go run "${GOPATH}"/src/istio.io/istio/istioctl/cmd/istioctl/main.go manifest generate -f istiod-cluster.yaml --charts manifests > ../testingdir/istiod-cluster-deploy.yaml
+```
 
 ```
 apiVersion: install.istio.io/v1alpha1
