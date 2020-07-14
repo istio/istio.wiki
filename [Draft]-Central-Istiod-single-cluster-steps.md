@@ -1,8 +1,10 @@
-1. Setup required config on remote cluster (c2).  Deploy the following istio operator config:
+1. Setup required config on remote cluster (c2) using a given ns (istio2).  Deploy the following istio operator config:
 
 ```
 apiVersion: install.istio.io/v1alpha1
 kind: IstioOperator
+metadata:
+  namespace: istio2
 spec:
   components:
     base:
@@ -20,20 +22,24 @@ spec:
       enabled: false
   values:
     global:
-      caAddress: xx:31236
+      caAddress: x.x:31236
+      istioNamespace: istio2
+
+    meshConfig:
+      rootNamespace: istio2
 
     istiodRemote:
-      injectionURL: https://xx:31239/inject
+      injectionURL: https://x.x:31239/inject
 
     base:
-      validationURL: https://xx:31239/validate
+      validationURL: https://x.x:31239/validate
 
     telemetry:
-      enabled: true
+      enabled: false
       v1:
         enabled: false
       v2:
-        enabled: true
+        enabled: false
 ```
 
 
@@ -51,7 +57,7 @@ kind: IstioOperator
 spec:
   meshConfig:
     defaultConfig:
-      discoveryAddress: xx:31236
+      discoveryAddress: x.x:31236
       controlPlaneAuthPolicy: MUTUAL_TLS  
   components:
     base:
@@ -63,7 +69,7 @@ spec:
       enabled: false      
   values:
     global:
-      caAddress: xx:31236
+      caAddress: x.x:31236
     telemetry:
       enabled: false
       v1:
