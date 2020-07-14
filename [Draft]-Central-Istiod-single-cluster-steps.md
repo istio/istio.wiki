@@ -37,7 +37,7 @@ spec:
 ```
 
 
-2. Create kube config as secret on control plane cluster(c1), e.g.
+2. Create c2's kube config as secret on control plane cluster(c1), e.g.
 
 ```
 k create secret generic remote-kube-config --from-file=/Users/linsun/go/src/istio.io/testingdir/config --from-file=/Users/linsun/go/src/istio.io/testingdir/ca-aaa00-linistio10.pem -n istio-system
