@@ -1,4 +1,4 @@
-1. Setup required config on remote cluster.  Deploy the following istio operator config:
+1. Setup required config on remote cluster (c2).  Deploy the following istio operator config:
 
 ```
 apiVersion: install.istio.io/v1alpha1
@@ -37,11 +37,11 @@ spec:
 ```
 
 
-2. Create kube config as secret, e.g.
+2. Create kube config as secret on control plane cluster(c1), e.g.
 
 ```
 k create secret generic remote-kube-config --from-file=/Users/linsun/go/src/istio.io/testingdir/config --from-file=/Users/linsun/go/src/istio.io/testingdir/ca-aaa00-linistio10.pem -n istio-system
 ```
 
-3. Deploy istiod with the kube config secret.
+3. Deploy istiod on control plane cluster(c1).
 
