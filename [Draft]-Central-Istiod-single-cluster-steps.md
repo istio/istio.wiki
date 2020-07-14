@@ -43,5 +43,35 @@ spec:
 k create secret generic remote-kube-config --from-file=/Users/linsun/go/src/istio.io/testingdir/config --from-file=/Users/linsun/go/src/istio.io/testingdir/ca-aaa00-linistio10.pem -n istio-system
 ```
 
-3. Deploy istiod on control plane cluster(c1).
+3. Deploy istiod on control plane cluster(c1):
+
+```
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  meshConfig:
+    defaultConfig:
+      discoveryAddress: xx:31236
+      controlPlaneAuthPolicy: MUTUAL_TLS  
+  components:
+    base:
+      enabled: true
+    pilot:
+      enabled: true
+    ingressGateways:
+    - name: istio-ingressgateway
+      enabled: false      
+  values:
+    global:
+      caAddress: xx:31236
+    telemetry:
+      enabled: false
+      v1:
+        enabled: false
+      v2:
+        enabled: false
+        metadataExchange: {}
+        prometheus:
+          enabled: false
+```
 
