@@ -96,3 +96,4 @@ spec:
           enabled: false
 ```
 
+4. You may need to restart the istio ingress gw  pod(on c2) to allow it reach running status.
