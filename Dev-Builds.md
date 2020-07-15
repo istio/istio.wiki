@@ -16,5 +16,7 @@ To install the latest build using istioctl, run:
 
 ```
 TAG=$(curl https://storage.googleapis.com/istio-build/dev/latest)
-istioctl install --set tag=$TAG --set hub=gcr.io/istio-testing
+wget https://storage.googleapis.com/istio-build/dev/$TAG/istioctl-$TAG-linux-amd64.tar.gz
+tar -xvf istioctl-$TAG-linux-amd64.tar.gz
+./istioctl install --set tag=$TAG --set hub=gcr.io/istio-testing
 ```
