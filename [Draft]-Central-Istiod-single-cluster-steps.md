@@ -6,6 +6,10 @@ kind: IstioOperator
 metadata:
   namespace: istio2
 spec:
+  meshConfig:
+    defaultConfig:
+      discoveryAddress: x.x:31236
+      controlPlaneAuthPolicy: MUTUAL_TLS  
   components:
     base:
       enabled: true
