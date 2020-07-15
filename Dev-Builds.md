@@ -11,3 +11,10 @@ A build is published for each commit. Pointers to the latest commits are also in
 * Latest 1.6 commit: https://storage.googleapis.com/istio-build/dev/1.6-dev
 
 These builds point to docker images published at gcr.io/istio-testing. The tag will match the builds above, as well as pointers to the latest commit like `latest`.
+
+To install the latest build using istioctl, run:
+
+```
+TAG=$(curl https://storage.googleapis.com/istio-build/dev/latest)
+istioctl install --set tag=$TAG``
+```
