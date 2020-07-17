@@ -1,3 +1,5 @@
+**WARNING: This feature is Experimental Only, and intended for use by Istio Developers only**
+
 Follow the steps below to experiment [Central Istiod](https://docs.google.com/document/d/1r58al52otp1uvB7YFHh8ifA_78hYeyd0hNLq4qPDSUM/edit#heading=h.xw1gqgyqs5b) manage a remote data plane on a different Kubernetes cluster.  
 
 0. Configure 2 clusters to share the same trust domain, e.g. https://istio.io/docs/setup/install/multicluster/shared/#certificate-authority
