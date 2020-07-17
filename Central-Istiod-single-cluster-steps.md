@@ -57,6 +57,9 @@ k create secret generic istio-kubeconfig --from-file=/Users/linsun/go/src/istio.
 
 Note: 
 - base is not enabled, you need to create `istiod-service-account` in ns istio2 first.
+```
+k create sa istiod-service-account -n istio2
+```
 - for testing convenience, istiod is deployed on node port for discovery/ca (31236) and webhook (31239).  You will need to modify the service yaml accordingly
 - You may generate the yaml using istioctl cmd, then deploy it:  
 ```
