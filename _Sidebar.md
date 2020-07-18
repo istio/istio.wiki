@@ -11,6 +11,7 @@
 - [Troubleshooting Development Environment](Troubleshooting-Development-Environment)
 - [Repository Map](Repository-Map)
 - [GitHub Workflow](GitHub-Workflow)
+- [Github Gmail Filters](GitHub-Gmail-Filters)
 - [Using the Code Base](Using-the-Code-Base)
 - [Developing with Minikube](Developing-with-minikube)
 
