@@ -26,7 +26,7 @@ spec:
       enabled: false
   values:
     global:
-      caAddress: x.x:15012
+      caAddress: istiod2.x.x:15012
       istioNamespace: istio2
 
     meshConfig:
