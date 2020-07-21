@@ -1,3 +1,5 @@
+**These steps won't work on Istio 1.6.  You will need Istio 1.7 development build after 7/21's.**
+
 1. Setup required config on remote cluster (c2) using a given ns (istio2).  Deploy the following istio operator config (istiod2-remote.yaml):
 
 ```
