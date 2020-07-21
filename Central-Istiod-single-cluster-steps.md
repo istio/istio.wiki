@@ -216,4 +216,4 @@ spec:
 
 7. You should be able to deploy any workloads to the mesh on c2.
 
-8. You can repeat 1,2,3,5 to deploy another istiod on c1 and another remote cluster data plane for that istiod on a different cluster.
+8. You can repeat 1,2,3,5 to deploy another istiod on c1 using a new namespace and another remote cluster data plane for that istiod on a different cluster.
