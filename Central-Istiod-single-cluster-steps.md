@@ -8,7 +8,7 @@ metadata:
 spec:
   meshConfig:
     defaultConfig:
-      discoveryAddress: x.x:31236
+      discoveryAddress: x.x:15012
       controlPlaneAuthPolicy: MUTUAL_TLS  
   components:
     base:
@@ -26,17 +26,17 @@ spec:
       enabled: false
   values:
     global:
-      caAddress: x.x:31236
+      caAddress: x.x:15012
       istioNamespace: istio2
 
     meshConfig:
       rootNamespace: istio2
 
     istiodRemote:
-      injectionURL: https://x.x:31239/inject
+      injectionURL: https://x.x:15017/inject
 
     base:
-      validationURL: https://x.x:31239/validate
+      validationURL: https://x.x:15017/validate
 
     telemetry:
       enabled: false
@@ -60,7 +60,6 @@ Note:
 ```
 k create sa istiod-service-account -n istio2
 ```
-- for testing convenience, istiod is deployed on node port for discovery/ca (31236) and webhook (31239).  You will need to modify the service yaml accordingly
 - You may generate the yaml using istioctl cmd, then deploy it:  
 ```
 go run "${GOPATH}"/src/istio.io/istio/istioctl/cmd/istioctl/main.go manifest generate -f istiod-cluster.yaml --charts manifests > ../testingdir/istiod-cluster-deploy.yaml
@@ -74,7 +73,7 @@ metadata:
 spec:
   meshConfig:
     defaultConfig:
-      discoveryAddress: x.x:31236
+      discoveryAddress: x.x:15012
       controlPlaneAuthPolicy: MUTUAL_TLS  
   components:
     base:
@@ -86,7 +85,7 @@ spec:
       enabled: false      
   values:
     global:
-      caAddress: x.x:31236
+      caAddress: x.x:15012
       istioNamespace: istio2
       operatorManageWebhooks: true
 
