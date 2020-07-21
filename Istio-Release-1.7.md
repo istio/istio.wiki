@@ -3,7 +3,7 @@
 All dates are tentative
 
 * Warn on Slack/Discuss about the imminent branch cut: July 14th, 17th, 20th 2020.
-* Branch Cut: July 21, 2020
+* Branch Cut: July 21, 2020 on SHA 2abe65ec2ed684a8524ad6e0d73c4242d222e31a
 * 1st Async testing day kick off (1 week): July 29th, 2020
 * 2nd Async testing day kick off: August 4th, 2020
 * Release Date: August 11th, 2020
