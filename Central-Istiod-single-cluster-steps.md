@@ -125,7 +125,28 @@ spec:
   components:
     ingressGateways:
       - name: istio-ingressgateway
-        enabled: true      
+        enabled: true
+        k8s:
+          service:
+            ports:
+              - port: 15021
+                targetPort: 15021
+                name: status-port
+              - port: 80
+                targetPort: 8080
+                name: http2
+              - port: 443
+                targetPort: 8443
+                name: https
+              - port: 15443
+                targetPort: 15443
+                name: tls              
+              - port: 15012
+                targetPort: 15012
+                name: tls-xds
+              - port: 15017
+                targetPort: 15017
+                name: tls-webhook    
 
   addonComponents:
     prometheus:
