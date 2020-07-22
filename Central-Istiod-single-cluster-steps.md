@@ -96,6 +96,10 @@ spec:
       istioNamespace: istio2
       operatorManageWebhooks: true
 
+    pilot:
+      env:
+        ISTIOD_CUSTOM_HOST: istiod2.x.x
+
     meshConfig:
       rootNamespace: istio2
 
