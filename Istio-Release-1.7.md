@@ -2,8 +2,8 @@
 
 All dates are tentative
 
-* Warn on Slack/Discuss about the imminent branch cut: July 14th, 17th, 20th 2020.
-* Branch Cut: July 21, 2020 on SHA 2abe65ec2ed684a8524ad6e0d73c4242d222e31a
+* (done) Warn on Slack/Discuss about the imminent branch cut: July 14th, 17th, 20th 2020.
+* (done) Branch Cut: July 21, 2020 on SHA 2abe65ec2ed684a8524ad6e0d73c4242d222e31a
 * 1st Async testing day kick off (1 week): July 29th, 2020
 * 2nd Async testing day kick off: August 4th, 2020
 * Release Date: August 11th, 2020
@@ -27,7 +27,7 @@ For any new, user facing changes targeting Istio 1.7, please add a note below. E
 
 On **July 21, 2020**, the `release-1.7` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
 
-To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by typing by adding the `cherrypick/release-1.7` label to the PR.
+To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by adding the `cherrypick/release-1.7` label to the PR before it gets merged or by typing `/cherrypick release-1.7` in a comment after it is merged.
 
 A PR on the release branch will only be approved if:
 * The change is already on `master`.
