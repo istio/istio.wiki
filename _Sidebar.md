@@ -72,7 +72,8 @@
 - [Proxy redirection](Proxy-Redirection)
 - [Envoy Config Generation](Control-and-Data-flow-through-Envoy)
 - [EnvoyFilter Samples](https://github.com/istio/istio/wiki/EnvoyFilter-Samples)
-- [Central Istiod](Central-Istiod-manages-remote-data-plane)
+- [Central Istiod - remote data plane](Central-Istiod-manages-remote-data-plane)
+- [Central Istiod - single cluster](Central-Istiod-single-cluster-steps)
 
 </details>
 
