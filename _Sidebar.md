@@ -4,7 +4,7 @@
 - [Project Dashboards](Project%20Dashboards)
 - [Issue and PR Lifecycle Manager](Issue-and-Pull-Request-Lifecycle-Manager)
 
-*Dev Environment*
+# Dev Environment
 
 - [Preparing for Development Mac](Preparing-for-Development-Mac)
 - [Preparing for Development Linux](Preparing-for-Development)
@@ -15,32 +15,32 @@
 - [Using the Code Base](Using-the-Code-Base)
 - [Developing with Minikube](Developing-with-minikube)
 
-*Writing Code*
+# Writing Code
 
 - [Common Packages](Common-Packages)
 - [Development Conventions](Development-Conventions)
 - [Writing Fast and Lean Code](Writing-Fast-and-Lean-Code)
 - [Writing Reference Docs](Writing-Reference-Docs)
 
-*Pull Requests*
+# Pull Requests
 
 - [Writing Good Pull Requests](Writing-Good-Pull-Requests)
 - [Reviewing Pull Requests](Reviewing-Pull-Requests)
 
-*Testing*
+# Testing
 
 - [Istio Test Framework](Istio-Test-Framework)
 - [Working with Prow](Working-with-Prow)
 - [Test Grid](The-Test-Grid)
 - [Code Coverage FAQ](Code-Coverage-FAQ)
 
-*Performance*
+# Performance
 
 - [Istio Performance](Istio-Performance)
 - [Analyzing Istio Performance](Analyzing-Istio-Performance)
 - [Performance Questionnaire](Performance-Questionnaire)
 
-*Releases*
+# Releases
 
 - [Preparing Istio Releases](Istio-Release-Management)
 - [1.5 Release Information](Istio-Release-1.5)
@@ -58,9 +58,7 @@
 - [Remote data plane](Central-Istiod-manages-remote-data-plane)
 - [Central Istiod - single cluster](Central-Istiod-single-cluster-steps)
 
-
-<details>
-  <summary>Mixer</summary>
+# Mixer
 
 - [Adapter Dev Guide](Mixer-Out-Of-Process-Adapter-Dev-Guide)
 - [Adapter Walkthrough](Mixer-Out-Of-Process-Adapter-Walkthrough)
@@ -72,21 +70,13 @@
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
 - [Publishing Adapters and Templates to istio.io](Publishing-Adapters-and-Templates-to-istio.io)
 
-</details>
-
-<details>
-  <summary>Pilot</summary>
+# Pilot
 
 - [Proxy redirection](Proxy-Redirection)
 - [Envoy Config Generation](Control-and-Data-flow-through-Envoy)
 - [EnvoyFilter Samples](https://github.com/istio/istio/wiki/EnvoyFilter-Samples)
 
-</details>
-
-<details>
-  <summary>Telemetry</summary>
+# Telemetry
 
 - [Configurable metrics](Configurable-V2-Metrics)
 - [Enable Stackdriver Telemetry](Proxy-Based-Stackdriver-Telemetry)
-
-</details>
