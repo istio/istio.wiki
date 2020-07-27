@@ -47,20 +47,17 @@
 - [1.6 Release Information](Istio-Release-1.6)
 - [1.7 Release Information](Istio-Release-1.7)
 
-*Misc*
+# Misc
 
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Dependency FAQ](Dependency-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
 
-<details>
-
-  <summary>Central Istiod</summary>
+# Central Istiod
 
 - [Remote data plane](Central-Istiod-manages-remote-data-plane)
 - [Central Istiod - single cluster](Central-Istiod-single-cluster-steps)
 
-</details>
 
 <details>
   <summary>Mixer</summary>
