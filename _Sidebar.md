@@ -28,6 +28,7 @@
 - [Reviewing Pull Requests](Reviewing-Pull-Requests)
 
 *Testing*
+
 - [Istio Test Framework](Istio-Test-Framework)
 - [Working with Prow](Working-with-Prow)
 - [Test Grid](The-Test-Grid)
@@ -40,6 +41,7 @@
 - [Performance Questionnaire](Performance-Questionnaire)
 
 *Releases*
+
 - [Preparing Istio Releases](Istio-Release-Management)
 - [1.5 Release Information](Istio-Release-1.5)
 - [1.6 Release Information](Istio-Release-1.6)
@@ -50,6 +52,15 @@
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Dependency FAQ](Dependency-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
+
+<details>
+
+  <summary>Central Istiod</summary>
+
+- [Remote data plane](Central-Istiod-manages-remote-data-plane)
+- [Central Istiod - single cluster](Central-Istiod-single-cluster-steps)
+
+</details>
 
 <details>
   <summary>Mixer</summary>
@@ -72,8 +83,6 @@
 - [Proxy redirection](Proxy-Redirection)
 - [Envoy Config Generation](Control-and-Data-flow-through-Envoy)
 - [EnvoyFilter Samples](https://github.com/istio/istio/wiki/EnvoyFilter-Samples)
-- [Central Istiod - remote data plane](Central-Istiod-manages-remote-data-plane)
-- [Central Istiod - single cluster](Central-Istiod-single-cluster-steps)
 
 </details>
 
@@ -82,4 +91,5 @@
 
 - [Configurable metrics](Configurable-V2-Metrics)
 - [Enable Stackdriver Telemetry](Proxy-Based-Stackdriver-Telemetry)
+
 </details>
