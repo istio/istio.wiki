@@ -50,7 +50,7 @@ make docker
 ```
 
 To build the containers with the debugger information so that they can be
-debugged with a debugger such as [Delve](https://github.com/derekparker), run
+debugged with a debugger such as [Delve](https://github.com/go-delve/delve), run
 
 ```bash
 make DEBUG=1 docker
@@ -81,7 +81,7 @@ To debug an Istio container with Delve in a Kubernetes environment:
 
 * Locate the Kubernetes node on which your container is running.
 * Make sure that the node has Go tool installed as described in above.
-* Make sure the node has [Delve installed](https://github.com/derekparker/delve/tree/master/Documentation/installation).
+* Make sure the node has [Delve installed](https://github.com/go-delve/delve/tree/master/Documentation/installation).
 * Clone the Istio repo from which your debuggable executables
    have been built onto the node.
 * Log on to the node and find out the process id that you'd like to debug. For
