@@ -35,7 +35,7 @@ This build command figures out what it needs to do and does not need any
 input from you.
 
 To build those components with debugger information so that a debugger such as
-[Delve](https://github.com/derekparker/delve) can be used to debug them, run
+[Delve](https://github.com/go-delve/delve) can be used to debug them, run
 
 ```bash
 make DEBUG=1 build
