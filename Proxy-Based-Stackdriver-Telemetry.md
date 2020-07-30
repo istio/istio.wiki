@@ -16,7 +16,7 @@ values:
         logging: true  # This enables Stackdriver server access logging
 ```
 
-Or you can add the equivalent command line arguments to `istioctl` command `--set values.telemetry.enabled=true --set values.telemetry.v2.enabled=true --set values.telemetry.v2.stackdriver.enabled=true --set values.telemetry.stackdriver.logging=true`.
+Or you can add the equivalent command line arguments to `istioctl` command `--set values.telemetry.enabled=true --set values.telemetry.v2.enabled=true --set values.telemetry.v2.stackdriver.enabled=true --set values.telemetry.v2.stackdriver.logging=true`.
 
 This will apply several [EnvoyFilters](https://istio.io/docs/reference/config/networking/envoy-filter/) to your cluster to enabled Metadata exchange filter and Stackdriver filter inside proxy. After enabling, in Stackdriver UI you will find:
 * [istio.io prefixed metrics](https://cloud.google.com/monitoring/api/metrics_istio) be reported
