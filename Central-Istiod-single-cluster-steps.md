@@ -42,8 +42,6 @@ spec:
 
     telemetry:
       enabled: false
-      v1:
-        enabled: false
       v2:
         enabled: false
 ```
@@ -105,8 +103,6 @@ spec:
 
     telemetry:
       enabled: false
-      v1:
-        enabled: false
       v2:
         enabled: false
         metadataExchange: {}
@@ -162,8 +158,6 @@ spec:
 
     telemetry:
       enabled: false
-      v1:
-        enabled: false
       v2:
         enabled: false
         prometheus:
