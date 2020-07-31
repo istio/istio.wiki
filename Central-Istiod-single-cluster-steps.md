@@ -23,9 +23,6 @@ spec:
     - name: istio-ingressgateway
       enabled: true
 
-  addonComponents:
-    prometheus:
-      enabled: false
   values:
     global:
       caAddress: istiod2.x.x:15012
