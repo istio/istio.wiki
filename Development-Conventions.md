@@ -153,7 +153,7 @@ To see how frequently a test has flaked, use https://eng.istio.io/flakes.
 
 ## Superfluous Changes
 
-When possible, avoid making changes that do not not bring tangible benefit to Istio users or developers. For example, a change like this that reorders code with no benefit:
+When possible, avoid making changes that do not bring tangible benefit to Istio users or developers. For example, a change like this that reorders code with no benefit:
 
 ```diff
 - a := 1
