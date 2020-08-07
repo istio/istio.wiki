@@ -78,6 +78,6 @@ To enable tracing, set the following options in `istioctl` installation: `--set 
 
 ## Context Graph (Topology)
 
-To enable tracing, set the following options in `istioctl` installation: `--set value
+To enable topology, set the following options in `istioctl` installation: `--set value
 s.telemetry.v2.stackdriver.topology=true`. This will enable Envoy proxy to export [context graph edge](https://cloud.google.com/monitoring/alpha-context/docs) to Stackdriver.
 
