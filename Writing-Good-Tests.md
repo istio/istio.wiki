@@ -1,5 +1,3 @@
-# Writing Good Tests
-
 ## Keeping test times low
 
 ### Re-use echos
