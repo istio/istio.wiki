@@ -1,3 +1,10 @@
+When writing integration tests it's important to keep in mind:
+
+- These are run for every PR - long test times can hurt the developer experience. 
+- Features should work in different environments. 
+- We want to track which features are covered, use feature labels. 
+- Avoid flakiness - utilize retries to make sure your tests pass consistently. False negatives can slow down development across all PRs. 
+
 ## Keeping test times low
 
 ### Re-use echos
