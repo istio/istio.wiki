@@ -99,7 +99,7 @@ echo "cert-dir: $(pwd)/$NICKNAME-istioctl" >> ~/.istioctl/config.yaml
 
 At this point, the experimental XDS-based Central-Istiod-compatible implementations can be used without flags, like this: `istioctl x version`.
 
-The see the other _istioctl_ configurable parameters, use `istioctl x config list`.
+- Developers' Note: To see the other _istioctl_ configurable parameters, use `istioctl x config list`.
 
 ## Replace the regular `istioctl version` with the experimental version
 
