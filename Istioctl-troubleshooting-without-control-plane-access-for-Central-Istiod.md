@@ -1,0 +1,118 @@
+# How to get `istioctl version` working under Central Istiod.
+
+The connection to Central Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where Central Istiod is running to create certificates and expose XDS.
+
+## First, create certificates
+
+```bash
+cd /tmp
+NICKNAME=itp # Use your cluster name, or a private nickname
+make ${NICKNAME}-certs-istioctl
+```
+
+At this point you have certificates in your ${NICKNAME}-istioctl directory.
+
+## Next, expose Istio XDS
+
+- Developers' Note: If you are developing just use `kubectl -n istio-system port-forward deployment/istiod 15012` for testing.
+
+We will use Istio to expose Istio itself via a gateway.
+
+The script below exposes the Istiod port 15012 to the outside world.  Anyone attempting to contact will need certificates such as the ones we created in the previous step to contact Istiod XDS.
+
+``` bash
+kubectl apply -f - <<EOF
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: istiod-xds-gateway
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - port:
+      number: 15443
+      name: tcp
+      protocol: HTTPS
+    tls:
+      mode: PASSTHROUGH
+    hosts:
+    - "*"
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: istiod-xds
+  namespace: istio-system
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - istiod-xds-gateway
+  tls:
+  - match:
+    - port: 15443
+      sniHosts:
+      - istiod.istio-system.svc
+    route:
+    - destination:
+        host: istiod.istio-system.svc.cluster.local
+        port:
+          number: 15012
+EOF
+```
+
+## Secure Central Istiod endpoint
+
+- Developers' Note: Use `ISTIOD_ENDPOINT=localhost:15012` for testing with `kubectl port-forward` or local `pilot-discovery` testing
+
+Get your exposed Istio XDS endpoint address:
+
+```bash
+INGRESS_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+ISTIOD_ENDPOINT=$INGRESS_HOST:15433
+```
+
+At this point you no longer require Kubernetes access to the Istio control plane.  Everything from here down should work without $KUBECONFIG or ~/.kube/config.
+
+Even logged out of Kubernetes, the experimental `version` and `ps` commands will work if you supply flags for the location and security of Istiod XDS:
+
+```bash
+istioctl x version --xds-address $ISTIOD_ENDPOINT --authority istiod.istio-system.svc --cert-dir ${NICKNAME}-istioctl
+```
+
+## Make these settings the default
+
+Create an _istioctl_ configuration file.  Istio configuration files are a new, dark-launched feature of Istio 1.7.
+
+```bash
+mkdir -p ~/.istioctl
+echo "discoveryAddress: $ISTIOD_ENDPOINT" > ~/.istioctl/config.yaml
+echo "authority: istiod.istio-system.svc" >> ~/.istioctl/config.yaml
+echo "cert-dir: $(pwd)/$NICKNAME-istioctl" >> ~/.istioctl/config.yaml
+```
+
+At this point, the experimental XDS-based Central-Istiod-compatible implementations can be used without flags, like this: `istioctl x version`.
+
+The see the other _istioctl_ configurable parameters, use `istioctl x config list`.
+
+## Replace the regular `istioctl version` with the experimental version
+
+Turn on an experimental dark-launched feature to replace the cluster-based implementations with the experimental implementations that support Central Istiod.
+
+```bash
+echo "prefer-experimental: true" >> ~/.istioctl/config.yaml
+```
+
+Once `prefer-experimental` is turned on, all of the experimental XDS implementation commands replace legacy commands.
+
+In Istio 1.8 we intend to replace the legacy versions with the experimental versions.
+
+## Cleanup
+
+Log back into Kubernetes.
+
+Do `kubectl -n istio-system delete vs istiod-xds` and `kubectl -n istio-system delete gw istiod-xds-gateway` to un-expose your Istio XDS.
+
+Do `rm ~/.istioctl/config.yaml` to remove your _istioctl_ configuration defaults.
