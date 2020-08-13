@@ -101,7 +101,7 @@ At this point, the experimental XDS-based Central-Istiod-compatible implementati
 
 - Developers' Note: To see the other _istioctl_ configurable parameters, use `istioctl x config list`.
 
-## Replace the regular `istioctl version` with the experimental version
+## Replace the regular `version` and `ps` commands with the experimental XDS-based implementations
 
 Turn on an experimental dark-launched feature to replace the cluster-based implementations with the experimental implementations that support Central Istiod.
 
