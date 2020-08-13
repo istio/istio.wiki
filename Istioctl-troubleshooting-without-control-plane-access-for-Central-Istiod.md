@@ -1,4 +1,4 @@
-# How to get `istioctl version` working under Central Istiod.
+# How to get `istioctl version` (and friends) working under Central Istiod.
 
 The connection to Central Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where Central Istiod is running to create certificates and expose XDS.
 
