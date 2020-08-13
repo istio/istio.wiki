@@ -14,6 +14,8 @@ make --makefile $ISTIO_DIR/tools/certs/Makefile ${NICKNAME}-certs-istioctl
 
 At this point you have certificates in your ${NICKNAME}-istioctl directory.
 
+For this tutorial we put the certs in /tmp.  You may want to put them into your $HOME directory.
+
 ## Next, expose Istio XDS
 
 - Developers' Note: If you are developing just use `kubectl -n istio-system port-forward deployment/istiod 15012` for testing.
