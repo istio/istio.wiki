@@ -127,6 +127,3 @@ Validate validation webhook works:
 $ k apply -f istio/galley/testdatasets/validation/dataset/networking-v1beta-Gateway-invalid.yaml 
 Error from server: error when creating "../istio/galley/testdatasets/validation/dataset/networking-v1beta-Gateway-invalid.yaml": admission webhook "validation.istio.io" denied the request: configuration is invalid: gateway must have at least one server
 ```
-
-Mutating webhook has some configuration issue and is fixed on as part of [https://github.com/istio/istio/pull/23942](https://github.com/istio/istio/pull/23942). This fix will be included in 1.6.1. Without the fix and if you only deploy workloads to the remote cluster, you can work around it by update the istio-sidecar-injector config map on the main cluster by setting
-ISTIO_META_CLUSTER_ID: remote0 and ISTIO_META_NETWORK: network2. (Think there are 2 places for each.). Wait 2+ mins for istiod to pick up the change (due to [https://github.com/istio/istio/issues/23933](https://github.com/istio/istio/issues/23933)), then validate mutating webhook works by simply deploying a sleep service/deployment and check if the pod has sidecar. If there is issue, check if the sidecar has proper ISTIO_META_CLUSTER_ID & ISTIO_META_NETWORK injected first.
