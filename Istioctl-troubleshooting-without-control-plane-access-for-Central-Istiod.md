@@ -4,10 +4,12 @@ The connection to Central Istiod is secured.  The process to get certificates is
 
 ## First, create certificates
 
+Set ISTIO_DIR to your Istio source code, e.g. `ISTIO_DIR=~/go/src/istio.io/istio`.
+
 ```bash
 cd /tmp
 NICKNAME=itp # Use your cluster name, or a private nickname
-make ${NICKNAME}-certs-istioctl
+make --makefile $ISTIO_DIR/tools/certs/Makefile ${NICKNAME}-certs-istioctl
 ```
 
 At this point you have certificates in your ${NICKNAME}-istioctl directory.
