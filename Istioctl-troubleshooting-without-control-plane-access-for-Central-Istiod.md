@@ -2,13 +2,13 @@
 
 The connection to Central Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where Central Istiod is running to create certificates and expose XDS.
 
-## First, create certificates
+## First, create certificates for the control plane cluster
 
 Set ISTIO_DIR to your Istio source code, e.g. `ISTIO_DIR=~/go/src/istio.io/istio`.
 
 ```bash
 cd /tmp
-NICKNAME=itp # Use your cluster name, or a private nickname
+NICKNAME=itp # Use your control plane cluster name, or a private nickname
 make --makefile $ISTIO_DIR/tools/certs/Makefile ${NICKNAME}-certs-istioctl
 ```
 
