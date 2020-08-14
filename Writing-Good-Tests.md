@@ -122,7 +122,18 @@ func TestCrossClusterLoadBalancing(t *testing.T) {
 
 ## Taking Advantage of the Framework
 
-### Proper Cleanup
+### Use `framework.TestContext` over `*testing.T`
+
+Wherever possible, use the Istio test framework for tasks like creating subtests or marking tests as failed. Failure to do so can break assumptions about when things are cleaned up or cause a test to miss out on valuable features of the test framework, like context dumping. 
+
+```go
+// bad
+t.Run("subtest", func(t *testing.T) {...})
+// good
+ctx.NewSubtest("subtest").Run(func(ctx framework.TestContext) {...})
+```
+
+### Proper Cleanup - use `ctx.WhenDone` over `defer`
 
 The test framework will dump the current state of pods, proxies and logs on test failures. To take full advantage of this, avoid cleaning up resources with `defer` statements and prefer `ctx.WhenDone`. This will cause the cleanup to execute after the framework has a chance to dump the current state of things. 
 
