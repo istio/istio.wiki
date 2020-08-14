@@ -137,7 +137,7 @@ Note, there are some differences between Envoy APIs and Mixer Client:
 - Mixer is periodic report for TCP connections but for Envoy Access Log service it only reports when connection closes.
 - `connection.mtls` is also set to `unknown` with Access Log Service.
 
-# Transition to Version 1.8 
+# Update to 1.8 
 
 When upgrading Istio to 1.8, you can simply ignore all Mixer related installation options like follow:
 
