@@ -7,6 +7,10 @@ When writing integration tests it's important to keep in mind:
 
 ## Keeping test times low
 
+### Avoid Creating Suites
+
+If possible, add your test to an existing suite. Creating a new suite means we have to teardown and redeploy Istio. 
+
 ### Re-use echos
 
 Spinning up services for tests is one of the slower pieces of writing a test. Wherever possible, keep this setup in your suite's `Setup` to avoid long test times. 
