@@ -119,3 +119,21 @@ func TestCrossClusterLoadBalancing(t *testing.T) {
     })
 }
 ```
+
+## Taking Advantage of the Framework
+
+### Proper Cleanup
+
+The test framework will dump the current state of pods, proxies and logs on test failures. To take full advantage of this, avoid cleaning up resources with `defer` statements and prefer `ctx.WhenDone`. This will cause the cleanup to execute after the framework has a chance to dump the current state of things. 
+
+```go
+// bad - the config will be removed before we have a chance to dump config; you'll be missing out on valuable debug info
+ctx.Config().ApplyYamlOrFail(ctx, ns, cfg...)
+defer ctx.Config().DeleteYamlOrFail(ctx, ns, cfg...)
+
+// good - we will dump the logs, proxy configs, and pods before we start removing the config under test
+ctx.Config().ApplyYamlOrFail(ctx, ns, cfg...)
+ctx.WhenDone(func() error {
+  return ctx.Config().DeleteYAML(ns, cfg...)
+})
+```
