@@ -137,6 +137,8 @@ ctx.NewSubtest("subtest").Run(func(ctx framework.TestContext) {...})
 
 The test framework will dump the current state of pods, proxies and logs on test failures. To take full advantage of this, avoid cleaning up resources with `defer` statements and prefer `ctx.WhenDone`. This will cause the cleanup to execute after the framework has a chance to dump the current state of things. 
 
+NOTE: `WhenDone` will not be skipped by `--istio.test.nocleanup`. `ctx.Cleanup` or `ctx.CleanupOrFail` should be used for cleanup that can be safely skipped without affecting other tests. 
+
 ```go
 // bad - the config will be removed before we have a chance to dump config; you'll be missing out on valuable debug info
 ctx.Config().ApplyYamlOrFail(ctx, ns, cfg...)
