@@ -71,7 +71,7 @@
 - [Template Dev Guide](Mixer-Template-Dev-Guide)
 - [Using a Custom Adapter](Mixer-Using-a-Custom-Adapter)
 - [Publishing Adapters and Templates to istio.io](Publishing-Adapters-and-Templates-to-istio.io)
-- [Enabling Envoy Ext Authz and gRPC Access Log Service With Mixer](Enabling-Envoy-Ext-Authz-and-gRPC-Access-Log-Service-With-Mixer)
+- [Enabling Envoy Authorization Service and gRPC Access Log Service With Mixer](Enabling-Envoy-Authorization-Service-and-gRPC-Access-Log-Service-With-Mixer)
 
 # Pilot
 
