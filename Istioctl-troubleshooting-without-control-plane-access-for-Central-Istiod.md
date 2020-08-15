@@ -7,12 +7,15 @@ The connection to Central Istiod is secured.  The process to get certificates is
 Set ISTIO_DIR to your Istio source code, e.g. `ISTIO_DIR=~/go/src/istio.io/istio`.
 
 ```bash
-cd /tmp
+cd $ISTIO_DIR/tools/certs
 NICKNAME=itp # Use your control plane cluster name, or a private nickname
-make --makefile $ISTIO_DIR/tools/certs/Makefile ${NICKNAME}-certs-istioctl
+make istioctl-${NICKNAME}-cacerts-k8s
+make istioctl-${NICKNAME}-certs-k8s
+rm istioctl-${NICKNAME}/cert-chain.pem
+cat istioctl-${NICKNAME}/workload-cert.pem istioctl-${NICKNAME}/workload-cert-chain.pem > istioctl-${NICKNAME}/cert-chain.pem
 ```
 
-At this point you have certificates in your ${NICKNAME}-istioctl directory.
+At this point you have certificates in your istioctl-${NICKNAME} directory.
 
 For this tutorial we put the certs in /tmp.  You may want to put them into your $HOME directory.
 
@@ -83,7 +86,7 @@ At this point you no longer require Kubernetes access to the Istio control plane
 Even logged out of Kubernetes, the experimental `version` and `ps` commands will work if you supply flags for the location and security of Istiod XDS:
 
 ```bash
-istioctl x version --xds-address $ISTIOD_ENDPOINT --authority istiod.istio-system.svc --cert-dir ${NICKNAME}-istioctl
+istioctl x version --xds-address $ISTIOD_ENDPOINT --authority istiod.istio-system.svc --cert-dir istioctl-${NICKNAME}
 ```
 
 ## Make these settings the default
@@ -94,7 +97,7 @@ Create an _istioctl_ configuration file.  Istio configuration files are a new, d
 mkdir -p ~/.istioctl
 echo "discoveryAddress: $ISTIOD_ENDPOINT" > ~/.istioctl/config.yaml
 echo "authority: istiod.istio-system.svc" >> ~/.istioctl/config.yaml
-echo "cert-dir: $(pwd)/$NICKNAME-istioctl" >> ~/.istioctl/config.yaml
+echo "cert-dir: $(pwd)/istioctl-$NICKNAME" >> ~/.istioctl/config.yaml
 ```
 
 At this point, the experimental XDS-based Central-Istiod-compatible implementations can be used without flags, like this: `istioctl x version`.
