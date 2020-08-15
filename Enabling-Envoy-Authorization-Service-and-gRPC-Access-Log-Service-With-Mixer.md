@@ -139,10 +139,4 @@ Note, there are some differences between Envoy APIs and Mixer Client:
 
 # Update to 1.8 
 
-When upgrading Istio to 1.8, you can simply ignore all Mixer related installation options like follow:
-
-```bash
-istioctl install --profile=demo
-```
-
-At this point, you are now running istio version 1.8 with a functional Mixer server.
+TODO
