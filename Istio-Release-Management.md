@@ -5,11 +5,6 @@ This page describes the process of creating an Istio release.
 * Create an Istio wiki page for release, for an example, see the [1.6 version](https://github.com/istio/istio/wiki/Istio-Release-1.6)
     + Make sure the wiki reflects the most accurate dates related to important events during the release (for e.g: Code Freeze, Release Dates, Testing Days)
     + Add the names and github handles of release managers
-	 + Start an upgrade notes draft. In 1.6, we found that most of the contributions happened via a [pull request](https://github.com/istio/istio.io/pull/7275).
-    + Start a release notes draft. In 1.6, we found that most of the contributions happened via a [pull request](https://github.com/istio/istio.io/pull/7238). 
-
-> Release notes should be written according to the [release notes schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit#heading=h.qex63c29z2to) 
-
 * Track all [steps](https://github.com/istio/istio/issues/22078) needed to prepare release build and branch. Pull requests for the individual steps can be found in the comments. 
 > :warning: The build tools will initially have to be from master, but this should be updated to the release one as soon as it's built. Examples: https://github.com/istio/common-files/pull/241/files and here: https://github.com/istio/tools/pull/932/files
 * Important milestones during the release:
@@ -30,7 +25,11 @@ This page describes the process of creating an Istio release.
     + Test the base image of Istio: https://hub.docker.com/layers/istio/base/1.5-dev.2/images/sha256-4d3608f0c33d9dabc204929ee953e980c23760e3258f99f4206a4f8b04475fd9?context=explore for vulnerabilities and build a new image. John Howard has the rights to push images to docker hub.
     + Verify that Istio downloads. In 1.6, the URL changed. It might be good for a release manager just to make sure that they can do a quick install. 
 
-# Preparing for Release day:
+# Writing release notes and upgrade notes
+
+* Istio collects release notes and upgrade notes on a per-pull-request basis. For each pull request with user facing changes, the maintainers for a work group add the appropriate release notes. At the end of a release, the [release notes tooling](https://github.com/istio/tools/tree/master/cmd/gen-release-notes) is run to generate the release notes and upgrade notes for a release. These should then be reviewed by the documentation team and release managers. It may be helpful to review the [release notes schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit#heading=h.qex63c29z2to). 
+
+# Preparing for Release day
 
 * Conformance tests should be run for 48 hours before releases. In the past, this has been done by John Howard and Eric Van Norman. The docs team should be contacted at the same time. 
 * Prepare release notes/upgrade notes/release announcement for a given release:
