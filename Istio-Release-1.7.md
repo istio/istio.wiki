@@ -7,7 +7,7 @@ All dates are tentative
 * 1st Async testing day kick off (1 week): July 29th, 2020
 * 2nd Async testing day kick off: August 4th, 2020
 * Code freeze: ~~August 12th, 2020~~ ~~August 13th, 2020~~ August 18th, 2020
-* Release Date: ~~August 14th, 2020~~ ~~August 18th, 2020~~ August 20th, 2020
+* Release Date: ~~August 14th, 2020~~ ~~August 18th, 2020~~ ~~August 20th, 2020~~ August 21th, 2020
 
 
 ## Release Managers
@@ -17,12 +17,6 @@ All dates are tentative
 * Jonh Wendell (Red Hat): [@jwendell](https://github.com/jwendell)
 
 The [Istio Slack](https://istio.slack.com/) channel `#release-17` can be used to reach out the release managers with questions about 1.7 release.
-
-## Release Notes Draft
-- Release Notes Draft: None yet
-- Upgrade Notes Draft: None yet
-
-For any new, user facing changes targeting Istio 1.7, please add a note below. Examples can be found from the previous release: https://istio.io/latest/news/releases/1.6.x/announcing-1.6/. Please format entries following the  [Release Note Schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit).
 
 ## How do I get my changes into the release?
 
