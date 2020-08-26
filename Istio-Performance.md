@@ -5,7 +5,7 @@ Istio performance is measured in several different ways.
 
 2. [Synthetic service graph](https://github.com/istio/tools/tree/master/perf/load) measures performance of a deeply nested synthetic micro-services application. It creates 20 services per name space and typically runs with 20 - 40 namespaces in large a cluster. Here is a v1.1 [Performance dashboard](https://snapshot.raintank.io/dashboard/snapshot/TZAReSckll71gWMB54PBDdqFuN1uLa6e) and the corresponding [Mesh dashboard](https://snapshot.raintank.io/dashboard/snapshot/2KzcqsaZAjnjPGSp7uVgaxZen0zqskxM) using `release-1.1-20190110-09-15` build.
 
-3. [Two pods benchmark test](https://github.com/istio/tools/tree/master/perf/benchmark) runs a focused benchmark for data path performance only.
+3. [Two pods benchmark test](https://github.com/istio/tools/tree/master/perf/benchmark) runs a focused benchmark for data path performance only, which is available at: https://perf.dashboard.istio.io/
 
 ## performance numbers ## 
 ### release-1.1-20190110-09-15 ###
