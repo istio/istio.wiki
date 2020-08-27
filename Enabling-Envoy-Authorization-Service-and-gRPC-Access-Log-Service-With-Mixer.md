@@ -7,10 +7,7 @@ Mixer is fully deprecated since 1.8 release and Istio shifts into the direction 
 Assuming you have Istio installed with Mixer enabled in your cluster, using the similar installation options as the follows:
 
 ```bash
-istioctl install --set profile=demo \
-  --set values.prometheus.enabled=true \
-  --set values.telemetry.v1.enabled=true \
-  --set values.telemetry.v2.enabled=false \
+istioctl install <your options or operator file> \
   --set values.pilot.policy.enabled=true \
   --set components.policy.enabled=true \
   --set components.telemetry.enabled=true  \
@@ -114,10 +111,7 @@ spec:
 With Envoy Access Log and Authorization Service enabled, we can disable Mixer client report and check calls with the follows:
 
 ```bash
-istioctl install --set profile=demo 
-  --set values.prometheus.enabled=true \
-  --set values.telemetry.v1.enabled=false \
-  --set values.telemetry.v2.enabled=false \
+istioctl install <your options or operator file> \
   --set values.pilot.policy.enabled=true \
   --set components.policy.enabled=true \
   --set components.telemetry.enabled=true \
@@ -139,4 +133,10 @@ Note, there are some differences between Envoy APIs and Mixer Client:
 
 # Update to 1.8 
 
-TODO
+When upgrading to Istio 1.8 or any version after that, you can simply run:
+
+```bash
+istioctl upgrade <your options or operator file>
+```
+
+All Mixer related deployments and resources should still be preserved.
