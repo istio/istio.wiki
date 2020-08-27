@@ -2,7 +2,7 @@
 
 The steps below are tested using Istio 1.7.  It won't work in prior Istio releases.
 
-1. Setup required config on remote cluster (c2) using a given ns (istio2).  Deploy the following istio operator config (istiod2-remote.yaml):
+1. Setup required config on remote cluster (c2) using a given ns (istio2).  Deploy the following Istio operator config (istiod2-remote.yaml):
 
 ```
 apiVersion: install.istio.io/v1alpha1
@@ -45,7 +45,8 @@ spec:
         enabled: false
 ```
 
-You may generate the yaml using istioctl cmd, then deploy it:  
+You may generate the yaml using istioctl cmd, then deploy it:
+
 ```
 go run "${GOPATH}"/src/istio.io/istio/istioctl/cmd/istioctl/main.go manifest generate -f istiod2-remote.yaml --charts manifests > ../testingdir/istiod2-remote-deploy.yaml
 ```
@@ -60,12 +61,15 @@ k create secret generic istio-kubeconfig --from-file=/Users/linsun/go/src/istio.
 
 Note: 
 - base is not enabled, you need to create `istiod-service-account` in ns istio2 first.
+
 ```
 k create sa istiod-service-account -n istio2
 ```
-- You may generate the yaml using istioctl cmd, then deploy it:  
+
+- You may generate the yaml using istioctl cmd, then deploy it:
+
 ```
-go run "${GOPATH}"/src/istio.io/istio/istioctl/cmd/istioctl/main.go manifest generate -f istiod-cluster.yaml --charts manifests > ../testingdir/istiod-cluster-deploy.yaml
+istioctl manifest generate -f istiod-cluster.yaml --charts manifests > ../testingdir/istiod-cluster-deploy.yaml
 ```
 
 sample istiod-cluster.yaml
@@ -109,7 +113,9 @@ spec:
           enabled: false
 ```
 
-4. Deploy min profile of Istio plus ingress gw on control plane cluster so that istiod can be exposed on its ingress gateway, e.g. minimal-istio1.yaml below.
+### Deploy Istio mesh on External control plane cluster to manage traffic to Istiod deployments.
+
+4. Deploy min profile of Istio plus ingress gw (or default profile) on control plane cluster so that istiod can be exposed on its ingress gateway, e.g. minimal-istio1.yaml below.
 
 ```
 apiVersion: install.istio.io/v1alpha1
@@ -164,8 +170,9 @@ spec:
 ```
 
 Generate the deploy-able yaml file and deploy it:
+
 ```
-go run "${GOPATH}"/src/istio.io/istio/istioctl/cmd/istioctl/main.go manifest generate -f minimal-istio1.yaml --charts manifests > ../testingdir/minimal-istio1-deploy.yaml
+istioctl manifest generate -f minimal-istio1.yaml --charts manifests > ../testingdir/minimal-istio1-deploy.yaml
 ```
 
 5. Expose istiod deployed in istio2 ns on the istio ingress gw deployed from minimal profile.  Deploy the following config:
