@@ -27,7 +27,7 @@ select Preferences).
 
    * Click on the _General tab_ under _Preferences_
    * The option _Securely store Docker logins in macOS keychain_ is enabled by 
-     default. Disable it. 
+     default. Disable it. If the field is grayed out, see this [workaround](https://github.com/docker/for-mac/issues/3774#issuecomment-589989238). 
    * This creates a plaintext-passwords.json under your Docker home directory 
      which contains the encoded credentials needed to login to Docker hub. The build 
      tooling will find the password and pass it into the build container.
