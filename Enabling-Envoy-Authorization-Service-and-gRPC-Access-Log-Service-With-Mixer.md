@@ -123,6 +123,7 @@ Now Envoy is configured to do Check and Report with Mixer server through its nat
 
 Note, there are some differences between Envoy APIs and Mixer Client:
 
+- Due to limitation of Envoy gRPC service, which requires destination cluster to be a static cluster, ext authz check request and gRPC access log have to be plain text. To work around this, a [bootstrap override](https://github.com/istio/istio/tree/master/samples/custom-bootstrap) is needed to register a static upstream cluster with mTLS transport security context, which will be referenced by the EnvoyFilter configuration above.
 - Report from Envoy access log API does not have `context.reporter.kind` attribute, thus it is always set to `unknown`.
 - `context.reporter.uid` is always set to `envoy_accesslog_service` in report from Envoy Access Log service. This allows you to distinguish during the time when there are double reports, which could be used for migration when both Envoy gRPC Access Log Service and Mixer Client Report are enabled.
 - Since Envoy ext authz filter does not have client cache, it will make a check call to `istio-policy` for every request going through, so `istio-policy` deployment will need more resources than running with Mixer client.
