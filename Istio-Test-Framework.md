@@ -118,7 +118,7 @@ Several flags are available to customize the behavior, such as:
 | istio.test.pullpolicy | `Always` | Common image pull policy to use when deploying container images. If not specified `PULL_POLICY` environment value will be used. Defaults to `Always` |
 | istio.test.nocleanup | `false` | Do not cleanup resources after test completion. |
 | istio.test.ci | `false` | Enable CI Mode. Additional logging and state dumping will be enabled. |
-| istio.test.kube.config | `~/.kube/config` | Location of the kube config file to be used. |
+| istio.test.kube.config | `~/.kube/config` | List of locations of kube config files to be used. If more than one kubeconfig is supplied, the tests are run in multicluster mode. |
 | istio.test.kube.minikube | `false` | If `true` access to the ingress will be via nodeport. Should be set to `true` if running on Minikube. |
 | istio.test.kube.systemNamespace | `istio-system` | Deprecated, namespace for Istio deployment. If '', the namespace is generated with the prefix "istio-system-". |
 | istio.test.kube.istioNamespace | `istio-system` | Namespace in which Istio ca and cert provisioning components are deployed. |
@@ -131,6 +131,8 @@ Several flags are available to customize the behavior, such as:
 | istio.test.kube.helm.chartDir | `$(ISTIO)/install/kubernetes/helm/istio` | |
 | istio.test.kube.helm.valuesFile | `values-e2e.yaml` | The name of a file (relative to `istio.test.kube.helm.chartDir`) to provide Helm values. |
 | istio.test.kube.helm.values | `''` | A comma-separated list of helm values that will override those provided by `istio.test.kube.helm.valuesFile`. These are overlaid on top of a map containing the following: `global.hub=${HUB}`, `global.tag=${TAG}`, `global.proxy.enableCoreDump=true`, `global.mtls.enabled=true`,`galley.enabled=true`. |
+| istio.test.kube.controlPlaneTopology | `''` | Specifies the mapping for each cluster to the cluster hosting its control plane. The value is a comma-separated list of the form \<clusterIndex>:\<controlPlaneClusterIndex>, where the indexes refer to the order in which a given cluster appears in the 'istio.test.kube.config' flag. This topology also determines where control planes should be deployed. If not specified, the default is to deploy a control plane per cluster (i.e. `replicated control planes') and map every cluster to itself (e.g. 0:0,1:1,...). |
+| istio.test.kube.networkTopology | `''` | Specifies the mapping for each cluster to it's network name, for multi-network scenarios. The value is a comma-separated list of the form \<clusterIndex>:\<networkName>, where the indexes refer to the order in which a given cluster appears in the 'istio.test.kube.config' flag. If not specified, network name will be left unset |
 
 ### MacOS problems
 
