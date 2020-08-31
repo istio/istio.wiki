@@ -8,7 +8,6 @@ Assuming you have Istio installed with Mixer enabled in your cluster, using the 
 
 ```bash
 istioctl install <your options or operator file> \
-  --set values.pilot.policy.enabled=true \
   --set components.policy.enabled=true \
   --set components.telemetry.enabled=true  \
   --set meshConfig.disablePolicyChecks=false \
@@ -112,7 +111,6 @@ With Envoy Access Log and Authorization Service enabled, we can disable Mixer cl
 
 ```bash
 istioctl install <your options or operator file> \
-  --set values.pilot.policy.enabled=true \
   --set components.policy.enabled=true \
   --set components.telemetry.enabled=true \
   --set meshConfig.disablePolicyChecks=true \
@@ -125,11 +123,14 @@ Now Envoy is configured to do Check and Report with Mixer server through its nat
 
 Note, there are some differences between Envoy APIs and Mixer Client:
 
-- Report from Envoy access log API does not have `context.reporter.kind` attribute, thus it is always set to `inbound` (TODO: update the default to `unknown`).
+- Report from Envoy access log API does not have `context.reporter.kind` attribute, thus it is always set to `unknown`.
 - `context.reporter.uid` is always set to `envoy_accesslog_service` in report from Envoy Access Log service. This allows you to distinguish during the time when there are double reports, which could be used for migration when both Envoy gRPC Access Log Service and Mixer Client Report are enabled.
-- Access Log service configuration requires headers to be specified in the configurations above. This can be seen with `:authority` and `content-type` in the example configuration above. It uses `content-type` to distinguish between http and grpc and `:authority` to get the request host attribute.
+- Since Envoy ext authz filter does not have client cache, it will make a check call to `istio-policy` for every request going through, so `istio-policy` deployment will need more resources than running with Mixer client.
+- Access Log service configuration requires headers to be specified in the configurations. This can be seen with `:authority` and `content-type` in the example configuration above. It uses `content-type` to distinguish between http and grpc and `:authority` to get the request host attribute.
 - Mixer is periodic report for TCP connections but for Envoy Access Log service it only reports when connection closes.
-- `connection.mtls` is also set to `unknown` with Access Log Service.
+- Some noticeable attributes differences:
+  * Envoy ext authz check misses the following attributes: `connection.mtls`, `context.proxy_version`, `context.reporter.uid`, `destination.service.*`.
+  * Envoy gRPC access log misses the following attributes: `connection.mtls`. `connection.requested_server_name`, `context.proxy_version`, `context.reporter.uid`, `destination.service.uid`, `istio_authn`, `request.auth.principal`.
 
 # Update to 1.8 
 
