@@ -124,7 +124,7 @@ Now Envoy is configured to do Check and Report with Mixer server through its nat
 Note, there are some differences between Envoy APIs and Mixer Client:
 
 - Due to limitation of Envoy gRPC service, which requires destination cluster to be a static cluster, ext authz check request and gRPC access log have to be plain text. To work around this, a [bootstrap override](https://github.com/istio/istio/tree/master/samples/custom-bootstrap) is needed to register a static upstream cluster with mTLS transport security context, which will be referenced by the EnvoyFilter configuration above.
-- Report from Envoy access log API does not have `context.reporter.kind` attribute, thus it is always set to `unknown`.
+- Report and check call from Envoy APIs do not have `context.reporter.kind` attribute, thus it is always set to `inbound`.
 - `context.reporter.uid` is always set to `envoy_accesslog_service` in report from Envoy Access Log service. This allows you to distinguish during the time when there are double reports, which could be used for migration when both Envoy gRPC Access Log Service and Mixer Client Report are enabled.
 - Since Envoy ext authz filter does not have client cache, it will make a check call to `istio-policy` for every request going through, so `istio-policy` deployment will need more resources than running with Mixer client.
 - Access Log service configuration requires headers to be specified in the configurations. This can be seen with `:authority` and `content-type` in the example configuration above. It uses `content-type` to distinguish between http and grpc and `:authority` to get the request host attribute.
@@ -132,6 +132,8 @@ Note, there are some differences between Envoy APIs and Mixer Client:
 - Some noticeable attributes differences:
   * Envoy ext authz check misses the following attributes: `connection.mtls`, `context.proxy_version`, `context.reporter.uid`, `destination.service.*`.
   * Envoy gRPC access log misses the following attributes: `connection.mtls`. `connection.requested_server_name`, `context.proxy_version`, `context.reporter.uid`, `destination.service.uid`, `istio_authn`, `request.auth.principal`.
+
+Here are example attributes bags generated from Envoy [Ext Authz check](https://gist.github.com/bianpengyuan/d93eb7f8a6dde3e3dd5c666f190021b1) and [gRPC access log report](https://gist.github.com/bianpengyuan/637dc199276cd1d40171f81f07bfb813).
 
 # Update to 1.8 
 
