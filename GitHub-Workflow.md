@@ -12,6 +12,7 @@ although other workflows are also valid.
 - [Branching strategy](#branching-strategy)
 - [Getting a code review](#getting-a-code-review)
 - [When to retain commits and when to squash](#when-to-retain-commits-and-when-to-squash)
+- [Using Github Projects](#using-github-projects)
 
 ## Fork a repository
 
@@ -132,3 +133,13 @@ feedback. Doing so results in an inability to see what has changed between
 revisions of the PR. Instead submit additional commits until the PR is
 suitable for merging. Once the PR is suitable for merging, the commits will
 be squashed to simplify the commit.
+
+## Using Github Projects
+
+Issue priorities are managed by the [Prioritization](https://github.com/orgs/istio/projects/6) GitHub project.
+
+Issue priority can be set by:
+* Dragging cards on the project board to modify issues already prioritized.
+* Selecting "Add cards" will list all issues not currently prioritized, which can then be dragged into the appropriate column. This can be filtered by standard GitHub queries, such as `is:open is:issue label:"area/test and release"`
+* From an issue directly. Under "Projects", add it to the Prioritization project, then assign it a priority.
+
