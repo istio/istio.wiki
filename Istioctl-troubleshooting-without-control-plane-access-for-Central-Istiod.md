@@ -1,5 +1,27 @@
 # How to get `istioctl version` (and friends) working under Central Istiod.
 
+## Token method
+
+As of 1.8-dev Istio, no certificates are needed.
+
+Use `istioctl experimental proxy-status --xds-address istio.cloudprovider.example.com:15012` to get the proxy-status from external Istiod.  (If your Istio control plane is not external you may leave off the `--xds-address` flag.)
+
+### Make your external Istiod endpoint the default
+
+Create an _istioctl_ configuration file.  Istio configuration files are a new, dark-launched feature of Istio 1.7.
+
+```bash
+mkdir -p ~/.istioctl
+echo "discoveryAddress: $ISTIOD_ENDPOINT" > ~/.istioctl/config.yaml
+```
+
+At this point, the experimental XDS-based External Istiod commands can be used without flags, like this: `istioctl x version`.
+
+
+## Non-Kubernetes method
+
+Certificates can be used to access the control plane without Kubernetes.  This method is not recommended, but is documented here to show how Istio can be used without Kubernetes.
+
 The connection to Central Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where Central Istiod is running to create certificates and expose XDS.
 
 ## First, create certificates for the control plane cluster
