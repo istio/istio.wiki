@@ -17,6 +17,7 @@ echo "discoveryAddress: $ISTIOD_ENDPOINT" > ~/.istioctl/config.yaml
 
 At this point, the experimental XDS-based External Istiod commands can be used without flags, like this: `istioctl x version`.
 
+**YOU DO NOT NEED TO CONTINUE FUTHER WITH THESE INSTRUCTIONS.**
 
 ## Non-Kubernetes method
 
