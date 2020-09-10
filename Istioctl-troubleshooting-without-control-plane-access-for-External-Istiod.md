@@ -1,54 +1,18 @@
 # How to get `istioctl version` (and friends) working under External Istiod.
 
-## Token method
+Istio 1.8 will not expose the older insecure debug endpoints that depended on K8s port forwarding for security.
 
-As of 1.8-dev Istio, no certificates are needed.
+If the Istio control plane runs in your own cluster nothing changes.
 
-Use `istioctl experimental proxy-status --xds-address istio.cloudprovider.example.com:15012` to get the proxy-status from external Istiod.  (If your Istio control plane is not external you may leave off the `--xds-address` flag.)
+## Exposing an external control plane for _istioctl_ troubleshooting
 
-### Make your external Istiod endpoint the default
-
-Create an _istioctl_ configuration file.  Istio configuration files are a new, dark-launched feature of Istio 1.7.
-
-```bash
-mkdir -p ~/.istioctl
-echo "discoveryAddress: $ISTIOD_ENDPOINT" > ~/.istioctl/config.yaml
-```
-
-At this point, the experimental XDS-based External Istiod commands can be used without flags, like this: `istioctl x version`.
-
-**YOU DO NOT NEED TO CONTINUE FUTHER WITH THESE INSTRUCTIONS.**
-
-## Non-Kubernetes method
-
-Certificates can be used to access the control plane without Kubernetes.  This method is not recommended, but is documented here to show how Istio can be used without Kubernetes.
-
-The connection to external Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where external Istiod is running to create certificates and expose XDS.
-
-## First, create certificates for the control plane cluster
-
-Set ISTIO_DIR to your Istio source code, e.g. `ISTIO_DIR=~/go/src/istio.io/istio`.
-
-```bash
-cd $ISTIO_DIR/tools/certs
-NICKNAME=itp # Use your control plane cluster name, or a private nickname
-make istioctl-${NICKNAME}-cacerts-k8s
-make istioctl-${NICKNAME}-certs-k8s
-rm istioctl-${NICKNAME}/cert-chain.pem
-cat istioctl-${NICKNAME}/workload-cert.pem istioctl-${NICKNAME}/workload-cert-chain.pem > istioctl-${NICKNAME}/cert-chain.pem
-```
-
-At this point you have certificates in your istioctl-${NICKNAME} directory.
-
-For this tutorial we put the certs in /tmp.  You may want to put them into your $HOME directory.
-
-## Next, expose Istio XDS
+If your control plane is hosted outside your mesh, and you do not have Kubernetes API access to it, Istiod must be securely exposed.
 
 - Developers' Note: If you are developing just use `kubectl -n istio-system port-forward deployment/istiod 15012` for testing.
 
 We will use Istio to expose Istio itself via a gateway.
 
-The script below exposes the Istiod port 15012 to the outside world.  Anyone attempting to contact will need certificates such as the ones we created in the previous step to contact Istiod XDS.
+The script below exposes the Istiod port 15012 to the outside world.  Anyone attempting to contact will need certificates or Kubernetes tokens to contact Istiod XDS.  I will show the client set up in the next step.
 
 ``` bash
 kubectl apply -f - <<EOF
@@ -93,20 +57,73 @@ spec:
 EOF
 ```
 
-## Secure external Istiod endpoint
-
-- Developers' Note: Use `ISTIOD_ENDPOINT=localhost:15012` for testing with `kubectl port-forward` or local `pilot-discovery` testing
+At this point, the outside world can contact Istiod, but TLS is used.
 
 Get your exposed Istio XDS endpoint address:
 
 ```bash
 INGRESS_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
 ISTIOD_ENDPOINT=$INGRESS_HOST:15433
+echo External Istiod endpoint is $ISTIOD_ENDPOINT
 ```
+
+This address is the one to give users.
+
+We must now configure a client to use one of the two security methods.
+
+## Token method
+
+As of 1.8-dev _istioctl_, no certificates are needed.
+
+Use `istioctl experimental proxy-status --xds-address istio.cloudprovider.example.com:15012` to get the proxy-status from external Istiod.  (If your Istio control plane is not external you may leave off the `--xds-address` flag.)
+
+That's all.  There is no need to create certificates.  _istioctl_ does need access to a Kubernetes cluster managed by an external Istiod control plane.
+
+### Make your external Istiod endpoint the default
+
+Create an _istioctl_ configuration file.  Istio configuration files are a new, dark-launched feature of Istio 1.7.
+
+```bash
+mkdir -p ~/.istioctl
+echo "discoveryAddress: $ISTIOD_ENDPOINT" > ~/.istioctl/config.yaml
+```
+
+At this point, the experimental XDS-based External Istiod commands can be used without flags, like this: `istioctl x version`.
+
+**YOU DO NOT NEED TO CONTINUE FUTHER WITH THESE INSTRUCTIONS.**
+
+## Non-Kubernetes method
+
+Certificates can be used to access the control plane without Kubernetes.  This method is not recommended, but is documented here to show how Istio can be used without Kubernetes.
+
+The connection to external Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where external Istiod is running to create certificates and expose XDS.
+
+## First, create certificates for the control plane cluster
+
+This step requires admin access to the cluster running external Istiod.
+
+Set ISTIO_DIR to your Istio source code, e.g. `ISTIO_DIR=~/go/src/istio.io/istio`.
+
+```bash
+cd $ISTIO_DIR/tools/certs
+NICKNAME=itp # Use your control plane cluster name, or a private nickname
+make istioctl-${NICKNAME}-cacerts-k8s
+make istioctl-${NICKNAME}-certs-k8s
+rm istioctl-${NICKNAME}/cert-chain.pem
+cat istioctl-${NICKNAME}/workload-cert.pem istioctl-${NICKNAME}/workload-cert-chain.pem > istioctl-${NICKNAME}/cert-chain.pem
+```
+
+At this point you have certificates in your istioctl-${NICKNAME} directory.
+
+For this tutorial we put the certs in /tmp.  You may want to put them into your $HOME directory.
+
+## Secure external Istiod endpoint
+
+- Developers' Note: Use `ISTIOD_ENDPOINT=localhost:15012` for testing with `kubectl port-forward` or local `pilot-discovery` testing
 
 At this point you no longer require Kubernetes access to the Istio control plane.  Everything from here down should work without $KUBECONFIG or ~/.kube/config.
 
-Even logged out of Kubernetes, the experimental `version` and `ps` commands will work if you supply flags for the location and security of Istiod XDS:
+Even logged out of Kubernetes, the experimental `version` and `ps` commands will work if you supply flags for the location and security of Istiod XDS.  Using the $ISTIO_ENDPOINT defined above,
 
 ```bash
 istioctl x version --xds-address $ISTIOD_ENDPOINT --authority istiod.istio-system.svc --cert-dir istioctl-${NICKNAME}
@@ -143,6 +160,6 @@ In Istio 1.8 we intend to replace the legacy versions with the experimental vers
 
 Log back into Kubernetes.
 
-Do `kubectl -n istio-system delete vs istiod-xds` and `kubectl -n istio-system delete gw istiod-xds-gateway` to un-expose your Istio XDS.
+Adminstrators can do `kubectl -n istio-system delete vs istiod-xds` and `kubectl -n istio-system delete gw istiod-xds-gateway` to un-expose their Istio XDS.
 
-Do `rm ~/.istioctl/config.yaml` to remove your _istioctl_ configuration defaults.
+Users can do `rm ~/.istioctl/config.yaml` to remove _istioctl_ configuration defaults.
