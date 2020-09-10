@@ -1,4 +1,4 @@
-# How to get `istioctl version` (and friends) working under Central Istiod.
+# How to get `istioctl version` (and friends) working under External Istiod.
 
 ## Token method
 
@@ -23,7 +23,7 @@ At this point, the experimental XDS-based External Istiod commands can be used w
 
 Certificates can be used to access the control plane without Kubernetes.  This method is not recommended, but is documented here to show how Istio can be used without Kubernetes.
 
-The connection to Central Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where Central Istiod is running to create certificates and expose XDS.
+The connection to external Istiod is secured.  The process to get certificates is not part of `istioctl`.  You need a dev environment and access to the cluster where external Istiod is running to create certificates and expose XDS.
 
 ## First, create certificates for the control plane cluster
 
@@ -93,7 +93,7 @@ spec:
 EOF
 ```
 
-## Secure Central Istiod endpoint
+## Secure external Istiod endpoint
 
 - Developers' Note: Use `ISTIOD_ENDPOINT=localhost:15012` for testing with `kubectl port-forward` or local `pilot-discovery` testing
 
@@ -123,13 +123,13 @@ echo "authority: istiod.istio-system.svc" >> ~/.istioctl/config.yaml
 echo "cert-dir: $(pwd)/istioctl-$NICKNAME" >> ~/.istioctl/config.yaml
 ```
 
-At this point, the experimental XDS-based Central-Istiod-compatible implementations can be used without flags, like this: `istioctl x version`.
+At this point, the experimental XDS-based external Istiod compatible implementations can be used without flags, like this: `istioctl x version`.
 
 - Developers' Note: To see the other _istioctl_ configurable parameters, use `istioctl x config list`.
 
 ## Replace the regular `version` and `ps` commands with the experimental XDS-based implementations
 
-Turn on an experimental dark-launched feature to replace the cluster-based implementations with the experimental implementations that support Central Istiod.
+Turn on an experimental dark-launched feature to replace the cluster-based implementations with the experimental implementations that support external Istiod.
 
 ```bash
 echo "prefer-experimental: true" >> ~/.istioctl/config.yaml
