@@ -5,7 +5,7 @@ All dates are tentative
 * Branch Cut/Feature Freeze: October 20th, 2020.
 * Community Test Week #1: October 21st, 2020
 * Community Test Week #2: October 28th, 2020
-* Code Freeze: October 2nd, 2020
+* Code Freeze: November 2nd, 2020
 * Release Date: November 10th, 2020
 
 
