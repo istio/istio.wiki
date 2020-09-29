@@ -65,6 +65,142 @@ The Istio logging package supports four logging levels:
 By default, errors, warnings, and informational data is emitted, while debug is only enabled 
 when a component is started with particular options.
 
+### Log message composition
+
+Good user facing errors/warnings are:
+
+- **Few**: Errors and Warnings should represent consequential conditions that the user cares about. Logs should only be emitted at error level for things that are intended for the user to see and act upon.
+- **Clear and Precise**: Clearly and concisely state what went wrong.
+- **Unambiguous**: When the error is emitted something really is wrong, not “something is only wrong if you see this
+error repeatedly, along with another error”. Ambiguities should preferably be resolved in the code (e.g. check if the error repeats, other condition is present etc.) If this is not possible, use a warning instead.
+- **Actionable**: Suggest next steps to the user.
+- **Contextual**: Give the user enough context to drill down further (e.g. YAML line number of error), and also find
+more detailed background information (e.g. error ID, URL).
+
+This advice applies to all log statements, but is especially critical for any message a user is expected to see and
+act upon. Code reviewers should and approvers should pay attention that log messages and errors follow these
+guidelines. 
+
+In many cases, it's preferable to use the [error dictionary](#error-dictionary) because it is reviewed by working groups
+that have expertise in writing good logging messages. The error dictionary also improves style consistency and
+maintainability.
+
+### Structured logging
+
+The log package supports structured logging through the WithLabels() function, available both at scope and global
+level. Structured logging is useful for situations where some persistent context is desired for a set of
+log statements, especially if log output is interleaved due to concurrency.
+
+Example:
+
+```go
+// assume some local scope has been defined already in the package e.g. "installer"
+var (
+        scope = log.RegisterScope("installer", "Messages related to installation and upgrade", 0)
+)
+
+func MyHandler(userID, contextID string) {
+    // WithLabels returns a copy of scope so other "installer" logs are not affected.
+    scope = scope.WithLabels("userID", userID, "contextID", contextID)
+    scope.Debug("Something happened")
+}
+```
+
+Output:
+
+```
+<timestamp> debug   installer   Something happened  userID=<some value> contextID=<some other value>
+
+or JSON:
+
+{
+    ...
+    "msg": "Something happened"
+    "userID": "<some value>"
+    "contextID": "<some other value>"
+}
+```
+
+Note: WithLabels() is a direct replacement for zap.Field structured logging:
+```go
+  // no longer supported
+  scope.Debug("Hello", zap.String("foo", "bar") 
+  
+  // use WithLabels() instead
+  scope.WithLabels("foo", "bar").Debug("Hello")))
+```
+
+### Error dictionary
+
+The log package output functions (Fatal*, Error*, Warn* etc.) now accept an optional first parameter, a
+[*structured.Error](https://github.com/istio/pkg/blob/master/structured/structured.go) type. 
+Defining a structured.Error entry in the [dictionary file](https://github.com/istio/istio/blob/master/pkg/errdict/errdict.go)
+is appropriate for most user facing errors. First, fill out all applicable fields in a structured.Error entry in
+the [dictionary file](https://github.com/istio/istio/blob/master/pkg/errdict/errdict.go): 
+
+```go
+var (
+        OperatorFailedToGetObjectFromAPIServer = &structured.Error{
+        MoreInfo: "Failed to get an object from the Kubernetes API server, because of a transient " +
+                "API server error or the object no longer exists.",
+        Impact: OperatorImpactFailedToGetObjectFromAPIServer,
+        LikelyCause: formatCauses(LikelyCauseAPIServer) + " " + TransiencePermanentForInstall,
+        Action: "If the error is because the object was deleted, it can be safely ignored. Otherwise, if the " +
+                "error persists, " + ActionCheckBugList,
+)
+```
+
+This file contains macros and definitions for many common scenarios to reduce repeating the same thing in slightly
+different ways. Rather than writing verbose errors in an inconsistent way, many errors can be composed with existing
+common text constants.
+The second step is to actually use the error in a logging statement:
+
+```go
+    scope.Warnf(errdict.OperatorFailedToGetObjectFromAPIServer, "action X error: %v", err)
+```
+
+In this case, the logging is at Warn level because the error may be transient. The call will output the full error string in the logs:
+
+```
+Failed to get an object from the Kubernetes API server, because of a transient API server error or the object no longer exists. If the error is transient, the impact is low. If permanent, updates for the objects cannot be processed leading to an out of sync control plane. The likely cause is a problem with the Kubernetes API server. If the error occurred immediately after installation, it is likely permanent.
+If the error is because the object was deleted, it can be safely ignored. If this error persists, see https://istio.io/latest/about/bugs/ for possible solutions.
+```
+
+The logging handler can output the dictionary error entry in a variety of formats depending on configuration. A likely
+future format will be a URL with error code, pointing to a page with the above paragraph.
+
+The *structured.Error implements both the error#Error and error#Unwrap interfaces and can be returned from any
+function while retaining full type semantics when it's actually logged. This is important because error context often
+originates deep in the stack and can be lost at the logging site when the error is logged. 
+For example:
+
+```go
+func MainFunction() {
+    if err := calledFunction(); err != nil {
+        var ie *structured.Error
+        # logger must call As() to retrieve wrapped error
+        errors.As(eWrap, &ie) 
+        s.Errorf(ie, "calledFunction returned an error: %v", err)
+    }
+    ...
+}
+
+func calledFunction() error {
+    ...
+    // NOTE: %w verb must be used with annotations. See https://blog.golang.org/go1.13-errors.
+    if err := deeperCalledFuction(); err != nil {
+        return fmt.Errorf("deeperCalledFunction returned an error: %w", err)
+    }
+}
+
+func deeperCalledFuction() error {
+    ...
+    return errdict.OperatorFailedToGetObjectFromAPIServer
+}
+```
+
+### Performance
+
 The Istio logging package is built on top of the Zap logger and thus inherits its efficiency and
 flexibility. In any high performance paths, prefer to use the
 [Error](https://godoc.org/istio.io/pkg/log#Error),
