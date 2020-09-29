@@ -161,9 +161,13 @@ The second step is to actually use the error in a logging statement:
 
 In this case, the logging is at Warn level because the error may be transient. The call will output the full error string in the logs:
 
-```
-Failed to get an object from the Kubernetes API server, because of a transient API server error or the object no longer exists. If the error is transient, the impact is low. If permanent, updates for the objects cannot be processed leading to an out of sync control plane. The likely cause is a problem with the Kubernetes API server. If the error occurred immediately after installation, it is likely permanent.
-If the error is because the object was deleted, it can be safely ignored. If this error persists, see https://istio.io/latest/about/bugs/ for possible solutions.
+```text
+Failed to get an object from the Kubernetes API server, because of a transient API server error  
+or the object no longer exists. If the error is transient, the impact is low. If permanent, updates  
+for the objects cannot be processed leading to an out of sync control plane. The likely cause is a  
+problem with the Kubernetes API server. If the error occurred immediately after installation, it is  
+likely permanent. If the error is because the object was deleted, it can be safely ignored. If this  
+error persists, see https://istio.io/latest/about/bugs/ for possible solutions.
 ```
 
 The logging handler can output the dictionary error entry in a variety of formats depending on configuration. A likely
