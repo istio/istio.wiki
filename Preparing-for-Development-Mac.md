@@ -8,9 +8,12 @@ that need to be satisfied are `make` and `docker`.
 
 ### Setting up Docker
 
-* To download and install Docker, follow the instructions. 
+**WARNING:** Newer versions of Docker have changed the way the Docker socket, used in the build container, works. If you see an error like:
+`Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock:...`, try setting the environment variable: `DOCKER_SOCKET_MOUNT=-v /var/run/docker.sock.raw:/var/run/docker.sock`
   
-**Note:** At this time please do not run Docker Edge as the steps to disable secure storing of credentials don't seem to work. Instead run a stable version of Docker. I do notice the latest Stable version, 2.2.0.0, doesn't allow me to disable the setting. I'm not sure if it's because I had it enabled previously and maybe it's finding passwords in the Keychain.
+**Note:** At this time please do not run Docker Edge as the steps to disable secure storing of credentials don't seem to work. Instead run a stable version of Docker. I do notice the latest Stable version, 2.2.0.0, doesn't allow me to disable the setting. I'm not sure if it's because I had it enabled previously and maybe it's finding passwords in the Keychain. There is a workaround to create the password file in case you can't disable the credentials.
+
+* To download and install Docker, follow the instructions. 
 
 * If you do not yet have a Docker ID account, you can follow these steps to create 
 one. This ID will be used in a later step when setting up the Docker HUB environment 
