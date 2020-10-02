@@ -12,7 +12,7 @@ All dates are tentative
 ## Release Managers
 
 * Greg Hanson (IBM): [@GregHanson](https://github.com/GregHanson)
-* Nicolas Aragon (TODO): [@nicolasaragon](https://github.com/nicolasaragon)
+* Nicolas Aragon (Google): [@nicolasaragon](https://github.com/nicolasaragon)
 * Peter Bian (Google): [@bianpengyuan](https://github.com/bianpengyuan)
 
 ## Release Notes Draft
