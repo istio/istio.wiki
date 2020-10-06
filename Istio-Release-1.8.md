@@ -15,11 +15,9 @@ All dates are tentative
 * Nicolas Aragon (Google): [@nicolasaragon](https://github.com/nicolasaragon)
 * Peter Bian (Google): [@bianpengyuan](https://github.com/bianpengyuan)
 
-## Release Notes Draft
-* 1.8 Release Notes Draft: TODO
-* Upgrade Notes Draft: TODO
+## Release Notes 
 
-For any new, user facing changes targeting Istio 1.8, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes. Please format entries following the  [Release Note Schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit).
+Release Notes are now generated automatically as part of the release process.  When submitting a PR with new, user facing changes, the PR should include a Release Note following the steps [here](https://github.com/istio/istio/tree/master/releasenotes#istio-release-notes).
 
 ## How do I get my changes into the release?
 
