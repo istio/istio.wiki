@@ -262,8 +262,9 @@ If you see a flaky test, file an issue - or even better, a PR fixing the issue. 
 To reproduce test flakes locally, use the [stress](https://godoc.org/golang.org/x/tools/cmd/stress) tool. For example, to test the `TestFoo` test:
 
 ```shell
+$ go get -u golang.org/x/tools/cmd/stress
 $ go test -c -race -o stress.test ./my/test/package
-$ stress -p 256 ./stress.test -run 'TestFoo'
+$ stress -p 256 ./stress.test -test.run=TestFoo
 ```
 
 This will run the TestFoo test repeatedly with parallelism determined by the `-p` flag.
