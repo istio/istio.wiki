@@ -70,17 +70,18 @@ kubectl cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 On Istio 1.6+
 ```
 export POD=pod-name
-kubectl exec "$POD" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"
+export NS=istio-system
+kubectl exec "$POD" -n "$NS" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"
 sleep 15
-kubectl exec "$POD" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"
+kubectl exec "$POD" -n "$NS" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"
 rm -rf /tmp/envoy
-kubectl cp "$POD":/etc/istio/proxy/ /tmp/envoy -c istio-proxy
-kubectl cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
-kubectl cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
+kubectl cp -n "$NS" "$POD":/var/lib/istio/data /tmp/envoy -c istio-proxy
+kubectl cp -n "$NS" "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
+kubectl cp -n "$NS" "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 ```
 
 ### CPU Profile
-Similar to Memory but take ingressgateway for example
+Similar to Memory:
 
 ```
 export POD=istio-ingressgateway-XXXX
@@ -89,16 +90,16 @@ kubectl -n ${NS} exec "$POD" -c istio-proxy -- sh -c 'sudo mkdir -p /var/log/env
 sleep 15
 kubectl -n ${NS} exec "$POD" -c istio-proxy -- sh -c 'curl -X POST -s "http://localhost:15000/cpuprofiler?enable=n"'
 rm -rf /tmp/envoy
-kubectl -n ${NS} cp "$POD":/var/log/envoy/ /tmp/envoy -c istio-proxy
+kubectl -n ${NS} cp "$POD":/var/lib/istio/data /tmp/envoy -c istio-proxy
 kubectl -n ${NS} cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
 kubectl -n ${NS} cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 ```
 
 ### Visualize profile [pprof installation](https://github.com/google/pprof#building-pprof)
 ```
-PPROF_BINARY_PATH=/tmp/envoy/lib/ go tool pprof -pdf /tmp/envoy/lib/envoy ./envoy.prof
+PPROF_BINARY_PATH=/tmp/envoy/lib/ go tool pprof -pdf /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
 Or, interactively
 ```
-PPROF_BINARY_PATH=/tmp/envoy/lib/ go tool pprof -http=localhost:8000 /tmp/envoy/lib/envoy ./envoy.prof
+PPROF_BINARY_PATH=/tmp/envoy/lib/ go tool pprof -http=localhost:8000 /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
