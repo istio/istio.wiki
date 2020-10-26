@@ -96,10 +96,13 @@ kubectl -n ${NS} cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-pr
 ```
 
 ### Visualize profile [pprof installation](https://github.com/google/pprof#building-pprof)
+
+Install [pprof](https://github.com/google/pprof), then run:
+
 ```
-PPROF_BINARY_PATH=/tmp/envoy/lib/ go tool pprof -pdf /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
+PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -pdf /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
 Or, interactively
 ```
-PPROF_BINARY_PATH=/tmp/envoy/lib/ go tool pprof -http=localhost:8000 /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
+PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -http=localhost:8000 /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
