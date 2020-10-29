@@ -2,13 +2,14 @@
 
 > Dev releases aren't meant for general consumption
 
-Daily releases are published to https://gcsweb.istio.io/gcs/istio-build/dev/.
+Daily releases are published to https://gcsweb.istio.io/gcs/istio-build/dev/
 
-A build is published for each commit. Pointers to the latest commits are also included.
+A build is published for each commit. Pointers to the latest commits are also included. Append the commit to the URL above
 * Latest master commit: https://storage.googleapis.com/istio-build/dev/latest
-* Latest 1.4 commit: https://storage.googleapis.com/istio-build/dev/1.4-dev
-* Latest 1.5 commit: https://storage.googleapis.com/istio-build/dev/1.5-dev
 * Latest 1.6 commit: https://storage.googleapis.com/istio-build/dev/1.6-dev
+* Latest 1.7 commit: https://storage.googleapis.com/istio-build/dev/1.7-dev
+* Latest 1.8 commit: https://storage.googleapis.com/istio-build/dev/1.8-dev
+
 
 These builds point to docker images published at gcr.io/istio-testing. The tag will match the builds above, as well as pointers to the latest commit like `latest`.
 
