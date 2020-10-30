@@ -1,5 +1,4 @@
-
-*** This doc is been updated at https://docs.google.com/document/d/1F-it0wfjqcgzJBiQEgu3bYpwRQLCYkO4DB-5cusHw9A/edit ***
+***** This doc is being updated at [here](https://docs.google.com/document/d/1F-it0wfjqcgzJBiQEgu3bYpwRQLCYkO4DB-5cusHw9A/edit) *****
 
 Follow the steps below to experiment [Central Istiod](https://docs.google.com/document/d/1r58al52otp1uvB7YFHh8ifA_78hYeyd0hNLq4qPDSUM/edit#heading=h.xw1gqgyqs5b) manage a remote data plane on a different Kubernetes cluster.  
 
