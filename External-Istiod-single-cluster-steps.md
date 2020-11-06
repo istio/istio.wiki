@@ -1,4 +1,4 @@
-***** This doc is being updated at [here](https://docs.google.com/document/d/1F-it0wfjqcgzJBiQEgu3bYpwRQLCYkO4DB-5cusHw9A/edit) *****
+## Please use [this instruction](https://preliminary.istio.io/latest/docs/setup/additional-setup/external-controlplane/) on istio.io instead.
 
 The steps below are tested using Istio 1.7.  It won't work in prior Istio releases.
 
