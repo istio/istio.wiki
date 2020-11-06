@@ -24,6 +24,7 @@ This page describes the process of creating an Istio release.
     + Announce the date/time and details about testing days on discuss.istio.io and Slack. (previous release examples: ([release-1.5](https://discuss.istio.io/t/announcing-istio-1-5-testing-days/5337), [release-1.4](https://discuss.istio.io/t/announcing-istio-1-4-testing-events/4140), [release-1.6](https://discuss.istio.io/t/istio-1-6-community-testing-day-2-may-11-2020/6373)). This should be done a couple of days ahead of time so as to allow people to see it, but not long enough for them to forget. 
     + Test the base image of Istio: https://hub.docker.com/layers/istio/base/1.5-dev.2/images/sha256-4d3608f0c33d9dabc204929ee953e980c23760e3258f99f4206a4f8b04475fd9?context=explore for vulnerabilities and build a new image. John Howard has the rights to push images to docker hub.
     + Verify that Istio downloads. In 1.6, the URL changed. It might be good for a release manager just to make sure that they can do a quick install. 
+* Checking with work group lead and update [feature status page](https://istio.io/latest/about/feature-stages/).
 
 # Writing release notes and upgrade notes
 
