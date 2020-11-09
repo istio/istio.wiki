@@ -53,7 +53,7 @@ Note: output may be very large
 * Manually modify `istio-sidecar-injector` configmap
 * Do a manual injection and remove `readOnlyRootFilesystem: true`
 
-### Memory Profile
+### Profile
 
 On Istio 1.5 and older:
 ```
@@ -71,28 +71,14 @@ On Istio 1.6+
 ```
 export POD=pod-name
 export NS=istio-system
-kubectl exec "$POD" -n "$NS" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"
+export PROFILER="cpu" # Can also be "heap", for a heap profile
+kubectl exec "$POD" -n "$NS" -c istio-proxy -- curl -X POST -s "http://localhost:15000/${PROFILER}profiler?enable=y"
 sleep 15
-kubectl exec "$POD" -n "$NS" -c istio-proxy -- curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"
+kubectl exec "$POD" -n "$NS" -c istio-proxy -- curl -X POST -s "http://localhost:15000/${PROFILER}profiler?enable=n"
 rm -rf /tmp/envoy
 kubectl cp -n "$NS" "$POD":/var/lib/istio/data /tmp/envoy -c istio-proxy
 kubectl cp -n "$NS" "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
 kubectl cp -n "$NS" "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
-```
-
-### CPU Profile
-Similar to Memory:
-
-```
-export POD=istio-ingressgateway-XXXX
-export NS=istio-system
-kubectl -n ${NS} exec "$POD" -c istio-proxy -- sh -c 'sudo mkdir -p /var/log/envoy && sudo chmod 777 /var/log/envoy && curl -X POST -s "http://localhost:15000/cpuprofiler?enable=y"'
-sleep 15
-kubectl -n ${NS} exec "$POD" -c istio-proxy -- sh -c 'curl -X POST -s "http://localhost:15000/cpuprofiler?enable=n"'
-rm -rf /tmp/envoy
-kubectl -n ${NS} cp "$POD":/var/lib/istio/data /tmp/envoy -c istio-proxy
-kubectl -n ${NS} cp "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
-kubectl -n ${NS} cp "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 ```
 
 ### Visualize profile [pprof installation](https://github.com/google/pprof#building-pprof)
@@ -103,6 +89,10 @@ Install [pprof](https://github.com/google/pprof), then run:
 PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -pdf /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
 Or, interactively
+```
+PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
+```
+Or, through the web UI
 ```
 PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -http=localhost:8000 /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
