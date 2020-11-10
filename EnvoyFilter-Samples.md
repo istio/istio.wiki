@@ -36,14 +36,13 @@ spec:
 
 ## Tracing and Access Logging
 
-Here we are setting up a 99.9% random sampling rate at each sidecar within the mesh, as well as turning on access logging with a custom log format. An additional config is added for configuring route-level tracing at the gateway.
+Here we are setting up a 100% random sampling rate at each sidecar within the mesh, as well as turning on access logging with a custom log format. An additional config is added for configuring route-level tracing at the gateway.
 
 ```yaml
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter
 metadata:
-  name: trace-sampling
-  namespace: default
+  name: access-log
 spec:
   configPatches:
   - applyTo: NETWORK_FILTER
@@ -57,15 +56,16 @@ spec:
       operation: MERGE
       value:
         typed_config:
-          "@type": "type.googleapis.com/envoy.config.filter.network.http_connection_manager.v2.HttpConnectionManager"
+          "@type": "type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager"
           tracing:
             random_sampling:
-              value: 99.9
+              value: 100
           access_log:
-            - name: envoy.file_access_log
-              config:
-                path: /dev/stdout
-                format: '%REQ(:METHOD)% %PROTOCOL% %RESPONSE_CODE% %RESPONSE_FLAGS%'
+          - name: envoy.file_access_log
+            typed_config:
+              "@type": "type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog"
+              path: /dev/stdout
+              format: '%REQ(:METHOD)% %PROTOCOL% %RESPONSE_CODE% %RESPONSE_FLAGS%'
 ---
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter
