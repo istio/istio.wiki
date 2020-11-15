@@ -114,7 +114,6 @@ go test ./pilot/pkg/networking/core/v1alpha3/ -v
 
 For information about running non-unit tests, see:
 * [Running integration tests](https://github.com/istio/istio/blob/master/tests/integration/README.md#running-tests)
-* [Running end-to-end (E2E) tests](https://github.com/istio/istio/blob/master/tests/e2e/README.md)
 
 
 ## Health of tests
