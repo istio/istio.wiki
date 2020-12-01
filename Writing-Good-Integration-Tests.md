@@ -1,19 +1,24 @@
-When writing integration tests it's important to keep in mind:
+## Why is this important?
 
-- These are run for every PR - long test times can hurt the developer experience. 
-- Features should work in different environments. 
-- We want to track which features are covered, use feature labels. 
-- Avoid flakiness - utilize retries to make sure your tests pass consistently. False negatives can slow down development across all PRs. 
+Istio has a long list of supported [topologies](https://istio.io/latest/docs/ops/deployment/deployment-models/) and maintaining an integration test for every possible combination isn't scalable. Instead, we've chosen to make our tests generic so that they can be run against a variety of topologies. This document identifies some basic guidelines to help you get started.
 
-## Keeping test times low
+## Rule 1: Keep test times low
 
-### Avoid Creating Suites
+Integration tests are run for every PR. Long test times can significantly hurt the developer experience. In general, we want each test make target to complete in under 30 minutes on prow (10-15 is ideal). 
 
-If possible, add your test to an existing suite. Creating a new suite means we have to teardown and redeploy Istio. 
+### Avoid creating new test suites
+
+If possible, add your test to an existing suite (i.e. TestMain). Creating a new suite means we have to teardown and redeploy Istio as well as any other resources shared by the tests in the suite.
+
+### Avoid custom setup
+
+Tests that require custom configuration of the control plane require a separate suite. Additional suites add to the overall test time, as described above. If there is a specific setting required, we should consider adding it to our [default IOP file](https://github.com/istio/istio/blob/master/tests/integration/iop-integration-test-defaults.yaml).
 
 ### Re-use echos
 
-Spinning up services for tests is one of the slower pieces of writing a test. Wherever possible, keep this setup in your suite's `Setup` to avoid long test times. 
+Spinning up services for tests is one of the slower pieces of writing a test. Wherever possible, keep this setup in your suite's `Setup` to avoid long test times. Doing this allows us to start the services in parallel, which isn't possible if they're created by each individual test
+
+An echo `Builder` will start all of its instances in parallel. If using multiple `Builders`, make sure that they each build in parallel to reduce the overall start up time.
 
 ```go
 var (
@@ -43,14 +48,32 @@ func TestFeatureA(t *testing.T) {
 }
 ```
 
-## Support all Environments (Multi-cluster, Multi-network, etc.)
+## Rule 2: Don't be flaky
 
-The test framework supports running with a variable number of clusters with different control-plane and network topologies. Thesee environmental concerns are configured outside the tests themselves. New tests should take this into account and support running and exercising the environment they're running in. Currently, there are plenty of existing tests don't follow this and are skipped using `RequireSingleCluster` or other mechanisms. In the future, we should avoid this to make sure features work everywhere. 
+Address test flakiness immediately. Utilize retries to make sure your tests pass consistently. False negatives can slow down development across all PRs.
+
+## Rule 3: Use feature labels
+
+We want to track which features are covered. Don't forget to add feature labels to your tests!
+
+## Rule 4: Use all clusters
+
+The test framework is provided with a number of clusters at startup, which may be divided into any number of networks with control planes running in any number of clusters.
+
+New tests should leverage all of the available clusters. If traffic is being sent, it should ideally be sent from every cluster to every other cluster. This implies that service workloads be deployed on all clusters.
+
+Tests should *not* depend on any particular network or control plane topology.
+
+Currently, there are plenty of existing tests that don't follow these guidelines. As a result, they are currently skipped using `RequireSingleCluster` or other mechanisms. In the future, we should avoid this to make sure features work everywhere. 
 
 Supporting multicluster requires:
+
 - Avoiding `RequireSingleCluster` or `RequireMaxClusters` on the suite/test.
+
 - Deploying services in all clusters from the environment. (using [ctx.Clusters()](https://godoc.org/istio.io/istio/pkg/test/framework/resource#Context.Clusters) from the test context)
-- Ensuring all interactions between services are tested between every pair of clusters. 
+
+- Ensuring all interactions between services are tested between every pair of clusters.
+
 - Use [ParsedResponse](https://godoc.org/istio.io/istio/pkg/test/echo/client#ParsedResponse) from echo calls to investigate where traffic actually went. 
 
 *Setup echos in all clusters:*
@@ -120,9 +143,9 @@ func TestCrossClusterLoadBalancing(t *testing.T) {
 }
 ```
 
-## Taking Advantage of the Framework
+## Rule 5: Use built-in framework features
 
-### Use `framework.TestContext` over `*testing.T`
+### Prefer `framework.TestContext` over `*testing.T`
 
 Wherever possible, use the Istio test framework for tasks like creating subtests or marking tests as failed. Failure to do so can break assumptions about when things are cleaned up or cause a test to miss out on valuable features of the test framework, like context dumping. 
 
@@ -133,7 +156,7 @@ t.Run("subtest", func(t *testing.T) {...})
 ctx.NewSubtest("subtest").Run(func(ctx framework.TestContext) {...})
 ```
 
-### Proper Cleanup - use `WhenDone`/`CleanupOrFail` over `defer`
+### Prefer `WhenDone`/`CleanupOrFail` over `defer`
 
 The test framework will dump the current state of pods, proxies and logs on test failures. To take full advantage of this, avoid cleaning up resources with `defer` statements and prefer `ctx.WhenDone`. This will cause the cleanup to execute after the framework has a chance to dump the current state of things. 
 
