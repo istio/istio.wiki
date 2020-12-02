@@ -11,7 +11,8 @@ This page describes the process of creating an Istio release.
     + Code Freeze
     + Testing Days
     + Release Date
-* Create a Slack channel to allow for release-specific communication. It's also helpful to have a pinned thread in this channel indicating what issues are remaining to be merged for that release. 
+* Create a Slack channel to allow for release-specific communication. It's also helpful to have a pinned thread in this channel indicating what issues are remaining to be merged for that release.
+* Scrape github issues which targets the release, triage the ones missing priority, and dump Release Blockers and P0s into a spreadsheet for tracking. For example, here is the [tracking sheet for 1.8](https://docs.google.com/spreadsheets/d/1HQGnh_YsfjgysTA_TJ9Zdo7r6T0Al7HXOylRM690Hu0/edit). To help making generating the issue tracking spreadsheet easier: this [example GraphQL Query to list issues targeting 1.8 milestone](https://gist.github.com/bianpengyuan/59f5f81ca9f4aaacbd4103125114cbab) could be used in [github GraphQL explorer](https://developer.github.com/v4/explorer/), and [this code snippet](https://gist.github.com/bianpengyuan/3f229721a733f560fd28345a7866b4ab) could take the JSON output of the GraphQL query and generate a CSV from it which could be dumped into Google sheet.
 
 # During the release:
 * Publish and trigger beta builds to test for testing days(example from 1.5):
