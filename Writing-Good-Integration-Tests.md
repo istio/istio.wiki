@@ -54,7 +54,7 @@ Address test flakiness immediately. Utilize retries to make sure your tests pass
 
 ## Rule 3: Use feature labels
 
-We want to track which features are covered. Don't forget to add feature labels to your tests!
+We want to track which features are covered. Don't forget to add [feature labels](https://github.com/istio/istio/blob/master/pkg/test/framework/features/README.md) to your tests!
 
 ## Rule 4: Use all clusters
 
