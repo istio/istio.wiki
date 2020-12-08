@@ -12,9 +12,9 @@ All dates are tentative
 
 ## Release Managers
 
-* Shamsher Ansari: shamsher31
-* Steven Landow: stevenctl
-* Jacob Delgado: jacob-delgado
+* Shamsher Ansari (Red Hat): [@shamsher31](https://github.com/shamsher31)
+* Steven Landow (Google): [@stevenctl](https://github.com/stevenctl)
+* Jacob Delgado (Aspen Mesh): [@jacob-delgado](https://github.com/jacob-delgado)
 
 ## Release Notes Draft
 
