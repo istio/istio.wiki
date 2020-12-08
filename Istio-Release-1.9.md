@@ -17,9 +17,9 @@ All dates are tentative
 * Jacob Delgado: jacob-delgado
 
 ## Release Notes Draft
-1.9
-Release Notes Draft: https://docs.google.com/document/d/1hpL3of9Nu8xl6C4JVl9f0HmJcmzNkJEr3mnYjnbB4vY/edit
-Upgrade Notes Draft: https://docs.google.com/document/d/1VkAtH0Cp5TDzgy38XiFQbfeobzP1K_fo_W9zufkbv5o
+
+* Release Notes Draft: https://docs.google.com/document/d/1hpL3of9Nu8xl6C4JVl9f0HmJcmzNkJEr3mnYjnbB4vY/edit
+* Upgrade Notes Draft: https://docs.google.com/document/d/1VkAtH0Cp5TDzgy38XiFQbfeobzP1K_fo_W9zufkbv5o
 
 For any new, user facing changes targeting Istio 1.9, please add a note below. Examples can be found from the previous release: https://istio.io/news/2019/announcing-1.3/#release-notes. Please format entries following the  [Release Note Schema](https://docs.google.com/document/d/1xiiCWfY8NwVd4mvvaIldzgnAHbmHWAfTFnPXZw53WbQ/edit).
 
