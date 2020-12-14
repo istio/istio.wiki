@@ -42,7 +42,9 @@ func TestFeatureA(t *testing.T) {
       NewTest(t).
       Run(func(ctx framework.TestContext) {
         ctx.Config().ApplyYAMLOrFail(...)
-        defer ctx.Config().DeleteYAMLOrFail(...) // make sure to cleanup test-specific config
+        ctx.WhenDone(func() error {
+          ctx.Config().DeleteYAMLOrFail(...) // make sure to cleanup test-specific config
+        })
         /* test the config on the existing echo services instead of creating/deleting new ones just for this test */
       })
 }
