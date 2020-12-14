@@ -3,8 +3,8 @@ to extend the framework, see the [Developer Guide](https://github.com/istio/isti
 
 - [Introduction](#introduction)
 - [Getting started](#getting-started)
-- [Supported platforms](#supported-platforms)
-    - [Native](#native)
+- [Running the Tests](#running-the-tests)
+    - [Locally with KinD](#locally-with-kind)
     - [Kubernetes](#kubernetes)
         
 ## Introduction
@@ -93,19 +93,24 @@ func setup(ctx resource.Context) error {
 
 ```
 
-## Supported Platforms
+See [Writing Good Integration Tests](https://github.com/istio/istio/wiki/Writing-Good-Integration-Tests) for more guidance on well-structured, 
+fast and stable tests.
 
-### Native
+## Running the tests
 
-Running on the native host platform (i.e. in-process or local processes) is the default. Running natively has several advantages over in-cluster in that
-they're generally simpler to run, faster, and more reliable.
+### Locally With KinD
 
-Running natively requires no flags, since `--istio.test.env=native` is the default. However, at the time of this writing, not all components have been
-implemented natively.
+TODO
 
 ### Kubernetes
 
-To run on Kubernetes, specify the flag `--istio.test.env=kube`.  By default, Istio will be deployed using the configuration in `~/.kube/config`.
+By default, Istio will be deployed using the configuration in `~/.kube/config`.
+ 
+You can also run tests against a multi-cluster setup by specifying multiple comma-separated kubeconfig files to `--istio.test.kube.config`.
+Each cluster will be treated as a [Primary cluster](https://istio.io/latest/docs/reference/glossary/#primary-cluster), unless `istio.test.kube.controlPlaneTopology`.
+is specified. See the Flags section below for more information on testing multi-cluster and multi-network topologies.
+
+### Flags
 
 Several flags are available to customize the behavior, such as:
 
@@ -119,7 +124,8 @@ Several flags are available to customize the behavior, such as:
 | istio.test.nocleanup | `false` | Do not cleanup resources after test completion. |
 | istio.test.ci | `false` | Enable CI Mode. Additional logging and state dumping will be enabled. |
 | istio.test.kube.config | `~/.kube/config` | List of locations of kube config files to be used. If more than one kubeconfig is supplied, the tests are run in multicluster mode. |
-| istio.test.kube.minikube | `false` | If `true` access to the ingress will be via nodeport. Should be set to `true` if running on Minikube. |
+| istio.test.kube.minikube | `false` | If `true` access to the ingress will be via nodeport. Should be set to `true` if running on Minikube or KinD without MetalLB. |
+| istio.test.kube.loadbalancer | `true` | If `false` access to the ingress will be via nodeport. Should be set to `true` if running on Minikube or KinD without MetalLB. Overrides/replaces `istio.test.kube.minikube` |
 | istio.test.kube.systemNamespace | `istio-system` | Deprecated, namespace for Istio deployment. If '', the namespace is generated with the prefix "istio-system-". |
 | istio.test.kube.istioNamespace | `istio-system` | Namespace in which Istio ca and cert provisioning components are deployed. |
 | istio.test.kube.configNamespace | `istio-system` | Namespace in which config, discovery and auto-injector are deployed. |
