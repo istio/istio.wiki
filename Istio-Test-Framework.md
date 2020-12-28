@@ -103,6 +103,9 @@ Every test will follow the pattern in the example above:
 
 [KinD](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) 0.9.0+ is required to run the tests as described below.
 
+
+> NOTE: The following instructions don't work on Mac. Multicluster tests need the kubeconfigs to contain an address that is reachable from both the test runner and from within each cluster container. Due to [the lack of docker0 on Docker for Mac](https://docs.docker.com/docker-for-mac/networking/#there-is-no-docker0-bridge-on-macos) we cannot satisfy this requirement. 
+
 Our CI infrastructure uses [Kubernetes-in-Docker](https://kind.sigs.k8s.io/) to run one or more clusters to test against.
 We install [MetalLB](https://metallb.universe.tf/) and manually allocate IPs to the clusters to enable the use of
 [LoadBalancer](https://kubernetes.io/docs/concepts/services-networking/service/#loadbalancer) type services in the cluster.
