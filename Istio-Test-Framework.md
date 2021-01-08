@@ -129,7 +129,8 @@ Then to run tests, trigger the desired suite(s) with `go test` via the command-l
 
 ```bash
 ARTIFACTS=artifacts HUB=yourname TAG=yourimage go test tests/integration/pilot/... \
-  --istio.test.kube.config=artifacts/kubeconfig/cluster1,artifacts/kubeconfig/cluster2,artifacts/kubeconfig/cluster3
+  --istio.test.kube.config=artifacts/kubeconfig/cluster-0,artifacts/kubeconfig/cluster-1,artifacts/kubeconfig/cluster-2  \
+  --istio.test.kube.topology=$PWD/prow/config/topology/multicluster.json
 ```
 
 This script accepts a few flags to customize the kind installation:
