@@ -8,7 +8,39 @@ Istio provides [instructions](https://istio.io/latest/docs/setup/platform-setup/
 
 Istio includes an OpenShift profile.  It is not sufficient to merely `istioctl install --set profile=openshift`.  There are steps to take before and after installing that are shown in the document referenced above.
 
-The only difference in the 1.8.0 OpenShift profile is the Istio CNI configuration.  (To understand the differences between profiles I use `sdiff <(istioctl profile dump default) <(istioctl profile dump openshift)`.)
+The only difference in the 1.8.0 OpenShift profile is the Istio CNI configuration.
+
+(To understand the differences between profiles I use `sdiff <(istioctl profile dump default) <(istioctl profile dump openshift)`.)
+
+If you forget the additional OpenShift steps, the Istio control plane pods are not created.  `kubectl --context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod get rs` shows no instances created.  `kubectl --context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod describe rs` shows "securityContext.securityContext.runAsUser: Invalid value: 1337: must be in the ranges ...".  You may also see errors such as ResourceSet descriptions showing "Warning  FailedCreate  2s (x14 over 43s)  replicaset-controller  Error creating: Internal error occurred: failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: service "istiod" not found"
 
 ## Installing the Istio Control Plane on OpenShift in an external configuration with non-OpenShift data plane clusters.
 
+Istio can be configured to [run the control plane in a different cluster than the dataplane](https://istio.io/latest/docs/setup/additional-setup/external-controlplane/).  In Istio 1.8.x, the configuration of CNI is normally the same between the control and data planes.
+
+To set up the OpenShift control plane cluster for Istio, follow the [Istio OpenShift instructions](https://istio.io/latest/docs/setup/platform-setup/openshift/), except for the `istioctl install --set profile=openshift` step, on the control plane cluster.
+
+When installing Istio on the control plane using _external-istiod.yaml_, but with the CNI settings desired for OpenShift, created CNI configuration IstioOperator override YAML.  At the step to install the control plane, supply the override YAML in addition to _external-istiod.yaml_, like this:
+
+``` bash
+cat > external-openshift-iop.yaml <<EOF
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  components:
+    cni:
+      enabled: true
+      namespace: kube-system
+  values:
+    cni:
+      cniBinDir: /var/lib/cni/bin
+      cniConfDir: /etc/cni/multus/net.d
+      chained: false
+      cniConfFileName: "istio-cni.conf"
+      excludeNamespaces:
+       - istio-system
+       - kube-system
+      logLevel: info
+EOF
+istioctl install -f external-openshift-iop.yaml -f external-istiod.yaml --context="${CTX_EXTERNAL_CLUSTER}"
+```
