@@ -43,11 +43,23 @@ EOF
 istioctl install -f external-openshift-iop.yaml -f external-istiod.yaml --context="${CTX_EXTERNAL_CLUSTER}"
 ```
 
-When Istio is installed in an external control plane configuration it will not use the _istio-system_ namespace.  Add `--context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod` parameters to the _kubectl_ troubleshooting commands to look for problems.
+### IBM Cloud instructions to retrieve EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAME
+
+To use external control planes, you need EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAME.  To get these on IBM Cloud, 
+
+``` bash
+EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME} --output json | jq --raw-output '.[]  | select(.secretNamespace=="istio-system") | .nlbHost')
+echo EXTERNAL_ISTIOD_ADDR is $EXTERNAL_ISTIOD_ADDR
+
+SSL_SECRET_NAME=$(kubectl -n istio-system get secrets --field-selector type=kubernetes.io/tls -o json | jq --raw-output '.items[0].metadata.name')
+echo SSL_SECRET_NAME is $SSL_SECRET_NAME
+```
 
 ## Troubleshooting Istio on OpenShift
 
 As usual with OpenShift, you'll need `oc login --token=$TOKEN --server=$SERVER` for _kubectl_ and _istioctl_ access.
+
+When Istio is installed in an external control plane configuration it will not use the _istio-system_ namespace.  Add `--context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod` parameters to the _kubectl_ troubleshooting commands to look for problems.
 
 If you forget the additional OpenShift steps, the Istio control plane pods are not created.  `kubectl -n istio-system get rs` shows no instances created.  `kubectl -n istio-system describe rs` shows "securityContext.securityContext.runAsUser: Invalid value: 1337: must be in the ranges ...".  You may also see errors such as ResourceSet descriptions showing "Warning  FailedCreate  2s (x14 over 43s)  replicaset-controller  Error creating: Internal error occurred: failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: service "istiod" not found"
 
