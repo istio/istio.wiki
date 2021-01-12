@@ -20,7 +20,7 @@ Istio can be configured to [run the control plane in a different cluster than th
 
 To set up the OpenShift control plane cluster for Istio, follow the [Istio OpenShift instructions](https://istio.io/latest/docs/setup/platform-setup/openshift/), except for the `istioctl install --set profile=openshift` step, on the control plane cluster.
 
-When installing Istio on the control plane using _external-istiod.yaml_, but with the CNI settings desired for OpenShift, created CNI configuration IstioOperator override YAML.  At the step to install the control plane, supply the override YAML in addition to _external-istiod.yaml_, like this:
+When installing Istio on the control plane using _external-istiod.yaml_, but with the CNI settings desired for OpenShift, create CNI configuration IstioOperator override YAML.  At the step to install the external control plane, supply the override YAML in addition to _external-istiod.yaml_, like this:
 
 ``` bash
 cat > external-openshift-iop.yaml <<EOF
