@@ -52,3 +52,7 @@ When Istio is installed in an external control plane configuration it will not u
 As usual with OpenShift, you'll need `oc login --token=$TOKEN --server=$SERVER` for _kubectl_ and _istioctl_ access.
 
 Use `oc get scc` and `oc describe scc anyuid` to inspect configuration.
+
+### OSX / MacOS
+
+Fix "“oc” cannot be opened because the developer cannot be verified" errors using System Preferences, Security, General.  Look for "'oc' was blocked ..." and click "Allow Anyway".  Then run it again, and click "Open".
