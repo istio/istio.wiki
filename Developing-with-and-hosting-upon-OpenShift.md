@@ -2,7 +2,7 @@
 
 Istio includes a [configuration profile](https://istio.io/latest/docs/setup/additional-setup/config-profiles/) to function using OpenShift.
 
-## Installing the open source Istio Control Plane upon OpenShift clusters
+## Installing the open source Istio control plane upon OpenShift clusters
 
 Istio provides [instructions](https://istio.io/latest/docs/setup/platform-setup/openshift/) for using OpenShift.
 
@@ -12,7 +12,7 @@ The only difference in the 1.8.0 OpenShift profile is the Istio CNI configuratio
 
 (To understand the differences between profiles I use `sdiff <(istioctl profile dump default) <(istioctl profile dump openshift)`.)
 
-If you forget the additional OpenShift steps, the Istio control plane pods are not created.  `kubectl --context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod get rs` shows no instances created.  `kubectl --context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod describe rs` shows "securityContext.securityContext.runAsUser: Invalid value: 1337: must be in the ranges ...".  You may also see errors such as ResourceSet descriptions showing "Warning  FailedCreate  2s (x14 over 43s)  replicaset-controller  Error creating: Internal error occurred: failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: service "istiod" not found"
+If you forget the additional OpenShift steps, the Istio control plane pods are not created.  `kubectl -n istio-system get rs` shows no instances created.  `kubectl -n istio-system describe rs` shows "securityContext.securityContext.runAsUser: Invalid value: 1337: must be in the ranges ...".  You may also see errors such as ResourceSet descriptions showing "Warning  FailedCreate  2s (x14 over 43s)  replicaset-controller  Error creating: Internal error occurred: failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: service "istiod" not found"
 
 ## Installing the Istio Control Plane on OpenShift in an external configuration with non-OpenShift data plane clusters.
 
@@ -44,3 +44,11 @@ spec:
 EOF
 istioctl install -f external-openshift-iop.yaml -f external-istiod.yaml --context="${CTX_EXTERNAL_CLUSTER}"
 ```
+
+When Istio is installed in an external control plane configuration it will not use the _istio-system_ namespace.  Add `--context="${CTX_EXTERNAL_CLUSTER}" -n external-istiod` parameters to the _kubectl_ troubleshooting commands to look for problems.
+
+## Troubleshooting Istio on OpenShift
+
+As usual with OpenShift, you'll need `oc login --token=$TOKEN --server=$SERVER` for _kubectl_ and _istioctl_ access.
+
+Use `oc get scc` and `oc describe scc anyuid` to inspect configuration.
