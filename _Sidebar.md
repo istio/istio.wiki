@@ -55,6 +55,7 @@
 - [Collecting Logs and Debug Info](Collecting-Logs-and-Debug-Information)
 - [Dependency FAQ](Dependency-FAQ)
 - [Working with discuss.istio.io](Working-with-discuss.istio.io)
+- [Developing with and hosting upon OpenShift](Developing-with-and-hosting-upon-OpenShift)
 
 # Central Istiod
 
