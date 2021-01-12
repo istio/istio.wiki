@@ -12,8 +12,6 @@ The only difference in the 1.8.0 OpenShift profile is the Istio CNI configuratio
 
 (To understand the differences between profiles I use `sdiff <(istioctl profile dump default) <(istioctl profile dump openshift)`.)
 
-If you forget the additional OpenShift steps, the Istio control plane pods are not created.  `kubectl -n istio-system get rs` shows no instances created.  `kubectl -n istio-system describe rs` shows "securityContext.securityContext.runAsUser: Invalid value: 1337: must be in the ranges ...".  You may also see errors such as ResourceSet descriptions showing "Warning  FailedCreate  2s (x14 over 43s)  replicaset-controller  Error creating: Internal error occurred: failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: service "istiod" not found"
-
 ## Installing the Istio Control Plane on OpenShift in an external configuration with non-OpenShift data plane clusters.
 
 Istio can be configured to [run the control plane in a different cluster than the dataplane](https://istio.io/latest/docs/setup/additional-setup/external-controlplane/).  In Istio 1.8.x, the configuration of CNI is normally the same between the control and data planes.
@@ -50,6 +48,8 @@ When Istio is installed in an external control plane configuration it will not u
 ## Troubleshooting Istio on OpenShift
 
 As usual with OpenShift, you'll need `oc login --token=$TOKEN --server=$SERVER` for _kubectl_ and _istioctl_ access.
+
+If you forget the additional OpenShift steps, the Istio control plane pods are not created.  `kubectl -n istio-system get rs` shows no instances created.  `kubectl -n istio-system describe rs` shows "securityContext.securityContext.runAsUser: Invalid value: 1337: must be in the ranges ...".  You may also see errors such as ResourceSet descriptions showing "Warning  FailedCreate  2s (x14 over 43s)  replicaset-controller  Error creating: Internal error occurred: failed calling webhook "sidecar-injector.istio.io": Post https://istiod.istio-system.svc:443/inject?timeout=30s: service "istiod" not found"
 
 Use `oc get scc` and `oc describe scc anyuid` to inspect configuration.
 
