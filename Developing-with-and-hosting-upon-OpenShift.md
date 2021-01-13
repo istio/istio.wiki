@@ -48,7 +48,9 @@ istioctl install -f external-openshift-iop.yaml -f external-istiod.yaml --contex
 To use external control planes, you need EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAME.  To get these on IBM Cloud, 
 
 ``` bash
-EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME} --output json | jq --raw-output '.[]  | select(.secretNamespace=="istio-system") | .nlbHost')
+export INGRESS_IP=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+echo INGRESS_IP is $INGRESS_IP
+EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME} --output json | jq --raw-output ".[]  | select(.nlbIPArray | index(\"$INGRESS_IP\")) | .nlbHost")
 echo EXTERNAL_ISTIOD_ADDR is $EXTERNAL_ISTIOD_ADDR
 
 SSL_SECRET_NAME=$(kubectl -n istio-system get secrets --field-selector type=kubernetes.io/tls -o json | jq --raw-output '.items[0].metadata.name')
