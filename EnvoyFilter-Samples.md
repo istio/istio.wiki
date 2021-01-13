@@ -36,6 +36,53 @@ spec:
 
 ## Tracing and Access Logging
 
+Note: Upcoming (1.9, 1.10?) Istio Telemetry API will provide a first class way to configure access logs and traces. It is recommended to use that method when it is available, until then `EnvoyFilter` will do.
+
+### Disable access logging at sidecars and only enable it at gateways.
+
+1. Disable access logging globally.
+
+```yaml
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: default
+  meshConfig:
+    accessLogFile: ""
+```
+2. Use EnvoyFilter configuration to selectively enable access logs at gateways. (Tested with 1.8)
+
+```yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: gateway-access-log
+  namespace: istio-system
+spec:
+  configPatches:
+  - applyTo: NETWORK_FILTER
+    match:
+      context: GATEWAY
+      listener:
+        filterChain:
+          filter:
+            name: "envoy.filters.network.http_connection_manager"
+    patch:
+      operation: MERGE
+      value:
+        typed_config:
+          "@type": "type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager"
+          access_log:
+          - name: envoy.access_loggers.file
+            typed_config:
+              "@type": "type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog"
+              path: /dev/stdout
+              format: "[%START_TIME%] \"%REQ(:METHOD)% %REQ(X-ENVOY-ORIGINAL-PATH?:PATH)% %PROTOCOL%\" %RESPONSE_CODE% %RESPONSE_FLAGS% \n"
+```
+If you want the default format, take a look [full access format](https://github.com/istio/istio/blob/a616a88fbc38ec0c4e6efbf68c09a63093f56c7f/pilot/pkg/networking/core/v1alpha3/accesslog.go#L49).
+
+### Configure 100% trace sampling and change log format.
+
 Here we are setting up a 100% random sampling rate at each sidecar within the mesh, as well as turning on access logging with a custom log format. An additional config is added for configuring route-level tracing at the gateway.
 
 ```yaml
