@@ -2,7 +2,7 @@
 
 All dates are tentative
 
-* Branch Cut/Feature Freeze: Jan 13th, 2021. Branch cut from <commit sha>.
+* Branch Cut/Feature Freeze: Jan 13th, 2021. Branch cut from 87e8354c4e62a7e28846290cc23cc9aaafe383e4.
 * Kick off: Nov 6th, 2021
 * Community Async Test Week #1: Jan 18th, 2021
 * Community Async Test Week #2: Jan 25th, 2021
