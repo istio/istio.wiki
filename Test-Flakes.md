@@ -62,6 +62,11 @@ For rare issues, it may be difficult to reproduce locally by just running `go te
 
 For local reproduction, it is recommended to run tests many times in parallel using [`stress`](https://pkg.go.dev/golang.org/x/tools/cmd/stress) or [@howardjohn's fork](https://github.com/howardjohn/golang-tools/tree/master/cmd/stress) with some more features an information.
 
+Install `stress`:
+```bash
+sudo apt install stress
+```
+
 Example usage:
 ```bash
 go test -c -race ./path/to/test/pkg # Compile the test package, with race enabled
