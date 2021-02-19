@@ -50,7 +50,7 @@ To use external control planes, you need EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAM
 ``` bash
 export INGRESS_IP=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
 echo INGRESS_IP is $INGRESS_IP
-EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME} --output json | jq --raw-output ".[]  | select(.nlbIPArray | index(\"$INGRESS_IP\")) | .nlbHost")
+export EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME} --output json | jq --raw-output ".[]  | select(.nlbIPArray | index(\"$INGRESS_IP\")) | .nlbHost")
 echo EXTERNAL_ISTIOD_ADDR is $EXTERNAL_ISTIOD_ADDR
 ```
 
@@ -63,7 +63,7 @@ echo EXTERNAL_ISTIOD_ADDR is $EXTERNAL_ISTIOD_ADDR
 ```bash
 # If there is >1 secret we can't scrape the secret name from `kubectl get secrets` because there is no owner pointing back to the nlb-dns.
 # kubectl -n istio-system get secrets --field-selector type=kubernetes.io/tls -o json | jq --raw-output '.items[0].metadata.name'
-SSL_SECRET_NAME=$(echo ${EXTERNAL_ISTIOD_ADDR} | sed 's/\([^\.]*\).*/\1/')
+export SSL_SECRET_NAME=$(echo ${EXTERNAL_ISTIOD_ADDR} | sed 's/\([^\.]*\).*/\1/')
 echo SSL_SECRET_NAME is $SSL_SECRET_NAME
 ```
 
