@@ -45,14 +45,22 @@ istioctl install -f external-openshift-iop.yaml -f external-istiod.yaml --contex
 
 ### IBM Cloud instructions to retrieve EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAME
 
-To use external control planes, you need EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAME.  To get these on IBM Cloud, 
+To use external control planes, you need EXTERNAL_ISTIOD_ADDR and SSL_SECRET_NAME.  To get these on IBM Cloud: 
 
 ``` bash
 export INGRESS_IP=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
 echo INGRESS_IP is $INGRESS_IP
 EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME} --output json | jq --raw-output ".[]  | select(.nlbIPArray | index(\"$INGRESS_IP\")) | .nlbHost")
 echo EXTERNAL_ISTIOD_ADDR is $EXTERNAL_ISTIOD_ADDR
+```
 
+If EXTERNAL_ISTIOD_ADDR has no value, you need to add an NLB for the ingress gateway:
+
+```bash
+ibmcloud ks nlb-dns create classic --cluster ${EXTERNAL_CLUSTER_NAME} --ip ${INGRESS_IP} --secret-namespace istio-system
+```
+
+```bash
 # If there is >1 secret we can't scrape the secret name from `kubectl get secrets` because there is no owner pointing back to the nlb-dns.
 # kubectl -n istio-system get secrets --field-selector type=kubernetes.io/tls -o json | jq --raw-output '.items[0].metadata.name'
 SSL_SECRET_NAME=$(echo ${EXTERNAL_ISTIOD_ADDR} | sed 's/\([^\.]*\).*/\1/')
