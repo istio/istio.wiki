@@ -54,11 +54,11 @@ EXTERNAL_ISTIOD_ADDR=$(ibmcloud cs nlb-dns ls --cluster ${EXTERNAL_CLUSTER_NAME}
 echo EXTERNAL_ISTIOD_ADDR is $EXTERNAL_ISTIOD_ADDR
 ```
 
-If EXTERNAL_ISTIOD_ADDR has no value, you need to add an NLB for the ingress gateway:
-
-```bash
-ibmcloud ks nlb-dns create classic --cluster ${EXTERNAL_CLUSTER_NAME} --ip ${INGRESS_IP} --secret-namespace istio-system
-```
+> If EXTERNAL_ISTIOD_ADDR has no value, you need to add an NLB for the ingress gateway:
+>
+> ```bash
+> ibmcloud ks nlb-dns create classic --cluster ${EXTERNAL_CLUSTER_NAME} --ip ${INGRESS_IP} --secret-namespace istio-system
+> ```
 
 ```bash
 # If there is >1 secret we can't scrape the secret name from `kubectl get secrets` because there is no owner pointing back to the nlb-dns.
