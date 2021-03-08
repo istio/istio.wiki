@@ -1,7 +1,6 @@
 # Istio Release Management Efforts
 
-
-## Qualifications for Release Manager
+## Qualifications for Release Managers
 * A member of the istio community and active for the last 3 months
 * Appointed by TOC
 * At least one release manager for each version needs to meet requirements for access to PSWG info in case of vulnerabilities
