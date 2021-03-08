@@ -43,7 +43,7 @@
 - [Performance Questionnaire](Performance-Questionnaire)
 
 # Releases
-
+- [Release Manager Expectations](release-manager-expecatations)
 - [Preparing Istio Releases](Istio-Release-Management)
 - [1.5 Release Information](Istio-Release-1.5)
 - [1.6 Release Information](Istio-Release-1.6)
