@@ -12,7 +12,6 @@ The role of release manager for a release lasts a total of about 7 months. This 
 * Activities that take place during the 3 month period while a release is in active maintenance. 
 
 ## Initial Release
-### Time Expectations and Responsibilities
 * **Cutting branches**: 8 to 16 hours divided between all release managers. Automation has been added to make this process easier, but will probably take around half a day. However, a lot of the time is waiting for automated steps to complete as opposed to being directly involved.
 * **Testing days**: 8 to 16 hours divided between all release managers spread over two weeks in order to orchestrate the testing events. This does not include any time that the release managers additionally devote to picking up and testing individual tests. 
     * Spreadsheets
