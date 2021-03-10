@@ -3,6 +3,7 @@ If you follow this guide and find some problem, please take
 a few minutes to update this page.
 
 - [Building the code](#building-the-code)
+- [Run the code](#run-the-code)
 - [Building and pushing the containers](#building-and-pushing-the-containers)
 - [Building and pushing a specific container](#building-and-pushing-a-container)
 - [Cleaning outputs](#cleaning-outputs)
@@ -39,6 +40,14 @@ To build those components with debugger information so that a debugger such as
 
 ```bash
 make DEBUG=1 build
+```
+
+## Run the code
+
+In order to install Istio built from the previous step, execute the following command.
+
+```go
+go run ./istioctl/cmd/istioctl install
 ```
 
 ## Building and pushing the containers
