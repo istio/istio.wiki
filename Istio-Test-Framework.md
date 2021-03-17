@@ -185,6 +185,33 @@ ARTIFACTS=artifacts HUB=yourname TAG=yourimage go test -tags integ tests/integra
   --istio.test.kube.config=cluster1.yaml,cluster2.yaml,cluster3.yaml
 ```
 
+If you want to test more complex topologies (primary remote, multi-network) and don't want to write long winded flags, consider using topology file instead:
+
+```yaml
+
+- kind: Kubernetes
+  clusterName: primary
+  network: network-1
+  meta:
+    kubeconfig: ~/kubeconf/primary
+- kind: Kubernetes
+  clusterName: remote
+  network: network-1
+  primaryClusterName: primary
+  meta:
+    kubeconfig: ~/kubeconf/remote
+    # doesn't make sense to have VMs on a remote
+    fakeVM: false
+- kind: Kubernetes
+  clusterName: cross-network-primary
+  network: network-2
+  meta:
+    kubeconfig: ~/kubeconf/cross-network-primary
+
+```
+
+Giving the path to this file via `--istio.test.kube.topology` replaces the need for `istio.test.kube.controlPlaneTopology` and `istio.test.kube.networkTopology` and is much easier to edit. It may be useful to save a copy of this outside the source tree and edit it as you spin up testing environments. 
+
 ### Flags
 
 Several flags are available to customize the behavior, such as:
