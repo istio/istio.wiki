@@ -11,7 +11,7 @@ All dates are tentative!
 
 ## Release Managers
 
-* Samuel Naser (Google): [@Monkeyanator](https://github.com/Monkeyanator)
+* Sam Naser (Google): [@Monkeyanator](https://github.com/Monkeyanator)
 * Zhihan Zhang (Tetrate): [@ZhiHanZ](https://github.com/ZhiHanZ)
 
 ## Release Notes Draft
