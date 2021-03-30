@@ -9,7 +9,7 @@ that need to be satisfied are `make` and `docker`.
 ### Setting up Docker
 
 **WARNING:** Newer versions of Docker have changed the way the Docker socket, used in the build container, works. If you see an error like:
-`Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock:...`, try setting the environment variable: `DOCKER_SOCKET_MOUNT=-v /var/run/docker.sock.raw:/var/run/docker.sock`
+`Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock:...`, **try setting the environment variable**: `DOCKER_SOCKET_MOUNT=-v /var/run/docker.sock.raw:/var/run/docker.sock`
 
 Later stable versions of Docker have some additional changes, not seen on the edge version, where using the `DOCKER_SOCKET_MOUNT` environment variable above also requires build containers to be run with `sudo`. This means you need to add `sudo` on your `make` commands (ex: `sudo make shell`).
   
