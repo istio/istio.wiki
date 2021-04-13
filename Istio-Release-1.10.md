@@ -1,12 +1,12 @@
 ## Timeline
 
-All dates are tentative!
+📣 Release has been pushed back 1 week from May 11th to May 18th 📣
 
 * Branch Cut/Feature Freeze: April 6th, 2021
 * Community Async Test Week #1: April 13th, 2021
 * Community Async Test Week #2: April 20th, 2021
 * Code Freeze: May 4th, 2021
-* Release Date: May 11th, 2021
+* Release Date: May 18th, 2021
 
 
 ## Release Managers
