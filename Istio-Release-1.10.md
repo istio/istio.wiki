@@ -5,7 +5,7 @@
 * Branch Cut/Feature Freeze: April 6th, 2021
 * Community Async Test Week #1: April 13th, 2021
 * Community Async Test Week #2: April 20th, 2021
-* Code Freeze: May 4th, 2021
+* Code Freeze: May 11th, 2021
 * Release Date: May 18th, 2021
 
 
