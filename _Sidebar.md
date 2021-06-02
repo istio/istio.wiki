@@ -65,6 +65,10 @@
 - [Central Istiod - single cluster](Central-Istiod-single-cluster-steps)
 - [Central Istiod - _istioctl_ CLI](Istioctl-troubleshooting-without-control-plane-access-for-Central-Istiod)
 
+# Security
+
+- [Mutual TLS Troubleshooting](Mutual-TLS-TroubleShooting)
+
 # Mixer
 
 - [Adapter Dev Guide](Mixer-Out-Of-Process-Adapter-Dev-Guide)
