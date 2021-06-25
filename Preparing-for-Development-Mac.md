@@ -1,3 +1,8 @@
+**NOTE:** Docker Desktop 3.5 has in the release notes: `The default docker CLI context is now desktop-linux.` This context
+has a different DOCKER ENDPOINT than `/var/run/docker.sock` so commands like `docker ps` now fail in the build container.
+To get around the problem, I `export DOCKER_HOST=unix:///var/run/docker.sock` (added to .zshenv) and `docker` commands are now working.
+An [issue](https://github.com/docker/for-mac/issues/5787) was opened, but this may just be part of a release noted changed.
+
 Istio provides a build system that uses containers build Istio components. This 
 document helps you get started developing code for Istio on a Mac using the container 
 build system. 
