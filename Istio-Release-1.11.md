@@ -11,8 +11,8 @@
 
 ## Release Managers
 
-* Steve Zhang (Intel): [@zhlsunshine](https://github.com/zhlsunshine)  
 * Ryan King (Solo.io): [@ryantking](https://github.com/ryantking)
+* Steve Zhang (Intel): [@zhlsunshine](https://github.com/zhlsunshine)  
 
 ## Release Notes Draft
 
