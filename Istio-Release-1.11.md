@@ -2,7 +2,7 @@
 
 📣 Release has been pushed back 1 week from Aug 3rd to Aug 10th 📣
 
-* Branch Cut/Feature Freeze: July 9th, 2021.
+* Branch Cut/Feature Freeze: ~~July 9th, 2021~~ July 12th, 2021..
 * Community Test Day #1: July 12th, 2021
 * Community Test Day #2: July 19th, 2021
 * Code Freeze: Aug 3rd, 2021
@@ -11,6 +11,7 @@
 
 ## Release Managers
 
+* Jonh Wendell (Red Hat): [@jwendell](https://github.com/jwendell)
 * Ryan King (Solo.io): [@ryantking](https://github.com/ryantking)
 * Steve Zhang (Intel): [@zhlsunshine](https://github.com/zhlsunshine)  
 
