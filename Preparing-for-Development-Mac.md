@@ -8,8 +8,8 @@ that need to be satisfied are `make` and `docker`.
 ### Setting up Docker
 **NOTE:** Docker Desktop 3.5 has in its release notes: `The default docker CLI context is now desktop-linux.` This context
 has a different DOCKER ENDPOINT than `/var/run/docker.sock` so commands like `docker ps` now fail in the build container.
-To get around the problem, I `export DOCKER_HOST=unix:///var/run/docker.sock` (added to .zshenv) and `docker` commands are now working.
-An [issue](https://github.com/docker/for-mac/issues/5787) was opened, but this may just be part of a release noted changed.
+To work around the problem, I `export DOCKER_HOST=unix:///var/run/docker.sock` (added to .zshenv) and `docker` commands are now working.
+The problem appears to be fixed in version 3.5.2+.
 
 **WARNING:** Newer versions of Docker have changed the way the Docker socket, used in the build container, works. If you see an error like:
 `Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock:...`, **try setting the environment variable**: `DOCKER_SOCKET_MOUNT=-v /var/run/docker.sock.raw:/var/run/docker.sock`
