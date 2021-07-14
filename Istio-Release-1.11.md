@@ -2,7 +2,7 @@
 
 📣 Release has been pushed back 1 week from Aug 3rd to Aug 10th 📣
 
-* Branch Cut/Feature Freeze: ~~July 9th, 2021~~ July 12th, 2021
+* Branch Cut/Feature Freeze: ~~July 9th, 2021~~ July 12th, 2021 at [241a9f7e21417087972076918959cdb9cf17cd1f](https://github.com/istio/istio/commit/241a9f7e21417087972076918959cdb9cf17cd1f)
 * Community Test Day #1: ~~July 12th, 2021~~ July 14th, 2021
 * Community Test Day #2: ~~July 19th, 2021~~ July 21th, 2021
 * Code Freeze: Aug 3rd, 2021
