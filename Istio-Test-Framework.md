@@ -104,7 +104,14 @@ Every test will follow the pattern in the example above:
 [KinD](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) 0.9.0+ is required to run the tests as described below.
 
 
-> NOTE: The following instructions don't work on Mac. Multicluster tests need the kubeconfigs to contain an address that is reachable from both the test runner and from within each cluster container. Due to [the lack of docker0 on Docker for Mac](https://docs.docker.com/docker-for-mac/networking/#there-is-no-docker0-bridge-on-macos) we cannot satisfy this requirement. 
+> NOTE: I have been successful running (at least some) tests locally on a Mac if I do everything inside a build container, using `make shell`. I run the `./prow/integ-suite-kind.sh` command to create the kind clusters and then use `--istio.test.kube.topology` on the test invocation. The topology file is a copy of the multicluster.json updated with pointer to the kubeconfig metadata. For example this is added for the `primary` and similarly for the others:
+```
+    "network": "network-1",
+    "meta": {
+      "kubeconfig": "/work/artifacts/kubeconfig/primary"
+    }  
+```
+> ~~NOTE: The following instructions don't work on Mac. Multicluster tests need the kubeconfigs to contain an address that is reachable from both the test runner and from within each cluster container. Due to [the lack of docker0 on Docker for Mac](https://docs.docker.com/docker-for-mac/networking/#there-is-no-docker0-bridge-on-macos) we cannot satisfy this requirement.~~
 
 Our CI infrastructure uses [Kubernetes-in-Docker](https://kind.sigs.k8s.io/) to run one or more clusters to test against.
 We install [MetalLB](https://metallb.universe.tf/) and manually allocate IPs to the clusters to enable the use of
