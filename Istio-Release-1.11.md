@@ -6,6 +6,11 @@
 * Code Freeze: Aug 3rd, 2021
 * Release Date: ~~Aug 10th, 2021~~ Aug 12th, 2021
 
+### Point releases
+
+* 1.11.1: Aug 24th, 2021 - CVE release
+* 1.11.2: Sep 2nd, 2021 - Normal 3-week cadence release
+* Next one: 1.11.3: Sep 23rd, 2021 - Normal 3-week cadence release
 
 ## Release Managers
 
