@@ -7,9 +7,10 @@
 * Process for volunteering for release management
 * Privately contact a member of the TOC to volunteer or nominate yourself during public TOC meetings
 
-The role of release manager for a release lasts a total of about 7 months. This can be divided up into:
+The role of release manager for a release lasts a total of about 9 months. This can be divided up into:
 * Activities that take place before the initial release
-* Activities that take place during the 3 month period while a release is in active maintenance. 
+* Activities that take place during the 3 month period while a release is in active maintenance.
+* Activities that take place during the 4.5 months after active maintenance and End-of-Life.
 
 ## Initial Release
 * **Cutting branches**: 8 to 16 hours divided between all release managers. Automation has been added to make this process easier, but will probably take around half a day. However, a lot of the time is waiting for automated steps to complete as opposed to being directly involved.
@@ -27,9 +28,9 @@ The role of release manager for a release lasts a total of about 7 months. This 
 
 ## After Initial release
 
-* This lasts for 6 months of time during which point releases come out on approximately a 3 week cycle. 
+* This lasts for 7.5 months of time during which point releases come out on approximately a 3 week cycle. 
 * During three of these months, the release manager is working on the latest release. During this, this is the primary release and all fixes get cherry-picked from master here. 
-* After 3 months, the next release of Istio comes out and there are three more months of support before this release goes end of life.
+* After 3 months, the next release of Istio comes out and there are 4.5 more months of support before this release goes end of life.
 * **Minor release every 3 weeks**
     * **Release notes**: 1 hour for a single release manager
     * **Creating releases**: 8 hours spread across all release managers. Most of this is automated (i.e. update proxy and then wait for tests to complete, trigger a build and wait for tests to complete)
