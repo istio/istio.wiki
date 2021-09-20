@@ -5,10 +5,10 @@
 * Appointed by TOC
 * At least one release manager for each version needs to meet requirements for access to PSWG info in case of vulnerabilities
 * Process for volunteering for release management
-* Privately contact a member of the TOC to volunteer or nominate yourself during public TOC meetings
+  * Privately contact a member of the TOC to volunteer or nominate yourself during public TOC meetings
 
 The role of release manager for a release lasts a total of about 9 months. This can be divided up into:
-* Activities that take place before the initial release
+* Activities that take place before the initial release.
 * Activities that take place during the 3 month period while a release is in active maintenance.
 * Activities that take place during the 4.5 months after active maintenance and End-of-Life.
 
