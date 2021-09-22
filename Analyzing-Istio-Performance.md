@@ -49,7 +49,7 @@ Note: output may be very large
 #### Prerequisite
 
 (For Istio 1.5 and older) In order to write heap profiles, Envoy needs to be able to write to the file system. By default, this is restricted by `readOnlyRootFilesystem: true`. This can be change in a few ways:
-* Install with `--set global.proxy.enableCoreDump=true`
+* Install with `--set values.global.proxy.enableCoreDump=true`
 * Manually modify `istio-sidecar-injector` configmap
 * Do a manual injection and remove `readOnlyRootFilesystem: true`
 
