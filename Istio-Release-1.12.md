@@ -6,7 +6,7 @@
 
 ### Point releases
 
-* 1.12.0: November 9th, 2021 - CVE release
+* 1.12.0: November 9th, 2021 - First release
 * 1.11.1: November 30th, 2021 - Normal 3-week cadence release
 
 ## Release Managers
