@@ -130,6 +130,22 @@ Chain ISTIO_REDIRECT (1 references)
  pkts bytes target     prot opt in     out     source               destination
    33  1980 REDIRECT   tcp  --  any    any     anywhere             anywhere             redir ports 15001
 ```
+
+### Outbound bypassability
+
+If you observe the iptables rules above, you will see a magic number (`1337`) appear several times. This is the uid/gid of the running proxy which is used by iptables to differentiate between packets originating from the proxy and the ones originating from the application. When packets originate from the application, they must be redirected to proxy to implement a service mesh. When packets originate from the proxy, they *must not* be redirected as doing so will cause an infinite loop.
+
+The effect of the above magic number is that an application running as `1337` uid/gid is not captured and therefore bypasses the proxy. This part can be problematic because this behaviour can happen inadvertently, or by deliberately setting the uid/gid.
+
+Istio also allows explicit proxy bypass on a per workload basis. This can be done by opting out of sidecar injection, or by using `traffic.sidecar.istio.io/excludeOutboundIPRanges` and `traffic.sidecar.istio.io/excludeOutboundPorts` annotations to affect the corresponding exclusions.
+
+Outbound bypass can cause multiple issues.
+
+1. Outbound traffic is broken in a strict mTLS cluster since the proxy does not get a chance to mediate the traffic.
+2. If the cluster is not mTLS, the outbound policies could be bypassed such as `Data leak prevention`
+
+Until these issue are fixed, a user should not rely on outbound policies.
+
 ### Iptables Schematic
 ![Iptables schematic](https://miro.medium.com/max/1400/0*9oaz9HHF2pYSNceL.png)
 
