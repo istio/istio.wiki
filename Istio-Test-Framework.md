@@ -135,7 +135,7 @@ ARTIFACTS=$PWD/artifacts ./prow/integ-suite-kind.sh --topology MULTICLUSTER --sk
 Then to run tests, trigger the desired suite(s) with `go test` via the command-line or your IDE:
 
 ```bash
-ARTIFACTS=artifacts HUB=yourname TAG=yourimage go test -tags integ tests/integration/pilot/... \
+ARTIFACTS=artifacts HUB=yourname TAG=yourimage go test -tags integ ./tests/integration/pilot/... \
   --istio.test.kube.config=$PWD/artifacts/kubeconfig/primary,$PWD/artifacts/kubeconfig/remote,$PWD/artifacts/kubeconfig/cross-network-primary  \
   --istio.test.kube.topology=$PWD/prow/config/topology/multicluster.json
 ```
