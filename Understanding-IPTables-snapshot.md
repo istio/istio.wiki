@@ -85,7 +85,13 @@ We use `nsenter` to get iptables.
 -A ISTIO_OUTPUT -j ISTIO_REDIRECT
 -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
 COMMIT
-``` 
+```
+### Magic constants
+
+1. 1337 - uid and gid used to distinguish between traffic originating from proxy vs the applications.
+2. 127.0.0.6 -- InboundPassthroughBindIpv4. When Istio-proxy passes through an inbound connection to the local workload using the original destination IP (`ORIGINAL_DST`), it uses this source ip address. Iptables rules use this source ip to avoid redirection back to the proxy on the output chain.
+
+
 ### Example output with counts
 ```
 [ssh node]$ sudo nsenter -t 987449 -n iptables -L -t nat -v
