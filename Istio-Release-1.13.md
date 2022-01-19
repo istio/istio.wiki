@@ -1,8 +1,8 @@
 ## Timeline
 
-* Branch Cut/Feature Freeze: ?
-* Code Freeze: ?
-* Release Date: ?
+* Branch Cut/Feature Freeze: (1/19/21 or 1/20/21)
+* Code Freeze: ? 
+* Release Date: 2/8/21
 
 ### Point releases
 
@@ -10,11 +10,13 @@ TODO
 
 ## Release Managers
 
-TODO
+* Steven Landow - Google ([stevenctl](https://github.com/stevenctl))
+* Lei Tang - Google ([lei-tang](https://github.com/lei-tang))
+* Elizabeth Avelar - SAP ([eliavem](https://github.com/eliavem))
 
 ## How do I get my changes into the release?
 
-On TODO, the `release-1.13` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
+On Jan 20, 2021 (tentative), the `release-1.13` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
 
 To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by typing by adding the `cherrypick/release-1.13` label to the PR.
 
