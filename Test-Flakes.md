@@ -64,7 +64,7 @@ For local reproduction, it is recommended to run tests many times in parallel us
 
 Install `stress` (make sure you have GOBIN set):
 ```bash
-go get golang.org/x/tools/cmd/stress
+go install golang.org/x/tools/cmd/stress
 ```
 
 Example usage:
