@@ -1,8 +1,9 @@
 ## Timeline
 
-* Branch Cut/Feature Freeze: (1/19/21 or 1/20/21)
-* Code Freeze: ? 
-* Release Date: 2/8/21
+* Branch Cut/Feature Freeze: January 20th, 2021 at
+  TODO commit
+* Code Freeze: February 4th, 2021
+* Release Date: February 8th, 2021
 
 ### Point releases
 
@@ -16,7 +17,7 @@ TODO
 
 ## How do I get my changes into the release?
 
-On Jan 20, 2021 (tentative), the `release-1.13` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
+On Jan 20, 2021, the `release-1.13` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
 
 To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by typing by adding the `cherrypick/release-1.13` label to the PR.
 
