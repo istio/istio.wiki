@@ -1,7 +1,9 @@
 ## Timeline
 
 * Branch Cut/Feature Freeze: January 20th, 2021 at
-  TODO commit
+
+https://github.com/istio/istio/commit/42a66dc3d18315013319c8c2cee40cf3e34cea66
+
 * Code Freeze: February 4th, 2021
 * Release Date: February 8th, 2021
 
