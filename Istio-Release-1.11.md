@@ -13,6 +13,7 @@
 * 1.11.3: Sep 23rd, 2021 - Normal 3-week cadence release
 * 1.11.4: Oct 15th, 2021 - Normal 3-week cadence release
 * 1.11.5: Dec 3rd, 2021 - Normal release
+* 1.11.6: Feb 3rd, 2021 - Normal release
 
 ## Release Managers
 
