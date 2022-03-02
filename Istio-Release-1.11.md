@@ -15,7 +15,7 @@
 * 1.11.5: Dec 3rd, 2021 - Normal release
 * 1.11.6: Feb 3rd, 2021 - Normal release
 * 1.11.7: Feb 22nd, 2021 - CVE release
-* 1.11.8: Mar 24nd, 2021 - Normal, **last** release
+* 1.11.8: Mar 24th, 2021 - Normal, **last** release
 
 ## Release Managers
 
