@@ -7,7 +7,12 @@
 ### Point releases
 
 * 1.12.0: November 16th, 2021 - First release
-* 1.12.1: December 7th, 2021 - Normal 3-week cadence release
+* 1.12.1: December 7th, 2021
+* 1.12.2: January 18th, 2022
+* 1.12.3: February 10th, 2022
+* 1.12.4: February 22nd, 2022 (CVE release)
+* 1.12.5: March 9th, 2022
+* 1.12.6: March 29th, 2022
 
 ## Release Managers
 
