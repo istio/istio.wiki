@@ -5,7 +5,7 @@ Use at your own risk; see warnings on the docs before using any of these.
 
 ## HTTP2 Flow Control
 
-Warning: this example does not work with recent versions.
+Warning: this example may break websocket traffic since websocket need explicit http 1 codec
 
 ```yaml
 apiVersion: networking.istio.io/v1alpha3
