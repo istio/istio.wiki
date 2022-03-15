@@ -5,7 +5,11 @@ Use at your own risk; see warnings on the docs before using any of these.
 
 ## HTTP2 Flow Control
 
-Warning: this example may break websocket traffic since websocket need explicit http 1 codec
+Warning: this example may break websocket traffic since websocket or other requests that require http 1 codec.
+More precise matcher is required, including but not limited to
+* apply to GATEWAY only
+* switch to [typed_extension_protocol_options]
+(https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto.html?highlight=typed_extension_protocol_options) in cluster config
 
 ```yaml
 apiVersion: networking.istio.io/v1alpha3
