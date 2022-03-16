@@ -1,9 +1,9 @@
 ## Timeline
 
-* Expected Branch Cut/Feature Freeze: April 20th, 2021 at commit TODO
+* Expected Branch Cut/Feature Freeze: April 20th, 2022 at commit TODO
 
-* Expected Code Freeze: May 4th, 2021
-* Expected Release Date: May 8th, 2021
+* Expected Code Freeze: May 4th, 2022
+* Expected Release Date: May 8th, 2022
 
 ### Point releases
 
@@ -15,7 +15,7 @@ TODO
 
 ## How do I get my changes into the release?
 
-On JApril 20th, 2021, the `release-1.14` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
+On April 20th, 2022, the `release-1.14` branch will be created, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
 
 To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherrypicked by typing by adding the `cherrypick/release-1.14` label to the PR.
 
