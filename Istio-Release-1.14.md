@@ -1,9 +1,9 @@
 ## Timeline
 
-* Expected Branch Cut/Feature Freeze: April 20th, 2022 at commit TODO
+* Expected Branch Cut/Feature Freeze: April 18th, 2022 at commit TODO
 
 * Expected Code Freeze: May 4th, 2022
-* Expected Release Date: May 8th, 2022
+* Expected Release Date: May 10th, 2022
 
 ### Point releases
 
