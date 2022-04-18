@@ -11,7 +11,8 @@ TODO
 
 ## Release Managers
 
-TODO
+* Greg Hanson - Solo.io ([GregHanson](https://github.com/GregHanson))
+* Lei Tang - Google ([lei-tang](https://github.com/lei-tang))
 
 ## How do I get my changes into the release?
 
