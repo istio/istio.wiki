@@ -97,3 +97,5 @@ created earlier.
    `docker login` 
 
    Enter the Docker hub credentials when prompted.
+
+Refer to [use the code base page](https://github.com/istio/istio/wiki/Using-the-Code-Base) to learn how to build Istio.
