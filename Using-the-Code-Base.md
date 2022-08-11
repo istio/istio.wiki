@@ -39,7 +39,7 @@ export HUB="docker.io/$USER"
 export TAG=$USER
 
 # This defines a shortcut to change directories to $HOME/istio.io
-export ISTIO=$HOME/istio.io
+export ISTIO=$GOPATH/src/istio.io/istio
 ```
 
 ## Building the code
