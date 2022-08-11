@@ -2,6 +2,7 @@ This document helps you get started using the Istio code base.
 If you follow this guide and find some problem, please take
 a few minutes to update this page.
 
+- [Setting up environment variables](#setting-up-the-environment-variables)
 - [Building the code](#building-the-code)
 - [Run the code](#run-the-code)
 - [Building and pushing the containers](#building-and-pushing-the-containers)
@@ -23,6 +24,24 @@ a few minutes to update this page.
 You will need to clone the main `istio` repo to `$GOPATH/src/istio.io/istio` for
 the below commands to work correctly.
 
+## Setting up environment variables
+
+Set up your HUB, TAG, and ISTIO. These environment variables are typically added to your `~/.profile`:
+
+```shell
+# This defines the docker hub to use when running integration tests and building docker images
+# eg: HUB="docker.io/istio", HUB="gcr.io/istio-testing"
+export HUB="docker.io/$USER"
+
+# This defines the docker tag to use when running integration tests and
+# building docker images to be your user id. You may also set this variable
+# this to any other legitimate docker tag.
+export TAG=$USER
+
+# This defines a shortcut to change directories to $HOME/istio.io
+export ISTIO=$HOME/istio.io
+```
+
 ## Building the code
 
 To build all components, such as Pilot, Mixer, and Citadel and Galley for your host architecture, go to
@@ -42,14 +61,6 @@ To build those components with debugger information so that a debugger such as
 make DEBUG=1 build
 ```
 
-## Run the code
-
-In order to install Istio built from the previous step, execute the following command.
-
-```go
-go run ./istioctl/cmd/istioctl install
-```
-
 ## Building and pushing the containers
 
 Build the containers in your local docker cache:
@@ -67,8 +78,18 @@ make DEBUG=1 docker
 
 Push the containers to your registry:
 
+This may be needed if your Kubernetes environment does not have access to the images you built locally.
+
 ```bash
 make docker.push
+```
+
+## Run the code
+
+In order to install Istio built from the previous step, execute the following command.
+
+```go
+go run ./istioctl/cmd/istioctl install --set hub=$HUB --set tag=$TAG
 ```
 
 ## Building and pushing a specific container.
@@ -82,6 +103,12 @@ You can delete any build artifacts with:
 
 ```bash
 make clean
+```
+
+You can deleted you installed Istio environment using (you might need to add an `x` after install):
+
+```bash
+go run ./istioctl/cmd/istioctl install uninstall --purge
 ```
 
 ## Debug an Istio container with Delve
