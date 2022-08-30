@@ -1,7 +1,7 @@
 ## Timeline
 
 * Branch Cut / Feature Freeze: August 8, 2022
-* Expected Code Freeze: August 24th, 2022
+* Code Freeze: August 24th, 2022
 * Expected Release Date: August 31st, 2022
 
 ### Point releases
