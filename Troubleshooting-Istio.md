@@ -78,7 +78,7 @@ If you are experiencing performance issues with Istiod, such as excessive CPU or
 To get configuration and stats from a proxy (gateway or sidecar):
 
 * Stats: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/stats' > stats`
-* Config Dump: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/config_dump' > config_dump.json`
+* Config Dump: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/config_dump' > config_dump.json` OR `istioctl proxy-config all $POD -ojson > config_dump.json`
 * Clusters Dump: `kubectl exec $POD -c istio-proxy -- curl 'localhost:15000/clusters' > clusters`
 * Logs: `kubectl logs $POD -c istio-proxy > proxy.log`
 
