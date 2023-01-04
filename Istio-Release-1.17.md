@@ -9,7 +9,7 @@
 ## Release Managers
 
 * Mariam John - IBM ([johnma14](https://github.com/johnma14))
-* Paul Merrison - Tetrate.io
+* Paul Merrison - Tetrate.io ([pmerrison](https://github.com/pmerrison))
 
 
 ## How do I get my changes into the release?
