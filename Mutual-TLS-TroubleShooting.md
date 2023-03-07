@@ -2,11 +2,11 @@
 
 ## Auto mTLS
 
-If you suspect [auto mTLS](/docs/reference/glossary#auto-mtls) is not working
+If you suspect [auto mTLS](https://istio.io/latest/docs/reference/glossary/#auto-mtls) is not working
 as expected, please first read the
-[documentation](/docs/tasks/security/authentication/authn-policy/#auto-mutual-tls).
+[documentation](https://istio.io/latest/docs/tasks/security/authentication/authn-policy/#auto-mutual-tls).
 
-Auto mTLS has a known limitation with [workload level](/docs/tasks/security/authentication/authn-policy/#enable-mutual-tls-per-workload) peer authentication.
+Auto mTLS has a known limitation with [workload level](https://istio.io/latest/docs/tasks/security/authentication/authn-policy/#enable-mutual-tls-per-workload) peer authentication.
 When workload level peer authentication is used, you need to configure a corresponding
 destination rule configuration to let client sidecar send mTLS or plaintext
 traffic correctly.
