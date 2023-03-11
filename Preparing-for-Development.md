@@ -92,6 +92,8 @@ Add the following to your `~/.profile` to see all make targets provided by Istio
 
 ## Issues
 
+* Running Istio in KinD or on WSL is not possible: https://github.com/microsoft/WSL/issues/8153
+
 ## What's next?
 
 Once you've set up the prerequisites, continue with [Using the Code Base](https://github.com/istio/istio/wiki/Using-the-Code-Base)
