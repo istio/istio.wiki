@@ -108,7 +108,7 @@ make clean
 You can deleted you installed Istio environment using (you might need to add an `x` after install):
 
 ```bash
-go run ./istioctl/cmd/istioctl install uninstall --purge
+go run ./istioctl/cmd/istioctl uninstall -y --purge
 ```
 
 ## Debug an Istio container with Delve
