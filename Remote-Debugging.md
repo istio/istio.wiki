@@ -90,13 +90,13 @@
  * Make sure the istiod pod has started in debug mode by inspecting the logs.
 
 ```
-     $ `kubectl get pods -n istio-system`
+     $ kubectl get pods -n istio-system
      NAME                                    READY   STATUS    RESTARTS       AGE
      istio-egressgateway-8787466f6-pkn9b     1/1     Running   0              12d
      istio-ingressgateway-7dc657bdfb-vcnw5   1/1     Running   0              12d
      `istiod-7d46956dbb-77vtc`               1/1     Running   1 (6d3h ago)   6d21h
      $
-     $ `kubectl logs -n istio-system istiod-7d46956dbb-77vtc | head`
+     $ kubectl logs -n istio-system istiod-7d46956dbb-77vtc | head
      2021-12-22T11:01:21Z warning layer=rpc Listening for remote connections (connections are not authenticated nor encrypted)
      2021-12-22T11:01:21Z debug layer=rpc API server pid = 1
      2021-12-22T11:01:21Z `info layer=debugger launching process with args: [/usr/local/bin/pilot-discovery discovery` --monitoringAddr=:15014 --log_output_level=default:info --domain cluster.local --keepaliveMaxServerConnectionAge 30m]
@@ -114,7 +114,7 @@
  note that the port being used here will be the listen port that was used in the ENTRYPOINT of Pilot Dockerfile.
 
 ```
-     $ `kubectl port-forward --address localhost deployment.apps/istiod 40000:40000`
+     $ kubectl port-forward -n istio-system --address localhost deployment/istiod 40000:40000
 ```
 
  ## Debugging istiod remotely from IDE
