@@ -1,8 +1,8 @@
 ## Timeline
 
-* Branch Cut / Feature Freeze: April 11th, 2023
-* Code Freeze: May 3rd, 2023
-* Expected Release Date: May 10th, 2023
+* Branch Cut / Feature Freeze: ~~April 11th~~ May 3rd, 2023
+* Code Freeze: ~~May 3rd~~ May 24th, 2023
+* Expected Release Date: ~~May 10th~~ May 31st, 2023
 
 ### Point releases
 
