@@ -145,7 +145,7 @@ This script accepts a few flags to customize the kind installation:
 | FLAG | Default | Description |
 | ---- | ------- | ----------- |
 | --node-image | gcr.io/istio-testing/kindest/node:v1.19.1 (subject to change, we try to use the latest Kubernetes version) | Customizes what Kubernetes version KinD runs. |
-| --kind-config | prow/config/trustworthy-jwt.yaml | Points to a file with Kubernetes configuration and feature flags. |
+| --kind-config | prow/config/default.yaml | Points to a file with Kubernetes configuration and feature flags. |
 | --skip-setup | "" | Skips creation of KinD clusters. Useful if you want to run make targets using this script. |
 | --skip-build | "" | Skips building and pushing images for Istio and test containers. |
 | --skip-cleanup | "" | Skips tearing down KinD clusters created by this script. Does NOT skip cleanup inside of the test framework (e.g. cleaning up Istio deployments). |
