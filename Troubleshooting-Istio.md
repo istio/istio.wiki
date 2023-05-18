@@ -94,6 +94,26 @@ To enable access logging, which may be useful to debug traffic, see [here](https
 
 See [Analyzing Istio Performance](https://github.com/istio/istio/wiki/Analyzing-Istio-Performance)
 
+## High Istiod CPU usage / excessive pushes
+
+Istiod pushes updates to proxies in response to Kubernetes objects changing (Services, Pods, Istio configs, etc). The size/cost of these updates is also correlate to the amount of configuration and the number of proxies that need updates.
+When experiencing high Istiod CPU usage, this is typically due to too frequent or too large updates.
+
+Both of these can often be addressed by scoping down dependencies using the [Sidecar resource](https://istio.io/latest/docs/reference/config/networking/sidecar/#IstioEgressListener).
+
+Another common issue is constant updates to objects, typically done by controllers constantly updating some field such as an annotation. To diagnose what is causing these pushes, it is best to look at Istiod logs:
+
+```
+info    ads     Push debounce stable[21] 2 for config ServiceEntry/echo/vm.echo.svc.cluster.local: 100.614843ms since last change, 110.109891ms since last push, full=true
+```
+
+This log line indicates the start of the push. Included is the configuration that caused the update (in this case, the `vm` Service in namespace `echo`), as well as the type of push (`full=true`). 
+Updates with `full=false` are pretty cheap and are triggered by endpoint updates. `full=true` are generally the problem.
+
+To diagnose these, look for what configurations are being updated and inspect the Kubernetes objects for changes. To watch for diffs, the [`kubectl-grep`](https://github.com/howardjohn/kubectl-grep#diffing) tool can be used.
+
+Note: `ServiceEntry` is used for updates to `Service` as well.
+
 ## Common Issues
 
 * `gRPC config stream closed: 13` or `gRPC config stream closed: 0` in proxy logs, every 30 minutes. This error message is expected, as the connection to Pilot is intentionally closed every 30 minutes.
