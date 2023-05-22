@@ -10,6 +10,7 @@
 
 * Mariam John - IBM ([johnma14](https://github.com/johnma14))
 * Paul Merrison - Tetrate.io ([pmerrison](https://github.com/pmerrison))
+* Kalya Subramanian - Microsoft ([ksubrmnn](https://github.com/ksubrmnn))
 
 
 ## How do I get my changes into the release?
