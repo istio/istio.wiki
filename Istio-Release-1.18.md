@@ -7,7 +7,7 @@
 ## Release Managers
 
 * Paul Merrison - Tetrate.io ([pmerrison](https://github.com/pmerrison))
-* Kalya Subramanian - Microsoft ([kasubra](https://github.com/kasubra))
+* Kalya Subramanian - Microsoft ([kasubra](https://github.com/ksubrmnn))
 * Xiaopeng Han - Daocloud ([hanxiaop](https://github.com/hanxiaop))
 
 ## How do I get my changes into the release?
