@@ -2,7 +2,7 @@
 
 > Dev releases aren't meant for general consumption
 
-Daily releases are published to https://gcsweb.istio.io/gcs/istio-build/dev/
+Releases are published to https://gcsweb.istio.io/gcs/istio-build/dev/.  Each commit triggers a new build and new dev release.
 
 A build is published for each commit. Pointers to the latest commits are also included. Append the commit to the URL above
 * Latest master commit: https://storage.googleapis.com/istio-build/dev/latest
