@@ -24,7 +24,7 @@ Pointers to the latest commits are here:
 
 
 
-These build point to docker images published at gcr.io/istio-testing. The tag will match the builds above, as well as pointers to the latest commit like `latest`.
+These builds point to docker images published at gcr.io/istio-testing. The tag will match the builds above, as well as pointers to the latest commit like `latest`.
 
 To install the latest build using istioctl, run:
 
