@@ -22,11 +22,13 @@ To install the latest build using istioctl, run:
 TAG=$(curl https://storage.googleapis.com/istio-build/dev/latest)
 # on Linux
 wget https://storage.googleapis.com/istio-build/dev/$TAG/istioctl-$TAG-linux-amd64.tar.gz
+tar -xvf istioctl-$TAG-linux-amd64.tar.gz
 # on macOS
 wget https://storage.googleapis.com/istio-build/dev/$TAG/istioctl-$TAG-osx.tar.gz
+tar -xvf istioctl-$TAG-osx.tar.gz
 # on Windows
 wget https://storage.googleapis.com/istio-build/dev/$TAG/istioctl-$TAG-win.zip
+unzip istioctl-$TAG-win.zip
 
-tar -xvf istioctl-$TAG-linux-amd64.tar.gz
 ./istioctl install --set tag=$TAG --set hub=gcr.io/istio-testing
 ```
