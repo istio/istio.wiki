@@ -28,5 +28,5 @@ wget https://storage.googleapis.com/istio-build/dev/$TAG/istioctl-$TAG-osx.tar.g
 wget https://storage.googleapis.com/istio-build/dev/$TAG/istioctl-$TAG-win.zip
 
 tar -xvf istioctl-$TAG-linux-amd64.tar.gz
-./bin/istioctl install --set tag=$TAG --set hub=gcr.io/istio-testing
+./istioctl install --set tag=$TAG --set hub=gcr.io/istio-testing
 ```
