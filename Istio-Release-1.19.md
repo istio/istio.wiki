@@ -11,7 +11,7 @@
 
 * Kalya Subramanian - Microsoft ([ksubrmnn](https://github.com/ksubrmnn))
 * Xiaopeng Han - Daocloud ([hanxiaop](https://github.com/hanxiaop))
-* TBD - Google
+* Aryan Gupta - Google ([aryan16](https://github.com/aryan16))
 
 ## How do I get my changes into the release?
 On July 31st, 2023, the primary RM will create the `release-1.19` branch, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
