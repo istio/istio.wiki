@@ -1,9 +1,9 @@
 ## Timeline
 
 * Alpha build release: July 24th, 2023
-* Branch Cut / Feature Freeze: July 31st, 2023
-* Code Freeze: August 16th, 2023
-* Expected Release Date: August 23rd, 2023
+* Branch Cut / Feature Freeze: ~~July 31st, 2023~~ August 8th, 2023
+* Code Freeze: ~~August 16th, 2023~~ August 24th, 2023
+* Expected Release Date: ~~August 23rd, 2023~~ August 29th, 2023
 
 ### Point releases
 
