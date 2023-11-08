@@ -15,6 +15,7 @@
 - [Using the Code Base](Using-the-Code-Base)
 - [Developing with Minikube](Developing-with-minikube)
 - [Remote Debugging](Remote-Debugging)
+- [Verify your Docker Environment](Verify-your-Docker-Environment)
 
 # Writing Code
 
