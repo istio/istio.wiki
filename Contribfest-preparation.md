@@ -1,0 +1,1 @@
+This page will contain the desired steps to prepare your laptop for a Contribfest session.
