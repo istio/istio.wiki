@@ -10,7 +10,7 @@
 
 * Aryan Gupta - Google ([aryan16](https://github.com/aryan16))
 * Jianpeng He - Tetrate ([zirain](https://github.com/zirain))
-* Sumit Vij
+* Sumit Vij - Credit Karma
 
 ## How do I get my changes into the release?
 On January 22th, 2024, the primary RM will create the `release-1.21` branch, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
