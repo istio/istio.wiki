@@ -10,7 +10,7 @@
 
 * Xiaopeng Han - Daocloud ([hanxiaop](https://github.com/hanxiaop))
 * Aryan Gupta - Google ([aryan16](https://github.com/aryan16))
-* TBD
+* Jianpeng He - Tetrate ([zirain](https://github.com/zirain))
 
 ## How do I get my changes into the release?
 On October 16th, 2023, the primary RM will create the `release-1.20` branch, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
