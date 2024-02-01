@@ -126,7 +126,7 @@ To debug an Istio container with Delve in a Kubernetes environment:
 * Issue the command ```sudo dlv attach <pilot-pid>``` to start the debug
    session.
 
-You may find this [Delve tutorial](http://blog.ralch.com/tutorial/golang-debug-with-delve/) is useful.
+You may find this [Delve tutorial](https://blog.ralch.com/articles/golang-debug-with-delve/) is useful.
 
 Alternatively, you can use [Squash](https://github.com/solo-io/squash) with
 Delve to debug your container. You may need to modify the Istio Dockerfile to
