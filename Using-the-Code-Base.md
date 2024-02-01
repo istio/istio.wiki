@@ -2,7 +2,7 @@ This document helps you get started using the Istio code base.
 If you follow this guide and find some problem, please take
 a few minutes to update this page.
 
-- [Setting up environment variables](#setting-up-the-environment-variables)
+- [Setting up environment variables](#setting-up-environment-variables)
 - [Building the code](#building-the-code)
 - [Run the code](#run-the-code)
 - [Building and pushing the containers](#building-and-pushing-the-containers)
