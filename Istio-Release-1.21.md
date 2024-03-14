@@ -3,6 +3,7 @@
 * Branch Cut / Feature Freeze: January 22nd, 2024
 * Code Freeze / Release Candidate: February 12th, 2024
 * Expected Release Date: February 19th, 2024
+* Actual Release Date: March 13th, 2024
 
 ### Point releases
 
