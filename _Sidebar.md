@@ -64,6 +64,7 @@
 - [1.19 Release Information](Istio-Release-1.19)
 - [1.20 Release Information](Istio-Release-1.20)
 - [1.21 Release Information](Istio-Release-1.21)
+- [1.22 Release Information](Istio-Release-1.22)
 
 # Misc
 
