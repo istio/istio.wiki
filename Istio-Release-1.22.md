@@ -1,6 +1,6 @@
 ## Timeline
 
-* Branch Cut / Feature Freeze: April 15th, 2024
+* Branch Cut / Feature Freeze: ~~April 15th, 2024~~ April 22nd, 2024
 * Code Freeze / Release Candidate: May 6th, 2024
 * Expected Release Date: May 13th, 2024
 
