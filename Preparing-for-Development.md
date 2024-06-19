@@ -7,7 +7,7 @@ The Istio build system is designed to run with minimal dependencies:
 - git
 - make
 
-These dependencies are need to be set up before bulding and running
+These dependencies need to be set up before building and running
 the code.
 
 - [Setting up Docker](#setting-up-docker)
