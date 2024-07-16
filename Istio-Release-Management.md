@@ -35,7 +35,7 @@ This page describes the process of creating an Istio release.
 
 * Conformance tests should be run for 48 hours before releases. In the past, this has been done by John Howard and Eric Van Norman. The docs team should be contacted at the same time. 
 * Prepare release notes/upgrade notes/release announcement for a given release:
-    + Work with the docs team to get the release notes and upgrade notes pull requests ready. The release will also need an announcement. Previously, Dan Ciruli has written with the announcements. It may be a good idea to combine all three pull requests into a single one before merging.
+    + Work with the docs team to get the release notes and upgrade notes pull requests ready. The release will also need an announcement. Previously, Craig Box has coordinated the announcements with the Steering Committee. It may be a good idea to combine all three pull requests into a single one before merging.
 * Build and publish the final release
 * Work with the docs team to prepare the docs, so that istio.io link points to the new release and preliminary.istio.io points to the next release. The steps for this are discussed in the readme on github.com/istio/istio.io
 
