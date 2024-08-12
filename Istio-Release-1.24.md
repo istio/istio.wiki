@@ -11,9 +11,8 @@ Note: KubeCon NA 24 is November 12-15th.
 ## Release Managers
 
 * Zhonghu Xu - Huawei ([hzxuzhonghu](https://github.com/hzxuzhonghu))
-* Mike Morris - Microsoft ([mikemorris ](https://github.com/mikemorris ))
-* TBD
-
+* Mike Morris - Microsoft ([mikemorris](https://github.com/mikemorris))
+* Daniel Hawton - Solo.io ([dhawton](https://github.com/dhawton))
 
 ## How do I get my changes into the release?
 On October 15th, 2024, the primary RM will create the `release-1.24` branch, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry picked.
