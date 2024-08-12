@@ -1,8 +1,8 @@
 ## Timeline
 
-* Branch Cut / Feature Freeze: Expected October 15th, 2024
-* Code Freeze / Release Candidate: Expected November 5th, 2024
-* Expected Release Date: Expected November 12th, 2024
+* Branch Cut / Feature Freeze: Expected October 21st, 2024
+* Code Freeze / Release Candidate: Expected November 1st, 2024
+* Expected Release Date: Expected November 7th, 2024
 
 Note: KubeCon NA 24 is November 12-15th.
 
