@@ -46,29 +46,13 @@ Note: output may be very large
 
 ## Data Plane
 
-#### Prerequisite
-
-(For Istio 1.5 and older) In order to write heap profiles, Envoy needs to be able to write to the file system. By default, this is restricted by `readOnlyRootFilesystem: true`. This can be change in a few ways:
-* Install with `--set values.global.proxy.enableCoreDump=true`
-* Manually modify `istio-sidecar-injector` configmap
-* Do a manual injection and remove `readOnlyRootFilesystem: true`
-
 ### Profile
 
-On Istio 1.5 and older:
-```
-export POD=pod-name
-export NS=istio-system
-kubectl exec -n "$NS" "$POD" -c istio-proxy -- sh -c 'sudo mkdir -p /var/log/envoy && sudo chmod 777 /var/log/envoy && curl -X POST -s "http://localhost:15000/heapprofiler?enable=y"'
-sleep 15
-kubectl exec -n "$NS" "$POD" -c istio-proxy -- sh -c 'curl -X POST -s "http://localhost:15000/heapprofiler?enable=n"'
-rm -rf /tmp/envoy
-kubectl cp -n "$NS" "$POD":/var/log/envoy/ /tmp/envoy -c istio-proxy
-kubectl cp -n "$NS" "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
-kubectl cp -n "$NS" "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
-```
+#### Istio 1.21 and older
+On Istio 1.21 and older, Envoy comes with a Heap and CPU profiler. This is enabled, run for some time, then disabled. During this time, CPU samples are captured (for `cpu`), and allocations are captured (for `heap`).
 
-On Istio 1.6+
+Note: the `heap` capture is only recording allocations during the time window (unlike Go's heap profile).
+
 ```
 export POD=pod-name
 export NS=istio-system
@@ -81,6 +65,16 @@ kubectl cp -n "$NS" "$POD":/var/lib/istio/data /tmp/envoy -c istio-proxy
 kubectl cp -n "$NS" "$POD":/lib/x86_64-linux-gnu /tmp/envoy/lib -c istio-proxy
 kubectl cp -n "$NS" "$POD":/usr/local/bin/envoy /tmp/envoy/lib/envoy -c istio-proxy
 ```
+
+#### Istio 1.22 and newer
+
+A heap dump can be obtained from `curl -o heap http://localhost:15000/heap_dump` from a sidecar.
+Unlike in 1.21 and older, this is a snapshot of the current heap at a point in time.
+
+Envoy no longer has a built-in CPU profiler. Instead, `perf` can be used.
+You will need to find the process ID of Envoy, then run `sudo perf record -p <PID> -g`.
+This can be run anywhere the PID is accessible from (on the node, in the same container, in a pod on the same host with `hostPID`, etc).
+This can be visualized with `pprof` still, but you will need [perf_data_converter](https://github.com/google/perf_data_converter) as well.
 
 ### Visualize profile [pprof installation](https://github.com/google/pprof#building-pprof)
 
