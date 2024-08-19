@@ -102,3 +102,5 @@ CPU Profiles can be captured from the `pprof` endpoint:
 $ kubectl port-forward ZTUNNEl-POD  -n istio-system 15000 & 
 $ go tool pprof localhost:15000/debug/pprof/profile
 ```
+
+`perf` can also be used to analyze, though you will need to pass `--call-graph dwarf` which is not supported by [perf_data_converter](https://github.com/google/perf_data_converter) (thus making visualization with `pprof` not work).
