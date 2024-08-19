@@ -91,3 +91,14 @@ Or, through the web UI
 ```
 PPROF_BINARY_PATH=/tmp/envoy/lib/ pprof -http=localhost:8000 /tmp/envoy/lib/envoy /tmp/envoy/envoy.prof
 ```
+
+## Ztunnel
+
+Memory profiling is currently not supported.
+
+CPU Profiles can be captured from the `pprof` endpoint:
+
+```shell
+$ kubectl port-forward ZTUNNEl-POD  -n istio-system 15000 & 
+$ go tool pprof localhost:15000/debug/pprof/profile
+```
