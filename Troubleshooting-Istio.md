@@ -1,5 +1,9 @@
 # Troubleshooting Istio
 
+# Ambient mode
+
+See [here](https://github.com/istio/istio/wiki/Troubleshooting-Istio-Ambient)
+
 # Sidecar Injection
 
 If your pods are failing to start, look into the `MutatingAdmissionWebhook` `istio-sidecar-injector`. When a pod is created, the Kubernetes api-server will call the sidecar injector service (Istiod). Errors during injection, or failure to connect to the service, can result in pods not being created.
