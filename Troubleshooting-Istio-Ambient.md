@@ -2,6 +2,13 @@
 
 ## Install and setup issues
 
+**Before doing anything else** please make sure you read and follow 
+
+- [the latest Platform Requirements](https://istio.io/latest/docs/ops/deployment/platform-requirements/)
+- [the latest Platform-Specific Prerequisites guide for your provider and CNI.](https://istio.io/latest/docs/ambient/install/platform-prerequisites/)
+
+Failure to follow these guidelines will result in issues.
+
 ### Scenario: Ztunnel is not capturing my traffic
 
 Follow these steps to troubleshoot Ztunnel not capturing traffic.
