@@ -187,6 +187,21 @@ If this is seen for the `kubernetes` service, this may be fixed in [Istio 1.23+]
 
 If this is seen for `hostNetwork` pods, or other scenarios where multiple workloads have the same IP address, this may be fixed in [Istio 1.24+](https://github.com/istio/istio/pull/52191).
 
+### Scenario: traffic fails with `http status: ...`
+
+Ztunnel acts as a TCP proxy, and does not parse users HTTP traffic at all.
+So it may be confusing that Ztunnel reports an HTTP error.
+
+This is the result of the tunneling protocol ("HBONE") ztunnel uses, which is over HTTP CONNECT.
+An error like this indicates ztunnel was able to establish an HBONE connection, but the stream was rejected.
+
+When communicating to another Ztunnel, this may be caused by various issues:
+* `400 Bad Request`: the request was entirely invalid; this may indicate a bug
+* `401 Unauthorized`: request was rejected by AuthorizationPolicy rules
+* `503 Service Unavailable`: the destination is not available
+
+When communicating with a waypoint proxy (Envoy), there is a wider range of response codes possible. `401` for AuthorizationPolicy rejection and `503` as a general catch-all are common.
+
 ### Scenario: ztunnel logs `HBONE ping timeout/error` and `ping timeout`
 
 These logs can be ignored. They are [removed in Istio 1.23.1+](https://github.com/istio/ztunnel/pull/1293). See [issue](https://github.com/istio/ztunnel/issues/1191) for details.
