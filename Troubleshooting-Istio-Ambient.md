@@ -209,6 +209,16 @@ When communicating to another Ztunnel, this may be caused by various issues:
 
 When communicating with a waypoint proxy (Envoy), there is a wider range of response codes possible. `401` for AuthorizationPolicy rejection and `503` as a general catch-all are common.
 
+### Scenario: traffic fails with `connection closed due to connection drain`
+
+When Ztunnel shuts down an instance of a proxy, it will close any outstanding connections.
+This will be preceded with a log like `inpod::statemanager	pod delete request, shutting down proxy` for the pod.
+
+This can happen:
+* If the Pod is actually deleted. In this case, the connections are generally already closed, though.
+* If Ztunnel itself is shutting down.
+* If the pod was un-enrolled from ambient mode.
+
 ### Scenario: ztunnel logs `HBONE ping timeout/error` and `ping timeout`
 
 These logs can be ignored. They are [removed in Istio 1.23.1+](https://github.com/istio/ztunnel/pull/1293). See [issue](https://github.com/istio/ztunnel/issues/1191) for details.
