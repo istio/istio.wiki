@@ -94,6 +94,22 @@ To enable debug logging, which may be useful if the default log does not provide
 
 To enable access logging, which may be useful to debug traffic, see [here](https://istio.io/docs/tasks/observability/logs/access-log/). More info about access log format can be found in [Envoy docs](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log#command-operators).
 
+### Core Dumps
+
+If Envoy crashes, a core dump may be generated. If so, you will get a log line like: `Envoy exited with error: signal: segmentation fault (core dumped)`.
+
+It is a best practice to treat crashes as potential security issues and [report these privately](https://istio.io/latest/docs/releases/security-vulnerabilities/#reporting-a-vulnerability).
+
+When doing so, including the core file is helpful. The core will be dumped to `/var/lib/istio/data/core.proxy.XXX`, where `XXX` may change:
+
+```shell
+$ kubectl exec shell-5b7cf9f6c4-x8krc -c istio-proxy -- ls /var/lib/istio/data
+core.proxy.19
+$ kubectl cp -c istio-proxy shell-5b7cf9f6c4-x8krc:/var/lib/istio/data/core.proxy.19 core
+```
+
+You may need to [enable core dumps](https://github.com/istio/istio/tree/master/samples/proxy-coredump) on your cluster first.
+
 ## Performance Issues
 
 See [Analyzing Istio Performance](https://github.com/istio/istio/wiki/Analyzing-Istio-Performance)
