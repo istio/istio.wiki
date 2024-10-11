@@ -1,5 +1,27 @@
 # Troubleshooting Ambient
 
+* [Install and setup issues](#install-and-setup-issues)
+   + [Scenario: Ztunnel is not capturing my traffic](#scenario-ztunnel-is-not-capturing-my-traffic)
+   + [Scenario: pod fails to run with `Failed to create pod sandbox`](#scenario-pod-fails-to-run-with-failed-to-create-pod-sandbox)
+   + [Scenario: Ztunnel fails with `failed to bind to address [::1]:15053: Cannot assign requested address`](#scenario-ztunnel-fails-with-failed-to-bind-to-address-115053-cannot-assign-requested-address)
+   + [Scenario: Ztunnel fails with `failed to bind to address [::1]:15053: Address family not supported`](#scenario-ztunnel-fails-with-failed-to-bind-to-address-115053-address-family-not-supported)
+* [Ztunnel Traffic Issues](#ztunnel-traffic-issues)
+   + [Understanding logs](#understanding-logs)
+   + [Scenario: Traffic timeout with Ztunnel](#scenario-traffic-timeout-with-ztunnel)
+   + [Scenario: Readiness probes fail with Ztunnel](#scenario-readiness-probes-fail-with-ztunnel)
+   + [Scenario: traffic fails with `timed out waiting for workload from xds`](#scenario-traffic-fails-with-timed-out-waiting-for-workload-from-xds)
+   + [Scenario: traffic fails with `unknown source`](#scenario-traffic-fails-with-unknown-source)
+   + [Scenario: traffic fails with `no healthy upstream`](#scenario-traffic-fails-with-no-healthy-upstream)
+   + [Scenario: traffic fails with `http status: ...`](#scenario-traffic-fails-with-http-status-)
+   + [Scenario: traffic fails with `connection closed due to connection drain`](#scenario-traffic-fails-with-connection-closed-due-to-connection-drain)
+   + [Scenario: ztunnel logs `HBONE ping timeout/error` and `ping timeout`](#scenario-ztunnel-logs-hbone-ping-timeouterror-and-ping-timeout)
+* [Waypoint issues](#waypoint-issues)
+   + [Scenario: traffic is not going through the waypoint](#scenario-traffic-is-not-going-through-the-waypoint)
+* [Common information](#common-information)
+   + [Running a debug shell](#running-a-debug-shell)
+   + [Setting log level](#setting-log-level)
+
+
 ## Install and setup issues
 
 **Before doing anything else** please make sure you read and follow 
