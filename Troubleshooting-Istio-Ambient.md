@@ -257,7 +257,9 @@ server: istio-envoy
 x-envoy-decorator-operation: echo.default.svc.cluster.local:80/*
 ```
 Note this is not always the case, as [traffic may be set as TCP](https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/).
+
 2. Waypoint access logs, if enabled, will log each request. See [here](https://github.com/istio/istio/wiki/Troubleshooting-Istio#collecting-information-2) to enable access logs.
+
 3. Ztunnel access logs, if enabled, will log each request. See [here](#understanding-logs) for an example log to a waypoint.
 
 Traffic can be sent to a *service* or directly to a workload.
