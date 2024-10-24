@@ -15,6 +15,7 @@
    + [Scenario: traffic fails with `http status: ...`](#scenario-traffic-fails-with-http-status-)
    + [Scenario: traffic fails with `connection closed due to connection drain`](#scenario-traffic-fails-with-connection-closed-due-to-connection-drain)
    + [Scenario: ztunnel logs `HBONE ping timeout/error` and `ping timeout`](#scenario-ztunnel-logs-hbone-ping-timeouterror-and-ping-timeout)
+   + [Scenario: ztunnel is not sending egress traffic to waypoints](#scenario-ztunnel-is-not-sending-egress-traffic-to-waypoints)
 * [Waypoint issues](#waypoint-issues)
    + [Scenario: traffic is not going through the waypoint](#scenario-traffic-is-not-going-through-the-waypoint)
 * [Common information](#common-information)
@@ -244,6 +245,49 @@ This can happen:
 ### Scenario: ztunnel logs `HBONE ping timeout/error` and `ping timeout`
 
 These logs can be ignored. They are [removed in Istio 1.23.1+](https://github.com/istio/ztunnel/pull/1293). See [issue](https://github.com/istio/ztunnel/issues/1191) for details.
+
+### Scenario: ztunnel is not sending egress traffic to waypoints
+
+Consider a `ServiceEntry` like:
+
+```yaml
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: example.com
+  labels:
+    istio.io/use-waypoint: my-waypoint
+spec:
+  hosts:
+  - example.com
+  ports:
+  - number: 80
+    name: http
+    protocol: HTTP
+  resolution: DNS
+```
+
+Unlike a typical `Service`, this will not necesarily have two components needed for traffic capture to work:
+* It will not have a stable Service IP address known to Istio (`example.com` may have many, changing, IPs).
+* We do not have DNS setup to return such a stable IP address, if one did exist.
+
+Istio handles has two features to resolve these:
+* `values.pilot.env.PILOT_ENABLE_IP_AUTOALLOCATE=true` enables a controller that will allocate an IP address for the `ServiceEntry` and write it into the object. You can view it in the ServiceEntry itself:
+  ```yaml
+  status:
+    addresses:
+    - host: example.com
+      value: 240.240.0.3
+    - host: example.com
+      value: 2001:2::3
+  ```
+* `values.cni.ambient.dnsCapture=true` will enable the Ztunnel to handle DNS, which allows it to respond with the above IP addresses in response to a query to `example.com`. Note you will need to restart workloads after changing this setting.
+
+Together, this enables egress traffic to traverse a waypoint. To troubleshoot this:
+
+1. Ensure the `ServiceEntry` has an IP address in the status.
+2. Check the pod is getting this IP address in DNS lookups.
+3. Check whether this IP shows up as the destination IP address in Ztunnel.
 
 ## Waypoint issues
 
