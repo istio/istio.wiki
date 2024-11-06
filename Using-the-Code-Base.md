@@ -145,7 +145,7 @@ make test
 Or for a single test:
 
 ```bash
-go test ./pilot/pkg/networking/core/v1alpha3/ -v
+go test ./pilot/pkg/networking/core/ -v
 ```
 
 For information about running non-unit tests, see:
