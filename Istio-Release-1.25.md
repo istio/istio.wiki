@@ -1,6 +1,6 @@
 ## Timeline
 
-* Branch Cut / Feature Freeze: Expected January 21st, 2025
+* Branch Cut / Feature Freeze: Started January 21st, 2025
 * Code Freeze / Release Candidate: Expected ~~February 4th, 2025~~ February 18th, 2025
 * Expected Release Date: Expected ~~February 11th, 2025~~ February 25th, 2025
 
