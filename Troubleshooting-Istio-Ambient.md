@@ -17,6 +17,7 @@
    + [Scenario: ztunnel logs `HBONE ping timeout/error` and `ping timeout`](#scenario-ztunnel-logs-hbone-ping-timeouterror-and-ping-timeout)
    + [Scenario: ztunnel is not sending egress traffic to waypoints](#scenario-ztunnel-is-not-sending-egress-traffic-to-waypoints)
    + [Scenario: traffic from sidecars/gateways fails with `upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: TLS_error:|268435703:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER:TLS_error_end`](#scenario-traffic-from-sidecarsgateways-fails-with-upstream-connect-error-or-disconnectreset-before-headers-reset-reason-remote-connection-failure-transport-failure-reason-tls_error268435703ssl-routinesopenssl_internalwrong_version_numbertls_error_end)
+   + [Scenario: traffic fails with `Connection timed out`](#scenario-traffic-fails-with-connection-timed-out)
 * [Waypoint issues](#waypoint-issues)
    + [Scenario: traffic is not going through the waypoint](#scenario-traffic-is-not-going-through-the-waypoint)
    + [Scenario: waypoint fails to startup `cannot bind '0.0.0.0:15008': Address already in use`](#scenario-waypoint-fails-to-startup-cannot-bind-000015008-address-already-in-use)
@@ -314,6 +315,61 @@ This is caused by having a `DestinationRule` with TLS mode `ISTIO_MUTUAL` config
 Prior to Istio 1.25, a bug prevented this configuration from working.
 If you see this error, please upgrade or remove the `DestinationRule` configuration.
 Note that Istio will automatically use mTLS when possible, even with any `DestinationRule` configuration.
+
+### Scenario: traffic fails with `Connection timed out`
+
+Ztunnel traffic may show an error with the following symptoms: `bytes_sent=5804 bytes_recv=14441 duration="5194336ms" error="io error: Connection timed out (os error 110)"`.
+Note the `bytes_sent` and `bytes_recv` are non-zero, and the connection is long-lived.
+
+The error message here is slightly misleading: this means its not the *connection handshake* that has timed out, but some other aspect of the connection.
+
+There are a few possible areas that this can occur on:
+* TCP Keepalive timeouts. As of Istio 1.24, Ztunnel will enable keepalives on connections by default. If these fail repeatedly, the connection will be terminated with this error.
+* TCP retransmission timeouts. The kernel will attempt to retransmit TCP messages, and eventually timeout and close the connection.
+
+There are two useful tools in understanding these timeouts:
+* `ss -nto`, the `-o` flag enables a `timers` column. You may see an output like so:
+
+  ```
+  State       Local Address:Port       Peer Address:Port
+  ESTAB       10.0.0.2:39130           10.0.0.3:8080      timer:(keepalive,15sec,0)
+  ESTAB       10.0.0.2:39140           10.0.0.3:8080
+  FIN-WAIT-1  10.0.0.2:52554           10.0.0.4:8080      timer:(on,1min38sec,12)
+  ```
+
+  The `keepalive` timer is from TCP Keepalives added by Istio to the connection. `15sec` means the next keepalive will be sent in 15 seconds, and the `0` indicates we are on attempt `0` (which means we got a response to our most recent keepalive probe).
+  Notably, there are two connections: one from the application to ztunnel, and one from ztunnel to the destination.
+  These both appear the same in the output. In the above example, the application does not utilize keepalives, so only 1 of 2 of the connections have a keepalive timer.
+
+  The `on` timer for the `FIN-WAIT-1` is a TCP retransmission timer.
+* `nstat` gives detailed counters of low-level networking events from the kernel.
+  By default, the command will emit stats between the current and previous call, but this can be configured with `-a` (show everything) and `-r` (don't reset for the next call).
+
+  This tool can be useful to understand kernel level TCP errors that are otherwise not particularly visible.
+
+A common cause of the `Connection timed out` error is caused when the connection is not gracefully terminated properly, and attempts to do so are blocked by the server.
+
+This is described in the [Kernel Documentation](https://docs.kernel.org/networking/snmp_counter.html#tcpexttcpabortonmemory-and-tcpexttcpabortontimeout).
+Reproducing this in an ambient mesh can produce the following counters:
+
+```
+$ nstat
+#kernel
+IpInReceives                    2                0.0
+IpInDelivers                    2                0.0
+IpOutRequests                   2                0.0
+IpOutTransmits                  2                0.0
+TcpInSegs                       2                0.0
+TcpOutSegs                      2                0.0
+TcpOutRsts                      1                 0.0
+TcpExtTCPTimeouts               1                 0.0
+TcpExtTCPAbortOnTimeout         1                 0.0
+TcpExtTCPOrigDataSent           1                 0.0
+```
+
+Along with the ztunnel error `bytes_sent=5804 bytes_recv=14441 duration="5194336ms" error="io error: Connection timed out (os error 110)"`.
+Note it is specifically the `TcpExtTCPAbortOnTimeout` that ultimately triggers a `ETIMEDOUT` to be returned on the connection.
+
 
 ## Waypoint issues
 
