@@ -2,7 +2,7 @@
 
 * Branch Cut / Feature Freeze: Started January 21st, 2025
 * Code Freeze / Release Candidate: Expected February 18th, 2025
-* Expected Release Date: Expected February 25th, 2025
+* Expected Release Date: Expected March 3rd, 2025
 
 Note: KubeCon EU 2025 is April 1st-4th.
 
