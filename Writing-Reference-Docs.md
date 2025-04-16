@@ -29,7 +29,7 @@ are registered and reproduced in our documentation.
 - Annotations. Kubernetes resource annotations are declared in the `istio/api` repo and fully documented.
 
 The documentation for the above is provided by developers as part of the normal development process. Comments on protos
-are scrapped and used in docs. Description strings must be supplied in order to user environment variables, netrics, annotations,
+are scraped and used in docs. Description strings must be supplied in order to user environment variables, metrics, annotations,
 and command-line arguments, all of which are used to produce the customer-facing documentation.
 
 ## About proto documentation
