@@ -105,7 +105,7 @@ You can delete any build artifacts with:
 make clean
 ```
 
-You can deleted you installed Istio environment using:
+You can delete your installed Istio environment using:
 
 ```bash
 go run ./istioctl/cmd/istioctl uninstall -y --purge
