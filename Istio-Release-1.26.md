@@ -1,7 +1,7 @@
 ## Timeline
 
-* Branch Cut / Feature Freeze: scheduled 17th of April, 2025
-* Code Freeze / Release Candidate: scheduled 30th of April, 2025
+* Branch Cut / Feature Freeze: 17th of April, 2025
+* Code Freeze / Release Candidate: 30th of April, 2025
 * Release Date: scheduled 8th of May, 2025
 
 ### Point releases
@@ -10,6 +10,7 @@
 
 * Daniel Hawton - Solo.io ([dhawton](https://github.com/dhawton))
 * Faseela K - Ericsson ([kfaseela](https://github.com/kfaseela))
+* Gustavo Meira - Microsoft ([grnmeira](https://github.com/grnmeira))
 
 ## How do I get my changes into the release?
 
