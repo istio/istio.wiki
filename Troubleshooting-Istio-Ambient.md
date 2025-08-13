@@ -180,6 +180,7 @@ For instance:
 * Cilium with `bpf.masquerade=true` breaks this ([platform prequisites guide](https://istio.io/latest/docs/ambient/install/platform-prerequisites/#cilium), [issue](https://github.com/istio/istio/issues/52208))
 * Calico, before 3.29, with `bpfEnabled` set, breaks this ([issue](https://github.com/istio/istio/issues/52765))
 * AWS Security Groups may block this traffic ([issue](https://github.com/istio/istio/issues/53105))
+* Some CNIs, such as Cilium, apply NetworkPolicies to this traffic. See [here](https://istio.io/latest/docs/ambient/install/platform-prerequisites/#cilium) for workarounds).
 
 ### Scenario: traffic fails with `timed out waiting for workload from xds`
 
