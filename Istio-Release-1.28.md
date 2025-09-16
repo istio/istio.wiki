@@ -4,7 +4,8 @@
 * Code Freeze / Release Candidate: 27th of October, 2025
 * Release Date: scheduled 5th of November, 2025
 
-### Point releases
+### Patch releases
+N/A
 
 ## Release Managers
 
