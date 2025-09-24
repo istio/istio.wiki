@@ -1,5 +1,4 @@
 ## Timeline
-**Pending Approval from TOC**
 * Branch Cut / Feature Freeze: 15th of October, 2025
 * Code Freeze / Release Candidate: 27th of October, 2025
 * Release Date: scheduled 5th of November, 2025
