@@ -26,6 +26,8 @@ A PR on the release branch will only be approved if:
   * Changes that are risky may require a feature flag, especially after the 1.25.0 release.
   * Any change not meeting the above, such as a new feature or API, may require TOC approval.
 
+Note that these policies may vary in different branch stages, for more details please check out [this document](https://github.com/istio/istio/blob/master/RELEASE_BRANCHES.md).
+
 Release preparation Issue: https://github.com/istio/istio/issues/57810
 
 Note: on the [istio.io](https://github.com/istio/istio.io) repo, changes should go directly to master until after the 1.28 launch. The changes will appear on [preliminary istio.io](https://preliminary.istio.io/).
