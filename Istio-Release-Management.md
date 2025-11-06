@@ -2,7 +2,7 @@ This page describes the process of creating an Istio release.
 
 # Start of the release process:
 
-* Create an Istio wiki page for release, for an example, see the [1.6 version](https://github.com/istio/istio/wiki/Istio-Release-1.6)
+* Create an Istio wiki page for release, for example, see the [1.6 version](https://github.com/istio/istio/wiki/Istio-Release-1.6)
     + Make sure the wiki reflects the most accurate dates related to important events during the release (for e.g: Code Freeze, Release Dates, Testing Days)
     + Add the names and github handles of release managers
 * Track all [steps](https://github.com/istio/istio/issues/22078) needed to prepare release build and branch. Pull requests for the individual steps can be found in the comments. 
