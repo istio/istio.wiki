@@ -1,96 +1,163 @@
-# The Release automation Tool
-Here you are going to find all the useful information for the release automation tool.
+# The Release Automation Tool
+
+This document provides information for using the release automation tool as an Istio Release Manager.
 
 ## Location
-The release-builder automation can be found in the master branch of https://github.com/istio/release-builder. If you are working on a release as Release Manager, you will need to fork this repo into your own org, as you will need to submit PRs into the repo to trigger the automation to run on GitHub rather than locally.
 
-## Prerequistes
-These are the prerequisites to start using the release-builder tool
-* Fork the release-builder [repository](https://github.com/istio/release-builder).
-* Fork all of the other Istio repos specified in [release/branch.sh](https://github.com/istio/release-builder/blob/master/release/branch.sh) into your own organization, so that you can dry-run against it. This repositories are:
-  * istio
-  * api
-  * client-go
-  * common-files
-  * enhancements
-  * proxy
-  * ztunnel
-  * release-builder
-  * test-infra
-  * tools
+The release-builder automation is located in the master branch of https://github.com/istio/release-builder. As a Release Manager, you must fork this repository into your own organization since the automation requires submitting PRs to trigger GitHub workflows rather than running locally.
 
-## Important information
-Spend time understanding the release-builder [README](https://github.com/istio/release-builder/blob/master/README.md) tool. Don't worry if you don't understand all of it; it's not really necessary to work through the rest of these steps, but having some understanding will help. Here are the important things you must know:
+## Prerequisites
 
-### Configuration files in the tool
-The `release` folder contains three configuration files
-* trigger-branch: this contains the version and step for the automation to work on. For example:
-```
+Before using the release-builder tool, complete these setup steps:
+
+### Repository Setup
+Fork the following repositories into your own organization for dry-run testing:
+- [release-builder](https://github.com/istio/release-builder) (primary automation tool)
+- istio
+- api
+- client-go
+- common-files
+- enhancements
+- proxy
+- ztunnel
+- test-infra
+- tools
+
+**Note**: The complete list of required repositories is specified in [release/branch.sh](https://github.com/istio/release-builder/blob/master/release/branch.sh).
+
+### Documentation Review
+Check the release-builder [README](https://github.com/istio/release-builder/blob/master/README.md) to understand the tool's architecture. While complete comprehension isn't required, familiarity with the concepts will help during execution.
+
+## Configuration Files
+
+The `release` folder contains three critical configuration files:
+
+### trigger-branch
+Controls version and automation step execution:
 VERSION=1.28
 STEP=1
-```
-Note: you can skip this step by setting the env vars: `REPO_ORG=istio STEP=x` every time that you run a release automation script. Take into account that release automation steps do not need toed the PR creation in the release-builder repository.
-* trigger-build: this contains the tag for the release-builder to use to build a new version. For example:
-```
-1.28.0
-```
-* trigger-publish: this contains the tag that the release-builder will publish for the release. For example
-```
-1.28.0
-```
-Before you start testing the automation with dry runs, update those files to whatever you need them to be. 
-Note: Both trigger-**** configuration files need to be pushed to the release branch to trigger the postsubmit jobs that are going to build a publish the release.
 
-### Running shell with the tool
-Each time you start the build container tool with make shell, you will need to:
+**Alternative**: Skip file modification by setting environment variables directly:
+```bash
+REPO_ORG=istio STEP=x ./release/branch.sh
+```
 
-* Run gh auth login (watch for errors; you may need to run this command with sudo)
-* You also need to remember that for non-dry runs, you need to ensure that the GITHUB_TOKEN environment variable is set within the build container. Note that the automation does not care at all if you've logged in with the gh CLI. The token that you use has to have repo permissions. If you don't do this, the automation will fail when trying to interact with GitHub by pushing, creating PRs, etc.
+### trigger-build
+Specifies the tag for building new versions:
 
-To ensure that the GitHub token is set every time in the builder container, start the shell like this:
+### trigger-publish
+Defines the tag for release publication:
+
+**Important**: Both trigger-build and trigger-publish files must be pushed to the release branch to trigger the postsubmit jobs that build and publish releases.
+
+## Authentication Setup
+
+### GitHub CLI Authentication
+
+Each time you start the build container, authenticate with GitHub: `gh auth login`
+Watch for errors; you may need to run with sudo if authentication fails.
+
+### GitHub Token Configuration
+
+For non-dry runs, ensure the `GITHUB_TOKEN` environment variable is set within the build container. The automation requires this token with repo permissions to interact with GitHub APIs.
+
+Recommended startup sequence:
 ```
 gh auth login
 GITHUB_TOKEN=$(gh auth token) make shell
 ```
-This will ensure that the builder container that you are going to use to run the automation step has the needed env var
 
-## How to run the tool
-You can easily run the tool by:
+This ensures the builder container has the required environment variable for all automation steps.
+
+## Running the Automation Tool
+
+### Basic Execution
 ```
 gh auth login
 GITHUB_TOKEN=$(gh auth token) make shell
 REPO_ORG=istio STEP=x ./release/branch.sh
 ```
-After the merge of this [PR](https://github.com/istio/release-builder/pull/2134), we can create a PR from forked repositories by using:
-**Important** Remember to run first with `DRY_RUN=true` all the commands to check the output and verify that the expected step is being executed correctly
 
+### Cross-Organization PR Creation
+
+After merging https://github.com/istio/release-builder/pull/2134, you can create PRs from forked repositories:
 ```
 gh auth login
 GITHUB_TOKEN=$(gh auth token) make shell
 DRY_RUN=false PR_REPO_ORG=istio REPO_ORG=zirain VERSION=1.27 STEP=5 ./release/branch.sh
 ```
-Where:
-* PR_REPO_ORG: is the target organization where the PR is going to be created
-* REPO_ORG: is the source organization from where the PR is going to be created
 
-Note: you just need to run the gh login and the make shell once. After running the make shell, you are going to be inside the builder container, so you can run all the automation steps from inside the container
+Parameter definitions:
+- PR_REPO_ORG: Target organization where the PR will be created
+- REPO_ORG: Source organization from where the PR will be created
 
-## macOS specifics
-* Later versions of Docker Desktop for Mac may require the [DOCKER_HOST](https://docs.docker.com/desktop/setup/install/mac-permission-requirements/#installing-symlinks) environment variable set so the build container can communicate with Docker on the host.
+**Critical**: Always run with DRY_RUN=true first to verify expected output and validate step execution.
+
+Efficiency tip: You only need to run gh auth login and make shell once per session. After executing make shell, you operate within the builder container and can run multiple automation steps.
+
+## Platform-Specific Configuration
+
+### macOS Requirements
+
+* Docker Desktop Configuration
+
+Recent Docker Desktop versions may require the DOCKER_HOST environment variable:
+`DOCKER_HOST="unix:///var/run/docker.sock" make shell`
+
+* Credential Helper Setup
+
+Install the Docker credential helper to prevent authentication errors:
+`brew install docker-credential-helper`
+
+* Docker Configuration
+
+Edit `~/.docker/config.json` and change credsStore to credstore:
 ```
-DOCKER_HOST="unix:///var/run/docker.sock" make shell
+{
+"credstore": "osxkeychain"
+}
 ```
-* Run `brew install docker-credential-helper` first to avoid difficult-to-spot errors in the scripts.
-* Edit `~/.docker/config.json`, change the line `credsStore` (two s) to credstore
 
-## Common issues with the automator tool
-If you hit CLA issues from the automation, omitting your email address in the commit (possibly due to [configuring GitHub to keep your email address private](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address)), you may need to check out the PR branch locally and manually update the author, then force push the commit back to the branch.
+## Troubleshooting Common Issues
 
+* CLA (Contributor License Agreement) Failures
+
+Symptom: Automation fails due to missing email in commits, often caused by GitHub privacy settings.
+
+Solution:
 ```
 gh pr checkout [PR_NUMBER]
 git commit --amend --reset-author
 git push --force
 ```
 
-Also, you may find other authentication errors. You may workaround those failures by navigating into the clone folder in the builder container and checking the changes with `git status` and pushing those changes manually to your fork
+* Authentication Errors
 
+Workaround for persistent authentication issues:
+1. Navigate to the clone folder within the builder container
+2. Check changes with `git status`
+3. Manually push changes to your fork
+4. Verify GitHub token has appropriate repository permissions
+
+## Debug Steps
+
+1. Verify all environment variables are set correctly
+2. Confirm GitHub token has repo permissions
+3. Check Docker connectivity (especially on macOS)
+4. Validate repository fork permissions
+5. Ensure trigger files are properly configured
+
+## Best Practices
+
+1. Always dry-run first: Use `DRY_RUN=true` to validate automation steps
+2. Verify prerequisites: Confirm all repositories are forked and accessible
+3. Monitor output: Watch for authentication and permission errors
+4. Test incrementally: Run steps individually to isolate issues
+5. Document issues: Keep notes on encountered problems for future releases
+
+## Security Considerations
+
+- GitHub tokens require repo permissions for automation
+- Never commit tokens to repository files
+- Use environment variables for sensitive information
+- Verify forked repositories maintain appropriate access controls
