@@ -1,5 +1,7 @@
 ## Release Process Checklist
+
 **Version**: [VERSION]
+
 **Release Managers**: [NAMES AND GITHUB HANDLES]
 
 This issue tracks all the steps needed to prepare and publish the [VERSION] release of Istio. Release managers should follow the checklist below to ensure a smooth release process. Take into account that during the release process, you will be redirected to specific documentation to better understand the specific steps or process of that step.
@@ -8,8 +10,11 @@ Please update the base template if you find any discrepancies or areas for impro
 
 ---
 ## Progress Summary
+
 Please update this with meaningful information to understand the current status of the Release Process
+
 **Current Phase**: Pre-Release Setup
+
 **Next Milestone**: Code Freeze on [DATE]
 
 **Blockers**: If you find any blockers, please update this section to make everyone aware of the blocker
@@ -19,16 +24,18 @@ Please update this with meaningful information to understand the current status 
 ## Important Links
 
 - **Release Wiki Page**: [Insert Link once it is created]
+
 - **Release Slack Channel**: [Insert Link once it is created]
 
 ---
 
 ## Release automation Tool
+
 The release-builder automation can be found in the master branch of https://github.com/istio/release-builder. Please before starting to work on the release, take a look at the specific information about the [Release Automation Tool](https://github.com/istio/istio/wiki/Release-Automation-To).
 
 ### Pre-Release Setup (2 weeks before branch cut)
+
 **Time Investment**: 4-8 hours spread across release managers
-**Duration**: 1-2 weeks
 
 - [ ] **Create release wiki page** - [Template](https://github.com/istio/istio/wiki/Istio-Release-Management)
   - [ ] Add release manager names and GitHub handles
