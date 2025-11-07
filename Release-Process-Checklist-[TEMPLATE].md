@@ -61,3 +61,15 @@ If you don't have a fork already, you can do this from the console by running
 gh repo fork --clone --default-branch-only https://github.com/istio/common-files --fork-name istio-common-files
 ```
 - [ ] **Scrape GitHub issues** targeting the release, triage missing priorities
+
+### Step 0: Alpha Build
+
+**Time Investment**: 2-4 hours
+
+**Prerequisites**: WG - Test and Release Maintainers' approval
+
+- [ ] **Build and release [VERSION]-alpha.0** from master branch. Example: https://github.com/istio/release-builder/pull/2178
+- [ ] **Get approval** from "WG - Test and Release Maintainers"
+- [ ] **Monitor triggered [postsubmit](https://prow.istio.io/?repo=istio%2Frelease-builder&type=postsubmit) jobs** for completion
+- [ ] **Trigger publish alpha release** after the postsubmit jobs are passing. Example: https://github.com/istio/release-builder/pull/2176
+- [ ] **Test alpha build** with `--set hub=gcr.io/istio-prerelease-testing` flag
