@@ -62,9 +62,9 @@ gh repo fork --clone --default-branch-only https://github.com/istio/common-files
 ```
 - [ ] **Scrape GitHub issues** targeting the release, triage missing priorities
 
-### Step 0: Alpha Build
+### Step 0: Alpha Build (2 weeks before branch cut)
 
-**Time Investment**: 2-4 hours
+**Time Investment**: ~2 hours
 
 **Prerequisites**: WG - Test and Release Maintainers' approval
 
