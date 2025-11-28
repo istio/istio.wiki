@@ -159,3 +159,28 @@ WARNING -- DO NOT MERGE Merge the PRs created by it, EXCEPT FOR ONE! As part of 
 - [ ] **Verify updates completed**
 
 Note: Wait until step 5 PR merges and all the postsubmit generated PRs (to update common files in repos) merge. Note that one of the postsubmit jobs may fail, more precisely the one that updates the istio.io repository. As long as the failure is caused by the missing release branch (which should be created later by test maintainers), it can be ignored.
+
+### Post automation manual steps
+
+After the automation is complete, there are some manual steps that need to be completed to finish the branch cut.
+
+- [ ] Ask admin to remove those branches with prefix `automatedBranch`. Write a message on [Slack](https://istio.slack.com/archives/C03NZ7QCL2H/p1760623911507419)
+- [ ] Fix up test-infra proxy automated job to pull from the most recent stable Envoy release branch if (set `UPDATE_BRANCH`)
+  - Check [version history](https://www.envoyproxy.io/docs/envoy/latest/version_history/version_history) or [release management](https://github.com/envoyproxy/envoy/blob/main/RELEASES.md) to find the latest stable minor version of Envoy.
+  - https://github.com/istio/test-infra/pull/5758
+- [ ] Verify that the github.com/envoyproxy/go-control-plane Go module dependencies match the latest commit before github.com/envoyproxy/envoy was branched.
+  - Find the new Envoy branch in GitHub (https://github.com/envoyproxy/envoy/tree/release/v1.36 in this case) and click on `commits behind main` to find the commit where the branch happened (it should appear first in the chronologically-sorted commit list).
+  - Click the sha to view the commit (which should look similar to https://github.com/envoyproxy/envoy/commit/ce94a616479be89f47b440a688fa6c8cbceb570d), then click the sha next to `1 parent` (or manually search the commit history on the main branch), which should take you to the last commit before the branch, which should look similar to https://github.com/envoyproxy/envoy/commit/63ee0dc79dce88117c6bd2df5a742f8eb67ea980).
+  - Find this commit on the Envoy release branch commit history (https://github.com/envoyproxy/envoy/commits/release/v1.36 in this case), then search https://github.com/envoyproxy/go-control-plane/commits/main for either this commit or the most recent before it - not all commits will have a corresponding mirror commit). In this example, https://github.com/envoyproxy/go-control-plane/commit/58535202ab441f4a081410fb8eac61cc35562b32 is the go-control-plane commit we've chosen, which corresponds to https://github.com/envoyproxy/envoy/commit/6ab1e7afbfda48911e187c9d653a46b8bca98166.
+  - Update the istio/istio and istio/proxy repos to use this commit for the github.com/envoyproxy/go-control-plane Go module dependency with `go get github.com/envoyproxy/go-control-plane@GITSHA` where GITSHA is the go-control-plane commit you've selected.
+  - Example PR: https://github.com/istio/istio/pull/57999
+  - Example PR: https://github.com/istio/proxy/pull/6631
+- [ ] Update UPDATE_BRANCH in `bin/update_deps.sh` and `bin/update_ztunnel.sh` on release branch, then run those scripts and commit the changes.
+  - https://github.com/istio/istio/pull/57997
+- [ ] Bump [VERSION] to [VERSION+1] in the `master` branch
+  - Example: Updates 1.28.0 to 1.29.0, 1.28-dev to 1.29-dev, etc
+  - Example PR: https://github.com/istio/istio/pull/57996
+- [ ] Post on [GitHub Discussions](https://github.com/istio/istio/discussions) announcing branch cut complete and PRs can be merged again.
+- [ ] Ask istio.io team to run job to update to use the [VERSION] branch (probably Daniel Hawton). Verify the EOL date for the n-2 release as 6 weeks after the planned release date.
+  - The `make` command documented at https://github.com/istio/istio.io/?tab=readme-ov-file#when-istio-source-code-is-branched can generate a PR similar to below. `make prepare-[VERSION]`
+  - Example: https://github.com/istio/istio.io/pull/16936
