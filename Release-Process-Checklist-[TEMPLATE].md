@@ -75,3 +75,87 @@ gh repo fork --clone --default-branch-only https://github.com/istio/common-files
 - [ ] **Monitor triggered [postsubmit](https://prow.istio.io/?repo=istio%2Frelease-builder&type=postsubmit) jobs** for completion
 - [ ] **Trigger publish alpha release** after the postsubmit jobs are passing. Example: https://github.com/istio/release-builder/pull/2176
 - [ ] **Test alpha build** with `--set hub=gcr.io/istio-prerelease-testing` flag
+
+### Step 1: Update Dependencies (2 weeks out)
+**Time Investment**: 30-60 minutes
+**Command**: `REPO_ORG=istio STEP=1 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio STEP=1 ./release/branch.sh` for actual execution of the step.
+The STEP=1 runs the dependency update automation. PR example: https://github.com/istio/istio/pull/57949
+- [ ] **Verify go-control-plane update** to main branch
+- [ ] **Confirm make gen execution** completed successfully
+- [ ] **Validate all tests pass** after dependency updates and PR is merged
+
+### Step 2: Create Release Branches (1 week before)
+**Time Investment**: Half-day with waiting periods
+**Command**: `REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for actual execution of the step.
+
+- [ ] **The step create release-[VERSION] branches** across all Istio repositories:
+  - [ ] istio/istio
+  - [ ] istio/api
+  - [ ] istio/ztunnel
+  - [ ] istio/proxy
+  - [ ] istio/client-go
+  - [ ] istio/tools
+  - [ ] istio/common-files
+  - [ ] istio/release-builder
+  - [ ] istio/enhancements
+- [ ] **Set up branch protection** in test-infra for release-[VERSION]. Example [PR](https://github.com/istio/test-infra/pull/5755)
+- [ ] **Verify all branches created** successfully
+
+### Step 3: Set Up Prow on Release Branches
+**Time Investment**: 2-4 hours (Including waiting times)
+**Prerequisites**: T&R maintainer with Google Artifact Registry permissions (e.g. John Howard or Daniel Hawton)
+**Command**: `REPO_ORG=myorg VERSION=[VERSION] STEP=3 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=myorg VERSION=[VERSION] STEP=3 ./release/branch.sh` for actual execution of the step.
+Running this command with DRY_RUN=false will open a PR like https://github.com/istio/test-infra/pull/5598, but because this automation is still incomplete, a few additional manual steps will be needed.
+
+The output logs will tell you the necessary commands for retagging the image and should look something like the following:
+```
+2025/02/06 17:24:01 Please find a maintainer with sufficient permissions and have them run `gcloud container image add-tag gcr.io/istio-testing/build-tools:master-9a50b34135f1aa16b04d56dcb89c5b91101a28aa gcr.io/istio-testing/build-tools:release-1.27-9a50b34135f1aa16b04d56dcb89c5b91101a28aa`
+2025/02/06 17:24:01 Please find a maintainer with sufficient permissions and have them run `gcloud container image add-tag gcr.io/istio-testing/build-tools-proxy:master-9a50b34135f1aa16b04d56dcb89c5b91101a28aa gcr.io/istio-testing/build-tools-proxy:release-1.27-9a50b34135f1aa16b04d56dcb89c5b91101a28aa`
+```
+You can query tags like this:
+```
+gcloud container images list-tags gcr.io/istio-testing/build-tools | grep master-latest
+```
+
+- [ ] **Run Prow setup automation**
+- [ ] **Update testgrid/config.yaml** with [VERSION] entries. Example PR: https://github.com/istio/test-infra/blob/master/testgrid/config.yaml
+- [ ] **Update prow/config/private-presets.yaml**. Example PR: https://github.com/istio/test-infra/blob/master/prow/config/private-presets.yaml
+- [ ] **Cherry-pick the commit from the automation into this branch**, **close** the automation PR - CI checks depend on the manual changes you'll need to add to pass.
+- [ ] **Remove duplicated BUILD_WITH_CONTAINER** environment entries
+```
+- name: BUILD_WITH_CONTAINER
+  value: "0"
+```
+- [ ] **Update VERSION env var** from "master" to "[VERSION]" in release-builder config. Env var is located in: `prow/config/jobs/release-builder-1.28.yaml`
+- [ ] **Run make gen** and merge PR after all the changes are done. Example PR: https://github.com/istio/test-infra/pull/5756
+
+### Step 4: Repository Updates
+**Time Investment**: 1-2 hours
+**NOTE**: Do not start step 4 until the post submit jobs in step 3 are completed! Please check https://prow.istio.io/ to know the status of the post-submit jobs.
+**Critical**: DO NOT MERGE the istio/common-files PR created by istio/istio post-submits a new PR will be created in the istio/common-files repo with a title like: Automator: update build-tools image@release-1.28 in istio/common-files@release-1.28. The work in this PR is only a portion of Step 5, and merging it will cause issues with reverting the repos to the main branch common-files. CLOSE THIS PR
+**Command**: `REPO_ORG=istio VERSION=[VERSION] STEP=4 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio VERSION=[VERSION] STEP=4 ./release/branch.sh` for actual execution of the step.
+
+- [ ] **CThe automation will create PRs across repositories** for example:
+     * https://github.com/istio/proxy/pull/6623
+     * https://github.com/istio/release-builder/pull/2179
+     * https://github.com/istio/enhancements/pull/197
+     * https://github.com/istio/istio/pull/57979
+     * https://github.com/istio/api/pull/3585
+     * https://github.com/istio/ztunnel/pull/1656
+     * https://github.com/istio/client-go/pull/2570
+     * https://github.com/istio/tools/pull/3300
+- [ ] **Verify all Step 4 postsubmit jobs** complete before proceeding with next step
+Note: Wait for the new build images to be created at https://gcr.io/istio-testing/build-tools.
+WARNING -- DO NOT MERGE Merge the PRs created by it, EXCEPT FOR ONE! As part of the istio/istio pull request post-submits, a new PR will be created in the istio/common-files repo with a title like: Automator: update build-tools image@release-1.28 in istio/common-files@release-1.28. The work in this PR is only a portion of Step 5, and merging it will cause issues with reverting the repos to the main branch common-files. CLOSE THIS PR. Example: (Closed https://github.com/istio/common-files/pull/1231)
+
+### Step 5: Common Files Update
+**Time Investment**: 30-60 minutes
+**IMPORTANT** DO NOT START STEP 5 UNTIL ALL POSTSUBMIT JOBS FROM STEP 4 ARE COMPLETED. CHECK https://prow.istio.io/ FOR STATUS.
+**Prerequisites**: All Step 4 postsubmit jobs completed
+**Command**: `REPO_ORG=istio VERSION=[VERSION] STEP=5 ./release/branch.sh`
+
+- [ ] **Update common-files** with release-[VERSION] build image. Example created by the automation: https://github.com/istio/common-files/pull/1232
+- [ ] **Monitor postsubmit PRs** across repositories
+- [ ] **Verify updates completed**
+
+Note: Wait until step 5 PR merges and all the postsubmit generated PRs (to update common files in repos) merge. Note that one of the postsubmit jobs may fail, more precisely the one that updates the istio.io repository. As long as the failure is caused by the missing release branch (which should be created later by test maintainers), it can be ignored.
