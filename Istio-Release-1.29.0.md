@@ -12,7 +12,7 @@ N/A
 
 * Francisco Herrera - RedHat ([fjglira](https://github.com/fjglira))
 * Darrin Cecil - Microsoft ([darrinthomascecil](https://github.com/darrinthomascecil))
-* Petr Macallister - Solo.io [PetrMc](https://github.com/PetrMc)
+* Petr Macallister - Solo.io ([PetrMc](https://github.com/PetrMc))
 
 ## How do I get my changes into the release?
 
