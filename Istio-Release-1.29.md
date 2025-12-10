@@ -3,8 +3,6 @@
 * Code Freeze / Release Candidate: 29th of January 2025
 * Release Date: scheduled 12th of February 2025
 
-Release Link: https://github.com/istio/istio/releases/tag/1.28.0
-
 ### Patch releases
 N/A
 
