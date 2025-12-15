@@ -160,7 +160,7 @@ WARNING -- DO NOT MERGE Merge the PRs created by it, EXCEPT FOR ONE! As part of 
 
 Note: Wait until step 5 PR merges and all the postsubmit generated PRs (to update common files in repos) merge. Note that one of the postsubmit jobs may fail, more precisely the one that updates the istio.io repository. As long as the failure is caused by the missing release branch (which should be created later by test maintainers), it can be ignored.
 
-### Post automation manual steps
+### Step 6: Post automation manual steps
 
 After the automation is complete, there are some manual steps that need to be completed to finish the branch cut.
 
@@ -184,3 +184,86 @@ After the automation is complete, there are some manual steps that need to be co
 - [ ] Ask istio.io team to run job to update to use the [VERSION] branch (probably Daniel Hawton). Verify the EOL date for the n-2 release as 6 weeks after the planned release date.
   - The `make` command documented at https://github.com/istio/istio.io/?tab=readme-ov-file#when-istio-source-code-is-branched can generate a PR similar to below. `make prepare-[VERSION]`
   - Example: https://github.com/istio/istio.io/pull/16936
+
+### Release Preparation Phase
+This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, anounces, etc.
+
+#### Code Freeze Implementation
+- [ ] **Announce code freeze** to community on [slack](https://istio.slack.com/archives/CFXS256EQ/p1761663829607889), discussion
+- [ ] **Review feature status** with workgroup leads and TOC
+
+#### Beta Testing Preparation and test
+**Command:** `./bin/istioctl install --set profile=demo -y --set hub=gcr.io/istio-prerelease-testing`
+
+- [ ] Run `make shell` then `./bin/update_deps.sh` on the release branch in istio/istio. PR and merge the resulting diff.
+- [ ] Trigger a beta or release candidate build. Example: https://github.com/istio/release-builder/pull/2188
+- [ ] **Verify download functionality**. Verify that you are able to [download](https://gcsweb.istio.io/gcs/istio-prerelease/prerelease/) the beta build, untar the file and install using the command from above and run bookinfo to validate the version.
+- [ ] **Publish** the beta or release candidate. Example [PR
+](https://github.com/istio/release-builder/pull/2189)
+- [ ] Post on [GitHub Discussions](https://github.com/istio/istio/discussions) and slack announcing availability of beta or release candidate. 
+Note: Release managers may not have permission to post in the Announcements category on GitHub Discussions, get a TOC or Steering member to change the category after posting.
+
+Each time you publish a beta/rc/official release build, make sure that the build/helm charts/images are published correctly to:
+* GitHub releases https://github.com/istio/istio/releases
+* Helm repo https://gcr.io/istio-release/charts/base
+* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
+
+#### Release candidate phase
+**When:** 10-14 days before the release date
+
+- [ ] Verify and update the min K8s version supported for the release. RMs usually determine the range of k8s versions and it appears on the TOC agenda at times. The max version is usually is the current K8s version and the min version includes 3 past versions, so for a 1.32 max version, the min version would be 1.29 as an example.
+- [ ] Run the same steps from previous step to build, verify and publish the release candidate version. Examples PR for [build](https://github.com/istio/release-builder/pull/2192) and [publish](https://github.com/istio/release-builder/pull/2193)
+- [ ] Contact Sergii Shapar on Istio Slack and ask him to run the long-running tests on the build, and any subsequent release candidate builds if there winds up being more than one. Take into account that long run test need at least 3 days to get results so you need to contact him to start testing in order to do a complete verification of the RC.
+
+Each time you publish a beta/rc/official release build, make sure that the build/helm charts/images are published correctly to:
+* GitHub releases https://github.com/istio/istio/releases
+* Helm repo https://gcr.io/istio-release/charts/base
+* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
+
+### Final Release of the Istio version
+This are the final steps to release the new version, please take into accoun that this are the most critical steps, in case of any doubt don't doubt into reach a previos RM or @Daniel Hawton to solve the doubt
+
+#### Release Notes Generation
+The information about the use of the release note tools is located here: https://github.com/istio/tools/tree/master/cmd/gen-release-notes.
+
+**Time Investment**: One week + reviews. Preparing the release notes for a major release is time consuming. ** Publishing requires approval from [istio/wg-docs-maintainers-infra](https://github.com/orgs/istio/teams/wg-docs-maintainers-infra), not release managers, a maintainer with admin privileges to handle the GitHub branch switch, and someone with Netlify and Google Custom Search Engine privileges (currently Craig Box) to cut over the release branch.
+Before starting, ensure you have up-to-date forks of the **istio**, **API**, and **tools** repositories, all checked out within the **same parent folder**.
+
+**Crucially:** These forks must contain the correct branch history. You need both the `release-N` (the current version you're working on) and `release-N-1` (the previous version) branches. Simply forking the `master` branch is not enough.
+
+**Command:**
+
+```bash
+./gen-release-notes --notes ../../../istio --oldBranch 1.27.0 --newBranch release-1.28
+```
+
+- [ ] **Use release notes tooling** to generate from PR annotations
+- [ ] **Review with docs team** and work group leads
+- [ ] **Follow release notes schema**
+- [ ] **Prepare upgrade notes**
+
+Example [PR](https://github.com/istio/istio.io/pull/16961)
+
+Note:
+The output of the tool will fail linting. Once you've copied the content into the right place in your fork of the isio.io repo, run make lint than go get a cup of coffee. Five to ten minutes later, you'll have a list of things that are wrong with the automatically generated content that you'll need to work through. The biggest source of errors is that there can't be more then one blank line between any line in the file, headers must be surrounded by blank lines, all istio.io links must be relative and that there will be trailing whitespace that will need removing. To fix the last of these, run s`ed -i 's/[[:space:]]*$//' file.txt;` this will clean up the trailing whitespace that will otherwise drive you slightly mad trying to find (since its not always quite on the line indicated by the tool)
+
+#### Release next steps
+
+- [ ] Update istio.io docs to the new version following the steps at https://github.com/istio/istio.io?tab=readme-ov-file#creating-a-majorminor-release
+- [ ] Ask @kfaseela or @craigbox to stay up on the release day, need one of them to operate Netlify.
+- [ ] Run the build, publish and run the verifications steps using the same concept from beta and release candidates version. Examples PR for [build](https://github.com/istio/release-builder/pull/2196) and [publish](https://github.com/istio/release-builder/pull/2197)
+
+Each time you publish a beta/rc/official release build, make sure that the build/helm charts/images are published correctly to:
+* GitHub releases https://github.com/istio/istio/releases
+* Helm repo https://gcr.io/istio-release/charts/base
+* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
+
+- [ ] **Send release announcements**. Publish on discussion and slack the release Istio version announce. Addtionally, currently Craig Box handles all the twitter announcements related to Istio and he usually sends release related announcements on twitter. Coordinate with him. Examples: [discuss](https://discuss.istio.io/t/istio-1-17-is-out/14951), [twitter](https://twitter.com/IstioMesh/status/1625654199336968197?cxt=HHwWioDR8bL4vY8tAAAA)
+- [ ] Update the description in the release slack channel to reflect the official release date.
+
+## Documentation References
+
+- [Release Manager Expectations](https://github.com/istio/istio/wiki/release-manager-expectations)
+- [Istio Release Management](https://github.com/istio/istio/wiki/Istio-Release-Management)
+- [Release Notes Schema](https://github.com/istio/istio/tree/master/releasenotes)
+
