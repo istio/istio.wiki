@@ -84,7 +84,7 @@ The STEP=1 runs the dependency update automation. PR example: https://github.com
 - [ ] **Confirm make gen execution** completed successfully
 - [ ] **Validate all tests pass** after dependency updates and PR is merged
 
-### Step 2: Create Release Branches (1 week before)
+### Step 2: Create Release Branches (1 week before the branch cut date)
 **Time Investment**: Half-day with waiting periods
 **Command**: `REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for actual execution of the step.
 
