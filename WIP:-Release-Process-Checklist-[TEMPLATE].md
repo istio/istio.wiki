@@ -77,14 +77,19 @@ gh repo fork --clone --default-branch-only https://github.com/istio/common-files
 - [ ] **Test alpha build** with `--set hub=gcr.io/istio-prerelease-testing` flag
 
 ### Step 1: Update Dependencies (2 weeks out)
+
 **Time Investment**: 30-60 minutes
+
 **Command**: `REPO_ORG=istio STEP=1 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio STEP=1 ./release/branch.sh` for actual execution of the step.
+
 The STEP=1 runs the dependency update automation. PR example: https://github.com/istio/istio/pull/57949
+
 - [ ] **Verify go-control-plane update** to main branch
 - [ ] **Confirm make gen execution** completed successfully
 - [ ] **Validate all tests pass** after dependency updates and PR is merged
 
 ### Step 2: Create Release Branches (1 week before the branch cut date)
+
 **Time Investment**: Half-day with waiting periods
 **Command**: `REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for actual execution of the step.
 
