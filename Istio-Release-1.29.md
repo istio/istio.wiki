@@ -14,7 +14,7 @@ N/A
 
 ## How do I get my changes into the release?
 
-On the 5th of January, the primary RM will create the `release-1.29` branch, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry-picked.
+On the 12th of January, the primary RM will create the `release-1.29` branch, based on `master`. Any changes on `master` before this date will be included in the release. Any changes after will have to be cherry-picked.
 
 To get a PR merged into the release branch, it must first be merged into the `master` branch. PRs can automatically be cherry-picked by typing by adding the `cherrypick/release-1.29` label to the PR.
 
