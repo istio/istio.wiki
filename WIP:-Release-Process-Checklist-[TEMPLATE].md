@@ -26,7 +26,6 @@ Please update this with meaningful information to understand the current status 
 ## Important Links
 
 - **Release Wiki Page**: [Insert Link once it is created]
-
 - **Release Slack Channel**: [Insert Link once it is created]
 
 ---
@@ -91,6 +90,7 @@ The STEP=1 runs the dependency update automation. PR example: https://github.com
 ### Step 2: Create Release Branches (1 week before the branch cut date)
 
 **Time Investment**: Half-day with waiting periods
+
 **Command**: `REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for actual execution of the step.
 
 - [ ] **The step create release-[VERSION] branches** across all Istio repositories:
@@ -107,9 +107,13 @@ The STEP=1 runs the dependency update automation. PR example: https://github.com
 - [ ] **Verify all branches created** successfully
 
 ### Step 3: Set Up Prow on Release Branches
+
 **Time Investment**: 2-4 hours (Including waiting times)
+
 **Prerequisites**: T&R maintainer with Google Artifact Registry permissions (e.g. John Howard or Daniel Hawton)
+
 **Command**: `REPO_ORG=myorg VERSION=[VERSION] STEP=3 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=myorg VERSION=[VERSION] STEP=3 ./release/branch.sh` for actual execution of the step.
+
 Running this command with DRY_RUN=false will open a PR like https://github.com/istio/test-infra/pull/5598, but because this automation is still incomplete, a few additional manual steps will be needed.
 
 The output logs will tell you the necessary commands for retagging the image and should look something like the following:
@@ -135,9 +139,13 @@ gcloud container images list-tags gcr.io/istio-testing/build-tools | grep master
 - [ ] **Run make gen** and merge PR after all the changes are done. Example PR: https://github.com/istio/test-infra/pull/5756
 
 ### Step 4: Repository Updates
+
 **Time Investment**: 1-2 hours
+
 **NOTE**: Do not start step 4 until the post submit jobs in step 3 are completed! Please check https://prow.istio.io/ to know the status of the post-submit jobs.
-**Critical**: DO NOT MERGE the istio/common-files PR created by istio/istio post-submits a new PR will be created in the istio/common-files repo with a title like: Automator: update build-tools image@release-1.28 in istio/common-files@release-1.28. The work in this PR is only a portion of Step 5, and merging it will cause issues with reverting the repos to the main branch common-files. CLOSE THIS PR
+
+**Critical**: DO NOT MERGE the istio/common-files PR created by istio/istio post-submits a new PR will be created in the istio/common-files repo with a title like: Automator: update build-tools image@release-1.28 in istio/common-files@release-1.28. The work in this PR is only a portion of Step 5, and merging it will cause issues with reverting the repos to the main branch common-files. **CLOSE THIS PR**
+
 **Command**: `REPO_ORG=istio VERSION=[VERSION] STEP=4 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio VERSION=[VERSION] STEP=4 ./release/branch.sh` for actual execution of the step.
 
 - [ ] **CThe automation will create PRs across repositories** for example:
@@ -150,20 +158,25 @@ gcloud container images list-tags gcr.io/istio-testing/build-tools | grep master
      * https://github.com/istio/client-go/pull/2570
      * https://github.com/istio/tools/pull/3300
 - [ ] **Verify all Step 4 postsubmit jobs** complete before proceeding with next step
-Note: Wait for the new build images to be created at https://gcr.io/istio-testing/build-tools.
+
+**Note**: Wait for the new build images to be created at https://gcr.io/istio-testing/build-tools.
 WARNING -- DO NOT MERGE Merge the PRs created by it, EXCEPT FOR ONE! As part of the istio/istio pull request post-submits, a new PR will be created in the istio/common-files repo with a title like: Automator: update build-tools image@release-1.28 in istio/common-files@release-1.28. The work in this PR is only a portion of Step 5, and merging it will cause issues with reverting the repos to the main branch common-files. CLOSE THIS PR. Example: (Closed https://github.com/istio/common-files/pull/1231)
 
 ### Step 5: Common Files Update
+
 **Time Investment**: 30-60 minutes
+
 **IMPORTANT** DO NOT START STEP 5 UNTIL ALL POSTSUBMIT JOBS FROM STEP 4 ARE COMPLETED. CHECK https://prow.istio.io/ FOR STATUS.
+
 **Prerequisites**: All Step 4 postsubmit jobs completed
+
 **Command**: `REPO_ORG=istio VERSION=[VERSION] STEP=5 ./release/branch.sh`
 
 - [ ] **Update common-files** with release-[VERSION] build image. Example created by the automation: https://github.com/istio/common-files/pull/1232
 - [ ] **Monitor postsubmit PRs** across repositories
 - [ ] **Verify updates completed**
 
-Note: Wait until step 5 PR merges and all the postsubmit generated PRs (to update common files in repos) merge. Note that one of the postsubmit jobs may fail, more precisely the one that updates the istio.io repository. As long as the failure is caused by the missing release branch (which should be created later by test maintainers), it can be ignored.
+**Note**: Wait until step 5 PR merges and all the postsubmit generated PRs (to update common files in repos) merge. Note that one of the postsubmit jobs may fail, more precisely the one that updates the istio.io repository. As long as the failure is caused by the missing release branch (which should be created later by test maintainers), it can be ignored.
 
 ### Step 6: Post automation manual steps
 
@@ -191,13 +204,16 @@ After the automation is complete, there are some manual steps that need to be co
   - Example: https://github.com/istio/istio.io/pull/16936
 
 ### Release Preparation Phase
+
 This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, anounces, etc.
 
 #### Code Freeze Implementation
+
 - [ ] **Announce code freeze** to community on [slack](https://istio.slack.com/archives/CFXS256EQ/p1761663829607889), discussion
 - [ ] **Review feature status** with workgroup leads and TOC
 
 #### Beta Testing Preparation and test
+
 **Command:** `./bin/istioctl install --set profile=demo -y --set hub=gcr.io/istio-prerelease-testing`
 
 - [ ] Run `make shell` then `./bin/update_deps.sh` on the release branch in istio/istio. PR and merge the resulting diff.
@@ -214,6 +230,7 @@ Each time you publish a beta/rc/official release build, make sure that the build
 * Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
 
 #### Release candidate phase
+
 **When:** 10-14 days before the release date
 
 - [ ] Verify and update the min K8s version supported for the release. RMs usually determine the range of k8s versions and it appears on the TOC agenda at times. The max version is usually is the current K8s version and the min version includes 3 past versions, so for a 1.32 max version, the min version would be 1.29 as an example.
@@ -226,9 +243,11 @@ Each time you publish a beta/rc/official release build, make sure that the build
 * Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
 
 ### Final Release of the Istio version
+
 This are the final steps to release the new version, please take into accoun that this are the most critical steps, in case of any doubt don't doubt into reach a previos RM or @Daniel Hawton to solve the doubt
 
 #### Release Notes Generation
+
 The information about the use of the release note tools is located here: https://github.com/istio/tools/tree/master/cmd/gen-release-notes.
 
 **Time Investment**: One week + reviews. Preparing the release notes for a major release is time consuming. ** Publishing requires approval from [istio/wg-docs-maintainers-infra](https://github.com/orgs/istio/teams/wg-docs-maintainers-infra), not release managers, a maintainer with admin privileges to handle the GitHub branch switch, and someone with Netlify and Google Custom Search Engine privileges (currently Craig Box) to cut over the release branch.
@@ -237,7 +256,6 @@ Before starting, ensure you have up-to-date forks of the **istio**, **API**, and
 **Crucially:** These forks must contain the correct branch history. You need both the `release-N` (the current version you're working on) and `release-N-1` (the previous version) branches. Simply forking the `master` branch is not enough.
 
 **Command:**
-
 ```bash
 ./gen-release-notes --notes ../../../istio --oldBranch 1.27.0 --newBranch release-1.28
 ```
@@ -249,10 +267,10 @@ Before starting, ensure you have up-to-date forks of the **istio**, **API**, and
 
 Example [PR](https://github.com/istio/istio.io/pull/16961)
 
-Note:
+**Note**:
 The output of the tool will fail linting. Once you've copied the content into the right place in your fork of the isio.io repo, run make lint than go get a cup of coffee. Five to ten minutes later, you'll have a list of things that are wrong with the automatically generated content that you'll need to work through. The biggest source of errors is that there can't be more then one blank line between any line in the file, headers must be surrounded by blank lines, all istio.io links must be relative and that there will be trailing whitespace that will need removing. To fix the last of these, run s`ed -i 's/[[:space:]]*$//' file.txt;` this will clean up the trailing whitespace that will otherwise drive you slightly mad trying to find (since its not always quite on the line indicated by the tool)
 
-#### Release next steps
+#### Release the version
 
 - [ ] Update istio.io docs to the new version following the steps at https://github.com/istio/istio.io?tab=readme-ov-file#creating-a-majorminor-release
 - [ ] Ask @kfaseela or @craigbox to stay up on the release day, need one of them to operate Netlify.
