@@ -57,6 +57,7 @@ The release-builder automation can be found in the master branch of https://gith
   - [ ] release-builder
   - [ ] test-infra
   - [ ] tools
+
 If you don't have a fork already, you can do this from the console by running
 ```
 gh repo fork --clone --default-branch-only https://github.com/istio/common-files --fork-name istio-common-files
@@ -148,7 +149,7 @@ gcloud container images list-tags gcr.io/istio-testing/build-tools | grep master
 
 **Command**: `REPO_ORG=istio VERSION=[VERSION] STEP=4 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio VERSION=[VERSION] STEP=4 ./release/branch.sh` for actual execution of the step.
 
-- [ ] **CThe automation will create PRs across repositories** for example:
+- [ ] **The automation will create PRs across repositories** for example:
      * https://github.com/istio/proxy/pull/6623
      * https://github.com/istio/release-builder/pull/2179
      * https://github.com/istio/enhancements/pull/197
