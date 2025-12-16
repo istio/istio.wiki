@@ -17,9 +17,21 @@ All the created PR's created during the release process should follow this forma
 
 Please update this with meaningful information to understand the current status of the Release Process
 
-**Current Phase**: Pre-Release Setup
-
-**Next Milestone**: Code Freeze on [DATE]
+  - [ ] Pre-Release Setup (2 weeks before branch cut)
+      - [ ] Alpha Build (2 weeks before branch cut)
+      - [ ] Update Dependencies (2 weeks out)
+      - [ ] Create Release Branches (1 week before branch cut)
+      - [ ] Set Up Prow on Release Branches
+      - [ ] Repository Updates
+      - [ ] Common Files Update
+      - [ ] Post automation manual steps
+  - [ ] Release Preparation Phase
+      - [ ] Code Freeze Implementation
+      - [ ] Beta Testing Preparation
+      - [ ] Release Candidate Phase
+  - [ ] Final Release of the Istio version
+      - [ ] Release Notes Generation
+      - [ ] Final Release
 
 **Blockers**: If you find any blockers, please update this section to make everyone aware of the blocker
 
