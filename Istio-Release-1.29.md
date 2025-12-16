@@ -10,7 +10,7 @@ N/A
 
 * Francisco Herrera - RedHat ([fjglira](https://github.com/fjglira))
 * Darrin Cecil - Microsoft ([darrinthomascecil](https://github.com/darrinthomascecil))
-* Petr Macallister - Solo.io ([PetrMc](https://github.com/PetrMc))
+* Petr McAllister - Solo.io ([PetrMc](https://github.com/PetrMc))
 
 ## How do I get my changes into the release?
 
@@ -28,6 +28,6 @@ A PR on the release branch will only be approved if:
 
 Note that these policies may vary in different branch stages, for more details please check out [this document](https://github.com/istio/istio/blob/master/RELEASE_BRANCHES.md).
 
-Release preparation Issue: TBA
+Release preparation Issue: https://github.com/istio/istio/issues/58583
 
 Note: on the [istio.io](https://github.com/istio/istio.io) repo, changes should go directly to master until after the 1.29 launch. The changes will appear on [preliminary istio.io](https://preliminary.istio.io/).
