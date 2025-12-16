@@ -72,9 +72,14 @@ The release-builder automation can be found in the master branch of [istio/relea
   - [ ] test-infra
   - [ ] tools
 
-If you don't have a fork already, you can do this from the console by running for example:
+If you don't have a fork already, you can do this from the console by running:
 ```
-gh repo fork --clone --default-branch-only https://github.com/istio/<repository> --fork-name istio-<repository
+gh repo fork --clone --default-branch-only https://github.com/istio/<REPO_NAME> --fork-name istio-<REPO_NAME>
+```
+For example:
+```
+gh repo fork --clone --default-branch-only https://github.com/istio/common-files --fork-name istio-common-files
+gh repo fork --clone --default-branch-only https://github.com/istio/api --fork-name istio-api
 ```
 - [ ] **Scrape GitHub issues** targeting the release, triage missing priorities
 
