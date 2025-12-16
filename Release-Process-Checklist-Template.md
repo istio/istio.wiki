@@ -8,7 +8,7 @@ This issue tracks all the steps needed to prepare and publish the [VERSION] rele
 
 Please update the base template if you find any discrepancies or areas for improvement.
 
-**Important**: All the created PR's created during the release process should follow this format in the Title `[Release-1.xx.x] Step description`, for example, if I'm going to add the cherry-pick label for the release, the PR should be named `[Release-1.28.0]Add cherrypick-release-1.28 label`. With these, it will be easier to get the related PR's for the release
+**⚠️ Important**: All the created PR's created during the release process should follow this format in the Title `[Release-1.xx.x] Step description`, for example, if I'm going to add the cherry-pick label for the release, the PR should be named `[Release-1.28.0]Add cherrypick-release-1.28 label`. With these, it will be easier to get the related PR's for the release
 
 ---
 ## Progress Summary
@@ -206,7 +206,9 @@ After the automation is complete, there are some manual steps that need to be co
 
 ### Release Preparation Phase
 
-This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, announces, etc. Please take into account also that each time you publish a **beta/rc/official** release build, make sure that the build/helm charts/images are published correctly to:
+This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, announces, etc. 
+
+**⚠️ Important**: Please take into account also that each time you publish a **beta/rc/official** release build, make sure that the build/helm charts/images are published correctly to:
 * GitHub releases https://github.com/istio/istio/releases
 * Helm repo https://gcr.io/istio-release/charts/base
 * Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
