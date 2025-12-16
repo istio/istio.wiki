@@ -11,7 +11,7 @@ Please update the base template if you find any discrepancies or areas for impro
 **⚠️ Important**: All the created PR's created during the release process should follow this format in the Title `[Release-1.xx.x] Step description`, for example, if I'm going to add the cherry-pick label for the release, the PR should be named `[Release-1.28.0]Add cherrypick-release-1.28 label`. With these, it will be easier to get the related PR's for the release
 
 ---
-## Progress Summary
+## 🔄 Progress Summary
 
 Please update this with meaningful information to understand the current status of the Release Process
 
@@ -58,7 +58,7 @@ The release-builder automation can be found in the master branch of [istio/relea
   - [ ] test-infra
   - [ ] tools
 
-If you don't have a fork already, you can do this from the console by running
+If you don't have a fork already, you can do this from the console by running for example:
 ```
 gh repo fork --clone --default-branch-only https://github.com/istio/common-files --fork-name istio-common-files
 ```
@@ -167,7 +167,7 @@ WARNING -- DO NOT MERGE Merge the PRs created by it, EXCEPT FOR ONE! As part of 
 
 **Time Investment**: 30-60 minutes
 
-**IMPORTANT** DO NOT START STEP 5 UNTIL ALL POSTSUBMIT JOBS FROM STEP 4 ARE COMPLETED. CHECK https://prow.istio.io/ FOR STATUS.
+**⚠️IMPORTANT⚠️** DO NOT START STEP 5 UNTIL ALL POSTSUBMIT JOBS FROM STEP 4 ARE COMPLETED. CHECK https://prow.istio.io/ FOR STATUS.
 
 **Prerequisites**: All Step 4 postsubmit jobs completed
 
