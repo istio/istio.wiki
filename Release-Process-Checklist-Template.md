@@ -1,3 +1,5 @@
+Note: to use the release template to your release, go to [issues](https://github.com/istio/istio/issues), select new blank issue and copy and paste the entire content of this template into the issue (Select edit to copy the md text)
+
 ## Release Process Checklist
 
 **Version**: [VERSION]
