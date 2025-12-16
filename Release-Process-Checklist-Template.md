@@ -32,7 +32,7 @@ Please update this with meaningful information to understand the current status 
 
 ## Release automation Tool
 
-The release-builder automation can be found in the master branch of https://github.com/istio/release-builder. Please before starting to work on the release, take a look at the specific information about the [Release Automation Tool](https://github.com/istio/istio/wiki/Release-Automation-To).
+The release-builder automation can be found in the master branch of [istio/release-builder](https://github.com/istio/release-builder) repository. Please before starting to work on the release, take a look at the specific information about the [Release Automation Tool](https://github.com/istio/istio/wiki/Release-Automation-To). Take into account that all the automation step are being run from this repository
 
 ### Pre-Release Setup (2 weeks before branch cut)
 
@@ -80,7 +80,7 @@ gh repo fork --clone --default-branch-only https://github.com/istio/common-files
 
 **Time Investment**: 30-60 minutes
 
-**Command**: `REPO_ORG=istio STEP=1 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio STEP=1 ./release/branch.sh` for actual execution of the step.
+**Command**: `REPO_ORG=istio STEP=1 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=istio STEP=1 ./release/branch.sh` for actual execution of the step. Remember that the script source is the [release-builder](https://github.com/istio/release-builder) repository.
 
 The STEP=1 runs the dependency update automation. PR example: https://github.com/istio/istio/pull/57949
 
@@ -92,7 +92,7 @@ The STEP=1 runs the dependency update automation. PR example: https://github.com
 
 **Time Investment**: Half-day with waiting periods
 
-**Command**: `REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for actual execution of the step.
+**Command**: `REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for dry run verification and `DRY_RUN=false REPO_ORG=(myorg|istio) VERSION=[VERSION] STEP=2 ./release/branch.sh` for actual execution of the step. 
 
 - [ ] **The step create release-[VERSION] branches** across all Istio repositories:
   - [ ] istio/istio
@@ -206,7 +206,10 @@ After the automation is complete, there are some manual steps that need to be co
 
 ### Release Preparation Phase
 
-This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, anounces, etc.
+This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, announces, etc. Please take into account also that each time you publish a **beta/rc/official** release build, make sure that the build/helm charts/images are published correctly to:
+* GitHub releases https://github.com/istio/istio/releases
+* Helm repo https://gcr.io/istio-release/charts/base
+* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
 
 #### Code Freeze Implementation
 
@@ -225,23 +228,15 @@ This are step that goes before to release the new version, this steps includes r
 - [ ] Post on [GitHub Discussions](https://github.com/istio/istio/discussions) and slack announcing availability of beta or release candidate. 
 Note: Release managers may not have permission to post in the Announcements category on GitHub Discussions, get a TOC or Steering member to change the category after posting.
 
-Each time you publish a beta/rc/official release build, make sure that the build/helm charts/images are published correctly to:
-* GitHub releases https://github.com/istio/istio/releases
-* Helm repo https://gcr.io/istio-release/charts/base
-* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
-
 #### Release candidate phase
 
 **When:** 10-14 days before the release date
 
 - [ ] Verify and update the min K8s version supported for the release. RMs usually determine the range of k8s versions and it appears on the TOC agenda at times. The max version is usually is the current K8s version and the min version includes 3 past versions, so for a 1.32 max version, the min version would be 1.29 as an example.
 - [ ] Run the same steps from previous step to build, verify and publish the release candidate version. Examples PR for [build](https://github.com/istio/release-builder/pull/2192) and [publish](https://github.com/istio/release-builder/pull/2193)
+- [ ] Confirm all build artifacts (releases, charts, images) are published correctly to GitHub, the Helm repo, and GCR.
 - [ ] Contact Sergii Shapar on Istio Slack and ask him to run the long-running tests on the build, and any subsequent release candidate builds if there winds up being more than one. Take into account that long run test need at least 3 days to get results so you need to contact him to start testing in order to do a complete verification of the RC.
 
-Each time you publish a beta/rc/official release build, make sure that the build/helm charts/images are published correctly to:
-* GitHub releases https://github.com/istio/istio/releases
-* Helm repo https://gcr.io/istio-release/charts/base
-* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
 
 ### Final Release of the Istio version
 
@@ -276,11 +271,7 @@ The output of the tool will fail linting. Once you've copied the content into th
 - [ ] Update istio.io docs to the new version following the steps at https://github.com/istio/istio.io?tab=readme-ov-file#creating-a-majorminor-release
 - [ ] Ask @kfaseela or @craigbox to stay up on the release day, need one of them to operate Netlify.
 - [ ] Run the build, publish and run the verifications steps using the same concept from beta and release candidates version. Examples PR for [build](https://github.com/istio/release-builder/pull/2196) and [publish](https://github.com/istio/release-builder/pull/2197)
-
-Each time you publish a beta/rc/official release build, make sure that the build/helm charts/images are published correctly to:
-* GitHub releases https://github.com/istio/istio/releases
-* Helm repo https://gcr.io/istio-release/charts/base
-* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
+- [ ] Confirm all build artifacts (releases, charts, images) are published correctly to GitHub, the Helm repo, and GCR.
 
 - [ ] **Send release announcements**. Publish on discussion and slack the release Istio version announce. Addtionally, currently Craig Box handles all the twitter announcements related to Istio and he usually sends release related announcements on twitter. Coordinate with him. Examples: [discuss](https://discuss.istio.io/t/istio-1-17-is-out/14951), [twitter](https://twitter.com/IstioMesh/status/1625654199336968197?cxt=HHwWioDR8bL4vY8tAAAA)
 - [ ] Update the description in the release slack channel to reflect the official release date.
