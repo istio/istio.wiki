@@ -8,7 +8,8 @@ This issue tracks all the steps needed to prepare and publish the [VERSION] rele
 
 Please update the base template if you find any discrepancies or areas for improvement.
 
-**⚠️ Important**: All the created PR's created during the release process should follow this format in the Title `[Release-1.xx.x] Step description`, for example, if I'm going to add the cherry-pick label for the release, the PR should be named `[Release-1.28.0]Add cherrypick-release-1.28 label`. With these, it will be easier to get the related PR's for the release
+**⚠️ Important**: 
+All the created PR's created during the release process should follow this format in the Title `[Release-1.xx.x] Step description`, for example, if I'm going to add the cherry-pick label for the release, the PR should be named `[Release-1.28.0]Add cherrypick-release-1.28 label`. With these, it will be easier to get the related PR's for the release
 
 ---
 ## 🔄 Progress Summary
