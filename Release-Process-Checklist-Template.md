@@ -19,7 +19,8 @@ All the created PR's created during the release process should follow this forma
 
 Please update this with meaningful information to understand the current status of the Release Process
 
-  - [ ] Pre-Release Setup (2 weeks before branch cut)
+  - [ ] Pre-Release (2 weeks before branch cut)
+      - [ ] Setup (2 weeks before branch cut)
       - [ ] Alpha Build (2 weeks before branch cut)
       - [ ] Update Dependencies (2 weeks out)
       - [ ] Create Release Branches (1 week before branch cut)
