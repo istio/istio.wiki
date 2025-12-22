@@ -6,7 +6,9 @@
 Release Link: https://github.com/istio/istio/releases/tag/1.28.0
 
 ### Patch releases
-N/A
+[1.28.1 Release](https://istio.io/latest/news/releases/1.28.x/announcing-1.28.1/)
+[1.28.2 Release
+](https://istio.io/latest/news/releases/1.28.x/announcing-1.28.2/)
 
 ## Release Managers
 
