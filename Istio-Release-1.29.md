@@ -1,7 +1,7 @@
 ## Timeline
-* Branch Cut / Feature Freeze: 12th of January 2025
-* Code Freeze / Release Candidate: 29th of January 2025
-* Release Date: scheduled 12th of February 2025
+* Branch Cut / Feature Freeze: 12th of January 2026
+* Code Freeze / Release Candidate: 29th of January 2026
+* Release Date: scheduled 12th of February 2026
 
 ### Patch releases
 N/A
