@@ -8,7 +8,7 @@
 ### Patch releases
 The following patch releases have been issued for version 1.29:
 
-- "1.29.1 Release" - Available at https://istio.io/latest/news/releases/1.29.x/announcing-1.29.1/
+- `1.29.1` - Available at https://istio.io/latest/news/releases/1.29.x/announcing-1.29.1/
 
 ## Release Managers
 
