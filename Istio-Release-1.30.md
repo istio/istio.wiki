@@ -32,6 +32,6 @@ To merge a PR into the release branch:
 
 See [RELEASE_BRANCHES.md](https://github.com/istio/istio/blob/master/RELEASE_BRANCHES.md) for detailed policies.
 
-**Release Preparation Issue:** TBD
+**Release Preparation Issue:** [#59425](https://github.com/istio/istio/issues/59425)
 
 **Note:** On the [istio.io](https://github.com/istio/istio.io) repo, changes should go directly to master until after 1.30 launch, appearing on [preliminary.istio.io](https://preliminary.istio.io/).
