@@ -3,8 +3,12 @@
 * Code Freeze / Release Candidate: 29th of January 2026
 * Release Date: scheduled 16th of February 2026
 
+**Release Link:** https://github.com/istio/istio/releases/tag/1.29.0
+
 ### Patch releases
-N/A
+The following patch releases have been issued for version 1.29:
+
+- "1.29.1 Release" - Available at https://istio.io/latest/news/releases/1.29.x/announcing-1.29.1/
 
 ## Release Managers
 
