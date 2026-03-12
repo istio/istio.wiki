@@ -6,9 +6,9 @@
 **Release Link:** https://github.com/istio/istio/releases/tag/1.29.0
 
 ### Patch releases
-The following patch releases have been issued for version 1.29:
 
-- `1.29.1` - Available at https://istio.io/latest/news/releases/1.29.x/announcing-1.29.1/
+The following patch releases have been issued for version 1.29:
+- [1.29.1 Release](https://istio.io/latest/news/releases/1.29.x/announcing-1.29.1/)
 
 ## Release Managers
 
