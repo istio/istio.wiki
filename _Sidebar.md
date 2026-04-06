@@ -80,6 +80,7 @@
 - [1.27 Release Information](Istio-Release-1.27)
 - [1.28 Release Information](Istio-Release-1.28)
 - [1.29 Release Information](Istio-Release-1.29)
+- [1.30 Release Information](Istio-Release-1.30)
 
 # Misc
 
