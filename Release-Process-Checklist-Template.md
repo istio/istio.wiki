@@ -150,6 +150,7 @@ gcloud container images list-tags gcr.io/istio-testing/build-tools | grep master
 ```
 
 - [ ] **Run Prow setup automation**
+- [ ] **Add private deps configmaps** for the release in [`prow/cluster/private/release-deps.yaml`](https://github.com/istio/test-infra/blob/master/prow/cluster/private/release-deps.yaml) - copy the previous version's two configmaps (`-istio-deps` and `-release-deps`) and update branch references [PR example](https://github.com/istio/test-infra/pull/5843)
 - [ ] **Update testgrid/config.yaml** with [VERSION] entries. Example PR: https://github.com/istio/test-infra/blob/master/testgrid/config.yaml
 - [ ] **Update prow/config/private-presets.yaml**. Example PR: https://github.com/istio/test-infra/blob/master/prow/config/private-presets.yaml
 - [ ] **Cherry-pick the commit from the automation into this branch**, **close** the automation PR - CI checks depend on the manual changes you'll need to add to pass.
