@@ -97,6 +97,7 @@ gh repo fork --clone --default-branch-only https://github.com/istio/api --fork-n
 - [ ] **Monitor triggered [postsubmit](https://prow.istio.io/?repo=istio%2Frelease-builder&type=postsubmit) jobs** for completion
 - [ ] **Trigger publish alpha release** after the postsubmit jobs are passing. Example: https://github.com/istio/release-builder/pull/2176
 - [ ] **Test alpha build** with `--set hub=gcr.io/istio-prerelease-testing` flag
+- [ ] **Flip the GitHub release from draft to published** at https://github.com/istio/istio/releases - the publish step creates a draft release, it needs to be manually marked as pre-release and published
 
 ### Step 1: Update Dependencies (2 weeks out)
 
@@ -147,6 +148,14 @@ The output logs will tell you the necessary commands for retagging the image and
 You can query tags like this:
 ```
 gcloud container images list-tags gcr.io/istio-testing/build-tools | grep master-latest
+```
+
+⚠️ **In addition to the SHA-based retagging above**, you also need to create the `-latest` tags for the release branch. Without these, CI jobs on the release branch will fail because they use the `-latest` tag as a build cache. These are NOT produced by the automation and must be done manually:
+```
+gcloud container images add-tag gcr.io/istio-testing/build-tools:master-latest gcr.io/istio-testing/build-tools:release-[VERSION]-latest
+gcloud container images add-tag gcr.io/istio-testing/build-tools:master-latest-arm64 gcr.io/istio-testing/build-tools:release-[VERSION]-latest-arm64
+gcloud container images add-tag gcr.io/istio-testing/build-tools-proxy:master-latest gcr.io/istio-testing/build-tools-proxy:release-[VERSION]-latest
+gcloud container images add-tag gcr.io/istio-testing/build-tools-proxy:master-latest-arm64 gcr.io/istio-testing/build-tools-proxy:release-[VERSION]-latest-arm64
 ```
 
 - [ ] **Run Prow setup automation**
