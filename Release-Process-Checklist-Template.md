@@ -232,6 +232,11 @@ After the automation is complete, there are some manual steps that need to be co
 - [ ] Bump [VERSION] to [VERSION+1] in the `master` branch
   - Example: Updates 1.28.0 to 1.29.0, 1.28-dev to 1.29-dev, etc
   - Example PR: https://github.com/istio/istio/pull/57996
+- [ ] **Add release-[VERSION] to dependabot.yml** in repos that track per-release dependency updates
+  - [ ] istio/istio - add `target-branch: "release-[VERSION]"` stanza mirroring the previous release block in `.github/dependabot.yml`
+  - [ ] istio/ztunnel - same
+  - Optional cleanup: drop the N-3 release stanzas (now EOL) in the same or follow-up PR
+  - Note: istio/proxy uses dependabot for security-only on master; per-release dependabot is not the convention there
 - [ ] Post on [GitHub Discussions](https://github.com/istio/istio/discussions) announcing branch cut complete and PRs can be merged again.
 - [ ] Ask istio.io team to run job to update to use the [VERSION] branch (probably Daniel Hawton). Verify the EOL date for the n-2 release as 6 weeks after the planned release date.
   - The `make` command documented at https://github.com/istio/istio.io/?tab=readme-ov-file#when-istio-source-code-is-branched can generate a PR similar to below. `make prepare-[VERSION]`
