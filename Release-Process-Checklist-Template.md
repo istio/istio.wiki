@@ -170,6 +170,11 @@ gcloud container images add-tag gcr.io/istio-testing/build-tools-proxy:master-la
 ```
 - [ ] **Update VERSION env var** from "master" to "[VERSION]" in release-builder config. Env var is located in: `prow/config/jobs/release-builder-1.28.yaml`
 - [ ] **Run make gen** and merge PR after all the changes are done. Example PR: https://github.com/istio/test-infra/pull/5756
+- [ ] **Verify and update the min K8s version supported for the release**. The Step 3 automation clones the previous release's K8s test matrix into `prow/config/jobs/istio-[VERSION].yaml`. Realign it to the new release's actual supported range now (rather than waiting for RC). RMs determine the range with TOC input. Max is typically the latest K8s release, min is 3 past versions (so for a 1.36 max, min is 1.33). Note the historical pattern shifts +1 per release in `supportStatus.yml`. The supported range often lags upstream K8s EOL (Istio commonly ships supporting K8s versions already EOL'd by upstream). Three places need updating:
+  - [ ] **Get TOC sign-off** on the K8s range. Post in the release Slack channel cc TOC members. Decide whether to track upstream K8s EOL strictly or follow the +1 historical pattern.
+  - [ ] **istio/istio.io**: add new release entry to [`data/compatibility/supportStatus.yml`](https://github.com/istio/istio.io/blob/master/data/compatibility/supportStatus.yml) above the previous release. Set `k8sVersions` (claimed support) and `testedK8sVersions` (curated test list).
+  - [ ] **istio/istio**: bump `MinK8SVersion` in [`istioctl/pkg/install/k8sversion/version.go`](https://github.com/istio/istio/blob/master/istioctl/pkg/install/k8sversion/version.go). Add new version constants and test cases in `version_test.go` (move `isValid: true` to the new floor, mark older as invalid with logMsg). Land on master, cherry-pick to release branch. Example PRs: #45275, #58485.
+  - [ ] **istio/test-infra**: prune `integ-k8s-XXX` jobs from [`prow/config/jobs/istio-[VERSION].yaml`](https://github.com/istio/test-infra/tree/master/prow/config/jobs) for K8s versions below the new floor. Each k8s job is ~200 lines. Run `make gen` to regenerate `prow/cluster/jobs/.../*.gen.yaml` and commit both source and generated files. Optional follow-up: add jobs for new K8s versions in the upper supported range if missing.
 
 ### Step 4: Repository Updates
 
@@ -272,7 +277,7 @@ Note: Release managers may not have permission to post in the Announcements cate
 
 **When:** 10-14 days before the release date
 
-- [ ] Verify and update the min K8s version supported for the release. RMs usually determine the range of k8s versions and it appears on the TOC agenda at times. The max version is usually is the current K8s version and the min version includes 3 past versions, so for a 1.32 max version, the min version would be 1.29 as an example.
+- [ ] Confirm the min K8s version was updated in Step 3 (TOC sign-off, `supportStatus.yml`, `MinK8SVersion`, prow `integ-k8s` jobs). If skipped, do it now.
 - [ ] Run the same steps from previous step to build, verify and publish the release candidate version. Examples PR for [build](https://github.com/istio/release-builder/pull/2192) and [publish](https://github.com/istio/release-builder/pull/2193)
 - [ ] Confirm all build artifacts (releases, charts, images) are published correctly to GitHub, the Helm repo, and GCR.
 - [ ] Contact Sergii Shapar on Istio Slack and ask him to run the long-running tests on the build, and any subsequent release candidate builds if there winds up being more than one. Take into account that long run test need at least 3 days to get results so you need to contact him to start testing in order to do a complete verification of the RC.
