@@ -21,12 +21,12 @@ Please update this with meaningful information to understand the current status 
 
   - [ ] Pre-Release (2 weeks before branch cut)
       - [ ] Setup (2 weeks before branch cut)
-      - [ ] Alpha Build (2 weeks before branch cut)
-      - [ ] Update Dependencies (2 weeks out)
-      - [ ] Create Release Branches (1 week before branch cut)
-      - [ ] Set Up Prow on Release Branches
-      - [ ] Repository Updates
-      - [ ] Common Files Update
+      - [ ] Step 1: Update Dependencies (2 weeks before branch cut)
+      - [ ] Alpha Build
+      - [ ] Step 2: Create Release Branches (1 week before branch cut)
+      - [ ] Step 3: Set Up Prow on Release Branches
+      - [ ] Step 4: Repository Updates
+      - [ ] Step 5: Common Files Update
       - [ ] Post automation manual steps
   - [ ] Release Preparation Phase
       - [ ] Code Freeze Implementation
@@ -44,6 +44,30 @@ Please update this with meaningful information to understand the current status 
 
 - **Release Wiki Page**: [Insert Link once it is created]
 - **Release Slack Channel**: [Insert Link once it is created]
+
+---
+
+## Release Schedule
+
+Offsets are from branch cut (T). Adjust for holidays, conferences, and RM availability.
+
+| Date | Milestone | Notes |
+|------|-----------|-------|
+| T-28 | Release issue created, Slack channel | Setup phase begins |
+| T-24 | RM team PR, cherrypick label + milestone PR | Community + bots PRs |
+| T-14 | Update dependencies (Step 1) | Run automation early; the PR merge lagged the automation run by 3 days in 1.29 |
+| T    | Alpha build + Feature Freeze + Branch cut | Create release-[VERSION] branches |
+| T+21 | Beta build | Test with prerelease images |
+| T+28 | Code Freeze | Cherry-picks need RM approval |
+| T+29 | RC0 build | Contact Sergii; long-running tests need 3+ days |
+| T+31 | RC1 (if needed) | 1.29 needed rc.0 through rc.3 over 13 days — budget for churn |
+| T+32 | Release notes finalized, istio.io PR | Coordinate with docs team |
+| T+38 | [VERSION] Final Release | Coordinate with Craig Box for Netlify |
+| GA+12d | n-2 EOL announcement | 30 days before n-2 EOL. Owned by the **n-2 RMs** — listed here because this release's GA date sets it |
+| GA+6wk | n-2 EOL | Owned by the **n-2 RMs**. Per support policy |
+
+Record slips inline rather than overwriting, e.g. `May 18 (delayed from May 14 target)`.
+Add ⚠️ rows for RM unavailability so cover is visible at a glance.
 
 ---
 
@@ -86,20 +110,7 @@ gh repo fork --clone --default-branch-only https://github.com/istio/api --fork-n
 ```
 - [ ] **Scrape GitHub issues** targeting the release, triage missing priorities
 
-### Step 0: Alpha Build (2 weeks before branch cut)
-
-**Time Investment**: ~2 hours
-
-**Prerequisites**: WG - Test and Release Maintainers' approval
-
-- [ ] **Build and release [VERSION]-alpha.0** from master branch. Example: https://github.com/istio/release-builder/pull/2178
-- [ ] **Get approval** from "WG - Test and Release Maintainers"
-- [ ] **Monitor triggered [postsubmit](https://prow.istio.io/?repo=istio%2Frelease-builder&type=postsubmit) jobs** for completion
-- [ ] **Trigger publish alpha release** after the postsubmit jobs are passing. Example: https://github.com/istio/release-builder/pull/2176
-- [ ] **Test alpha build** with `--set hub=gcr.io/istio-prerelease-testing` flag
-- [ ] **Flip the GitHub release from draft to published** at https://github.com/istio/istio/releases - the publish step creates a draft release, it needs to be manually marked as pre-release and published
-
-### Step 1: Update Dependencies (2 weeks out)
+### Step 1: Update Dependencies (2 weeks before branch cut)
 
 **Time Investment**: 30-60 minutes
 
@@ -110,6 +121,19 @@ The STEP=1 runs the dependency update automation. PR example: https://github.com
 - [ ] **Verify go-control-plane update** to main branch
 - [ ] **Confirm make gen execution** completed successfully
 - [ ] **Validate all tests pass** after dependency updates and PR is merged
+
+### Alpha Build (manual — no automation step)
+
+**Time Investment**: ~2 hours
+
+**Prerequisites**: WG - Test and Release Maintainers' approval
+
+- [ ] **Build and release [VERSION]-alpha.0** from master branch. Example: https://github.com/istio/release-builder/pull/2178
+- [ ] **Get approval** from "WG - Test and Release Maintainers"
+- [ ] **Monitor triggered [postsubmit](https://prow.istio.io/?repo=istio%2Frelease-builder&type=postsubmit) jobs** for completion
+- [ ] **Trigger publish alpha release** after the postsubmit jobs are passing. Example: https://github.com/istio/release-builder/pull/2176
+- [ ] **Test alpha build** with `--set hub=ghcr.io/istio/prerelease-testing` flag.
+- [ ] **Flip the GitHub release from draft to published** at https://github.com/istio/istio/releases - the publish step creates a draft release, it needs to be manually marked as pre-release and published
 
 ### Step 2: Create Release Branches (1 week before the branch cut date)
 
@@ -216,7 +240,7 @@ WARNING -- DO NOT MERGE Merge the PRs created by it, EXCEPT FOR ONE! As part of 
 
 **Note**: Wait until step 5 PR merges and all the postsubmit generated PRs (to update common files in repos) merge. Note that one of the postsubmit jobs may fail, more precisely the one that updates the istio.io repository. As long as the failure is caused by the missing release branch (which should be created later by test maintainers), it can be ignored.
 
-### Step 6: Post automation manual steps
+### Post-automation manual steps
 
 After the automation is complete, there are some manual steps that need to be completed to finish the branch cut.
 
@@ -243,18 +267,25 @@ After the automation is complete, there are some manual steps that need to be co
   - Optional cleanup: drop the N-3 release stanzas (now EOL) in the same or follow-up PR
   - Note: istio/proxy uses dependabot for security-only on master; per-release dependabot is not the convention there
 - [ ] Post on [GitHub Discussions](https://github.com/istio/istio/discussions) announcing branch cut complete and PRs can be merged again.
-- [ ] Ask istio.io team to run job to update to use the [VERSION] branch (probably Daniel Hawton). Verify the EOL date for the n-2 release as 6 weeks after the planned release date.
+- [ ] Ask istio.io team to run job to update to use the [VERSION] branch (probably Daniel Hawton).
   - The `make` command documented at https://github.com/istio/istio.io/?tab=readme-ov-file#when-istio-source-code-is-branched can generate a PR similar to below. `make prepare-[VERSION]`
   - Example: https://github.com/istio/istio.io/pull/16936
+- [ ] **Update EOL dates** in istio/istio.io [`data/compatibility/supportStatus.yml`](https://github.com/istio/istio.io/blob/master/data/compatibility/supportStatus.yml)
+  - [ ] Set the **n-2** release's EOL to 6 weeks after this release's GA date.
+  - [ ] Re-check **every entry carrying an `~Expected` eolDate**. Setting a new GA date shifts the projected EOL of every still-supported release, and those projections are often left stale. Correct them in the same PR.
+  - [ ] Notify the **n-2 release managers** of the confirmed EOL date. The 30-day EOL announcement and the flush release are theirs to run (RM tenure runs ~9 months, through EOL), but they cannot schedule either until this release's GA date is fixed.
 
 ### Release Preparation Phase
 
 This are step that goes before to release the new version, this steps includes releasing beta and rc versions, testing, announces, etc. 
 
-**⚠️ Important**: Please take into account also that each time you publish a **beta/rc/official** release build, make sure that the build/helm charts/images are published correctly to:
+**⚠️ Important**: Please take into account also that each time you publish a **beta/rc/official** release build, make sure that the build/helm charts/images are published correctly to **all** of:
 * GitHub releases https://github.com/istio/istio/releases
-* Helm repo https://gcr.io/istio-release/charts/base
-* Google Container Registry repo https://console.cloud.google.com/gcr/images/istio-release
+* Container images `docker.io/istio` — images are pushed **only** to Docker Hub
+* OCI Helm charts `ghcr.io/istio/release/charts`
+* Helm charts, rpms and debs https://blob.istio.io/istio-release
+
+These targets come from `DOCKER_HUB`, `HELM_HUB_RELEASE` and `R2_HELM_URL` in release-builder `release/publish.sh`. Publishing to `gcr.io/istio-release` was retired as part of the infra migration ([istio/istio#59558](https://github.com/istio/istio/issues/59558)) — do not verify against it.
 
 #### Code Freeze Implementation
 
@@ -263,7 +294,7 @@ This are step that goes before to release the new version, this steps includes r
 
 #### Beta Testing Preparation and test
 
-**Command:** `./bin/istioctl install --set profile=demo -y --set hub=gcr.io/istio-prerelease-testing`
+**Command:** `./bin/istioctl install --set profile=demo -y --set hub=ghcr.io/istio/prerelease-testing`
 
 - [ ] Run `make shell` then `./bin/update_deps.sh` on the release branch in istio/istio. PR and merge the resulting diff.
 - [ ] Trigger a beta or release candidate build. Example: https://github.com/istio/release-builder/pull/2188
@@ -279,7 +310,7 @@ Note: Release managers may not have permission to post in the Announcements cate
 
 - [ ] Confirm the min K8s version was updated in Step 3 (TOC sign-off, `supportStatus.yml`, `MinK8SVersion`, prow `integ-k8s` jobs). If skipped, do it now.
 - [ ] Run the same steps from previous step to build, verify and publish the release candidate version. Examples PR for [build](https://github.com/istio/release-builder/pull/2192) and [publish](https://github.com/istio/release-builder/pull/2193)
-- [ ] Confirm all build artifacts (releases, charts, images) are published correctly to GitHub, the Helm repo, and GCR.
+- [ ] Confirm all build artifacts are published correctly to every target listed under **Release Preparation Phase** above (GitHub releases, `docker.io/istio`, `ghcr.io/istio/release/charts`, `blob.istio.io/istio-release`).
 - [ ] Contact Sergii Shapar on Istio Slack and ask him to run the long-running tests on the build, and any subsequent release candidate builds if there winds up being more than one. Take into account that long run test need at least 3 days to get results so you need to contact him to start testing in order to do a complete verification of the RC.
 
 
@@ -316,7 +347,7 @@ The output of the tool will fail linting. Once you've copied the content into th
 - [ ] Update istio.io docs to the new version following the steps at https://github.com/istio/istio.io?tab=readme-ov-file#creating-a-majorminor-release
 - [ ] Ask @kfaseela or @craigbox to stay up on the release day, need one of them to operate Netlify.
 - [ ] Run the build, publish and run the verifications steps using the same concept from beta and release candidates version. Examples PR for [build](https://github.com/istio/release-builder/pull/2196) and [publish](https://github.com/istio/release-builder/pull/2197)
-- [ ] Confirm all build artifacts (releases, charts, images) are published correctly to GitHub, the Helm repo, and GCR.
+- [ ] Confirm all build artifacts are published correctly to every target listed under **Release Preparation Phase** above (GitHub releases, `docker.io/istio`, `ghcr.io/istio/release/charts`, `blob.istio.io/istio-release`).
 
 - [ ] **Send release announcements**. Publish on discussion and slack the release Istio version announce. Addtionally, currently Craig Box handles all the twitter announcements related to Istio and he usually sends release related announcements on twitter. Coordinate with him. Examples: [discuss](https://discuss.istio.io/t/istio-1-17-is-out/14951), [twitter](https://twitter.com/IstioMesh/status/1625654199336968197?cxt=HHwWioDR8bL4vY8tAAAA)
 - [ ] Update the description in the release slack channel to reflect the official release date.
