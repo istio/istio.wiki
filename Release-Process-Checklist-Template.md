@@ -270,10 +270,6 @@ After the automation is complete, there are some manual steps that need to be co
 - [ ] Ask istio.io team to run job to update to use the [VERSION] branch (probably Daniel Hawton).
   - The `make` command documented at https://github.com/istio/istio.io/?tab=readme-ov-file#when-istio-source-code-is-branched can generate a PR similar to below. `make prepare-[VERSION]`
   - Example: https://github.com/istio/istio.io/pull/16936
-- [ ] **Update EOL dates** in istio/istio.io [`data/compatibility/supportStatus.yml`](https://github.com/istio/istio.io/blob/master/data/compatibility/supportStatus.yml)
-  - [ ] Set the **n-2** release's EOL to 6 weeks after this release's GA date.
-  - [ ] Re-check **every entry carrying an `~Expected` eolDate**. Setting a new GA date shifts the projected EOL of every still-supported release, and those projections are often left stale. Correct them in the same PR.
-  - [ ] Notify the **n-2 release managers** of the confirmed EOL date. The 30-day EOL announcement and the flush release are theirs to run (RM tenure runs ~9 months, through EOL), but they cannot schedule either until this release's GA date is fixed.
 
 ### Release Preparation Phase
 
@@ -351,6 +347,10 @@ The output of the tool will fail linting. Once you've copied the content into th
 
 - [ ] **Send release announcements**. Publish on discussion and slack the release Istio version announce. Addtionally, currently Craig Box handles all the twitter announcements related to Istio and he usually sends release related announcements on twitter. Coordinate with him. Examples: [discuss](https://discuss.istio.io/t/istio-1-17-is-out/14951), [twitter](https://twitter.com/IstioMesh/status/1625654199336968197?cxt=HHwWioDR8bL4vY8tAAAA)
 - [ ] Update the description in the release slack channel to reflect the official release date.
+- [ ] **Update EOL dates** in istio/istio.io [`data/compatibility/supportStatus.yml`](https://github.com/istio/istio.io/blob/master/data/compatibility/supportStatus.yml)
+  - [ ] Set the **n-2** release's EOL to 6 weeks after this release's GA date.
+  - [ ] Re-check **every entry carrying an `~Expected` eolDate**. Setting a new GA date shifts the projected EOL of every still-supported release, and those projections are often left stale. Correct them in the same PR.
+  - [ ] Notify the **n-2 release managers** of the confirmed EOL date. The 30-day EOL announcement and the flush release are theirs to run (RM tenure runs ~9 months, through EOL), but they cannot schedule either until this release's GA date is fixed.
 
 ## Documentation References
 
